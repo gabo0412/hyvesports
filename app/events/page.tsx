@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Header from "@/components/Header";
 import { useEffect, useState } from "react";
 
@@ -7,7 +8,7 @@ type EventItem = {
   id: number;
   title: string;
   year: string;
-  status: "UPCOMING" | "ONGOING" | "COMPLETED";
+  status: "UPCOMING" | "COMPLETED";
   targetDate?: string;
   month: string;
   day: string;
@@ -329,7 +330,6 @@ const events: EventItem[] = [
 
 const tabs = [
   "UPCOMING EVENTS",
-  "ONGOING EVENTS",
   "COMPLETED EVENTS",
 ];
 
@@ -478,10 +478,6 @@ export default function EventsPage() {
         return event.status === "UPCOMING";
       }
 
-      if (activeTab === "ONGOING EVENTS") {
-        return event.status === "ONGOING";
-      }
-
       if (activeTab === "COMPLETED EVENTS") {
         return event.status === "COMPLETED";
       }
@@ -547,50 +543,79 @@ export default function EventsPage() {
 
       <Header />
 
-     {/* =====================================================
-    HERO
-====================================================== */}
+      {/* =====================================================
+          HERO
+      ====================================================== */}
 
-<section className="relative overflow-hidden bg-black">
-  <div className="relative h-[250px] overflow-hidden sm:h-[300px] lg:h-[360px] xl:h-[400px]">
-    <img
-      src="/images/EventB.png"
-      alt="Runners participating in a race"
-      className="absolute inset-0 h-full w-full object-cover object-center"
-    />
+      <section className="relative overflow-hidden bg-black">
 
-    {/* Dark overlay */}
-    <div className="absolute inset-0 bg-black/50" />
-    <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/20" />
+        <div className="mx-auto grid min-h-[460px] max-w-[1600px] grid-cols-1 lg:min-h-[540px] lg:grid-cols-[42%_58%]">
 
-    {/* Yellow dot pattern */}
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute bottom-0 right-[5%] h-[180px] w-[180px] opacity-35 lg:h-[220px] lg:w-[220px]"
-      style={{
-        backgroundImage:
-          "radial-gradient(circle, rgba(255,212,0,0.9) 1px, transparent 1px)",
-        backgroundSize: "8px 8px",
-      }}
-    />
+          <div className="relative z-10 flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16 xl:px-20">
 
-    {/* Hero content */}
-    <div className="relative z-10 mx-auto flex h-full max-w-[1440px] items-center px-6 sm:px-10 lg:px-16 xl:px-20">
-      <div className="max-w-[850px]">
+            <div className="mb-5 flex items-center gap-3">
 
-        <h1 className="text-[52px] font-black uppercase leading-[0.86] tracking-[-0.055em] text-white sm:text-[68px] lg:text-[82px] xl:text-[96px]">
-          OUR <span className="text-[#FFD400]">EVENTS</span>
-        </h1>
+              <span className="h-[3px] w-7 bg-[#FFD400]" />
 
-        <p className="mt-5 max-w-[720px] text-[14px] font-medium leading-[1.45] text-white/95 sm:text-[16px] lg:text-[18px] xl:text-[19px]">
-          From exhilarating fun runs to endurance challenges, we create
-          unforgettable sporting experiences that bring people together.
-        </p>
+              <span className="text-[10px] font-black uppercase tracking-[0.16em] text-white">
+                WE ARE HYVESPORTS
+              </span>
 
-      </div>
-    </div>
-  </div>
-</section>
+            </div>
+
+            <h1 className="max-w-[800px] text-[52px] font-black uppercase leading-[0.86] tracking-[-0.05em] text-white sm:text-[68px] lg:text-[84px] xl:text-[96px]">
+
+              OUR{" "}
+
+              <span className="text-[#FFD400]">
+                EVENTS
+              </span>
+
+            </h1>
+
+            <p className="mt-7 max-w-[680px] text-base leading-7 text-white sm:text-lg">
+              From exhilarating fun runs to endurance
+              challenges, we create unforgettable sporting
+              experiences that bring people together.
+            </p>
+
+            <div className="mt-7">
+
+              <Link
+                href="#events"
+                className="inline-flex bg-white px-8 py-5 text-[11px] font-black uppercase text-black transition-all hover:bg-[#FFD400]"
+              >
+                EXPLORE EVENTS
+
+                <span className="ml-5 text-[#D4AF00]">
+                  →
+                </span>
+
+              </Link>
+
+            </div>
+
+          </div>
+
+          <div className="relative min-h-[300px] overflow-hidden border-l border-white/5 bg-[#111]">
+
+            <img
+              src="/images/running-banner.png"
+              alt="Runners participating in a race"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+
+            <div className="absolute inset-0 bg-black/35" />
+
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,212,0,0.12),transparent_45%)]" />
+
+            <div className="absolute right-[10%] top-0 h-full w-[80px] -skew-x-[18deg] bg-[#FFD400]/[0.08]" />
+
+          </div>
+
+        </div>
+
+      </section>
 
       {/* =====================================================
           EVENTS
@@ -598,30 +623,61 @@ export default function EventsPage() {
 
       <section
         id="events"
-        className="relative overflow-hidden bg-black py-8 sm:py-10 lg:py-12"
+        className="relative overflow-hidden bg-[#f1f1ef] py-16 sm:py-20 lg:py-24"
       >
+
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-0 h-[170px] w-[170px] opacity-25"
+          className="pointer-events-none absolute -right-32 top-[-120px] h-[620px] w-[260px] rotate-[18deg] bg-black/[0.05]"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-40 top-[180px] h-[700px] w-[320px] -rotate-[18deg] bg-black/[0.05]"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-20 top-[90px] h-[12px] w-[260px] rotate-[-28deg] bg-[#FFD400]/70"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 bottom-[180px] h-[10px] w-[240px] rotate-[-28deg] bg-[#FFD400]/40"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[4%] top-[80px] h-[130px] w-[130px] opacity-40"
           style={{
             backgroundImage:
-              "radial-gradient(circle, rgba(255,212,0,0.9) 1px, transparent 1px)",
-            backgroundSize: "8px 8px",
+              "radial-gradient(circle, rgba(0,0,0,0.22) 1px, transparent 1px)",
+            backgroundSize: "10px 10px",
           }}
         />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-[-100px] top-[150px] h-[8px] w-[260px] rotate-[-28deg] bg-[#FFD400]/50"
+          className="pointer-events-none absolute bottom-[100px] left-[3%] h-[120px] w-[120px] opacity-25"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, rgba(255,212,0,0.9) 1px, transparent 1px)",
+            backgroundSize: "9px 9px",
+          }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-12 xl:px-16">
+        <div className="relative z-10 mx-auto max-w-[1560px] px-5 sm:px-8 lg:px-10 xl:px-12">
+
           {/* TABS */}
 
-          <div className="mb-8 border-b border-white/10">
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 sm:gap-x-10 lg:gap-x-12">
+          <div className="mb-10 flex flex-col justify-between gap-7 lg:mb-12 lg:flex-row lg:items-end">
+
+            <div className="flex flex-wrap gap-10">
+
               {tabs.map((tab) => {
-                const isActive = activeTab === tab;
+
+                const isActive =
+                  activeTab === tab;
 
                 return (
                   <button
@@ -631,40 +687,47 @@ export default function EventsPage() {
                       setActiveTab(tab);
                       setVisibleStart(0);
                     }}
-                    className={`relative pb-4 text-[9px] font-black uppercase tracking-[-0.01em] transition-colors sm:text-[10px] ${
+                    className={`relative pb-3 text-[11px] font-black uppercase tracking-[0.02em] transition-colors ${
                       isActive
-                        ? "text-white"
-                        : "text-white/55 hover:text-white"
+                        ? "text-black"
+                        : "text-black/60 hover:text-black"
                     }`}
                   >
-                    {isActive && (
-                      <span className="absolute left-0 top-0 h-[3px] w-5 bg-[#FFD400]" />
-                    )}
                     {tab}
+
+                    {isActive && (
+                      <span className="absolute bottom-0 left-0 h-[2px] w-full bg-[#FFD400]" />
+                    )}
+
                   </button>
                 );
+
               })}
+
             </div>
+
           </div>
 
           {/* EVENT CARDS */}
 
           <div className="relative">
+
             <button
               type="button"
               onClick={goPrevious}
               disabled={!canGoPrevious}
               aria-label="Previous events"
-              className={`absolute -left-5 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center border border-white/30 bg-black text-base transition-all lg:flex xl:-left-10 ${
-                canGoPrevious
-                  ? "text-white hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
-                  : "pointer-events-none opacity-0"
-              }`}
+              className={`absolute -left-7 top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 items-center justify-center border border-black bg-white text-xl shadow-lg transition-all lg:flex ${
+  canGoPrevious
+    ? "text-black hover:bg-[#FFD400]"
+    : "pointer-events-none opacity-20"
+}`}
             >
               ←
             </button>
 
-            <div className="overflow-hidden">
+            <div className="overflow-hidden px-0 lg:px-1">
+
               <div
                 key={`${activeTab}-${visibleStart}`}
                 className={
@@ -673,106 +736,203 @@ export default function EventsPage() {
                     : "animate-events-slide-right"
                 }
               >
-                <div className="mx-auto grid w-full max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(300px,1fr))] justify-center gap-4 lg:gap-5">
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
                   {visibleEvents.length > 0 ? (
-                    visibleEvents.map((event) => (
-                      <article
-                        key={`${activeTab}-${event.id}`}
-                        className={`group overflow-hidden border bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(255,212,0,0.12)] ${
-                          selectedEvent?.id === event.id
-                            ? "border-[#FFD400]"
-                            : "border-white/10"
-                        }`}
-                      >
-                        {/* POSTER */}
+                    visibleEvents.map((event) => {
 
-                        <button
-                          type="button"
-                          onClick={() => openEvent(event)}
-                          aria-label={`View ${event.title}`}
-                          className="relative block aspect-[3/4] w-full overflow-hidden bg-black text-left"
+                      const isSelected =
+                        selectedEvent?.id === event.id;
+
+                      return (
+                        <article
+                          key={`${activeTab}-${event.id}`}
+                          className={`group overflow-hidden border bg-white transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)] ${
+                            isSelected
+                              ? "border-black shadow-[0_0_0_2px_#000000]"
+                              : "border-black/10"
+                          }`}
                         >
-                          <img
-                            src={event.image}
-                            alt={event.title}
-                            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                          />
-                        </button>
 
-                        {/* DATE / LOCATION */}
+                          {/* IMAGE */}
 
-                        <div className="flex min-h-[28px] items-center gap-2 border-b border-black/10 bg-white px-3 py-1.5">
-                          <div className="flex shrink-0 items-center gap-1.5 text-[7px] font-black uppercase text-black">
-                            <svg
-                              width="11"
-                              height="11"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
-                            >
-                              <rect x="3" y="4" width="18" height="17" rx="1" />
-                              <line x1="16" y1="2" x2="16" y2="6" />
-                              <line x1="8" y1="2" x2="8" y2="6" />
-                              <line x1="3" y1="10" x2="21" y2="10" />
-                            </svg>
-                            <span>
-                              {event.month} {event.day}, {event.year}
-                            </span>
+                          <div className="relative h-[340px] overflow-hidden bg-black sm:h-[370px] lg:h-[400px]">
+
+                            <img
+                              src={event.image}
+                              alt={event.title}
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+
+                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+
+                            <div className="absolute left-4 top-4 z-10">
+
+                              <span className="bg-black px-3 py-2 text-[7px] font-black uppercase tracking-[0.08em] text-[#FFD400]">
+                                OFFICIAL
+                              </span>
+
+                            </div>
+
+                            <div className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center border border-white/70 bg-black/40 text-[#FFD400]">
+
+                              <svg
+                                width="19"
+                                height="19"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <rect
+                                  x="3"
+                                  y="4"
+                                  width="18"
+                                  height="17"
+                                  rx="1"
+                                />
+
+                                <line
+                                  x1="16"
+                                  y1="2"
+                                  x2="16"
+                                  y2="6"
+                                />
+
+                                <line
+                                  x1="8"
+                                  y1="2"
+                                  x2="8"
+                                  y2="6"
+                                />
+
+                                <line
+                                  x1="3"
+                                  y1="10"
+                                  x2="21"
+                                  y2="10"
+                                />
+                              </svg>
+
+                            </div>
+
+                            <div className="absolute bottom-[72px] left-4 z-10">
+
+                              <span className="bg-[#FFD400] px-2 py-1 text-[7px] font-black uppercase text-black">
+                                {event.category}
+                              </span>
+
+                            </div>
+
+                            <div className="absolute bottom-5 left-4 right-4 z-10">
+
+                              <h2 className="text-[24px] font-black uppercase leading-[0.92] tracking-[-0.035em] text-white sm:text-[26px]">
+                                {event.title}
+                              </h2>
+
+                              <p className="mt-2 text-[9px] font-black uppercase text-[#FFD400]">
+                                {event.year}
+                              </p>
+
+                            </div>
+
                           </div>
 
-                          <div className="h-3 w-px bg-black/15" />
+                          {/* COUNTDOWN */}
 
-                          <div className="flex min-w-0 items-center gap-1.5 text-[7px] font-black uppercase text-black">
-                            <svg
-                              width="11"
-                              height="11"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
+                          {event.targetDate &&
+                            event.status === "UPCOMING" && (
+                              <CountdownTimer
+                                targetDate={event.targetDate}
+                              />
+                            )}
+
+                          {/* BODY */}
+
+                          <div className="bg-white p-5 sm:p-6">
+
+                            <div className="flex gap-4 border-b border-black/10 pb-4">
+
+                              <div className="flex h-[54px] w-[45px] shrink-0 flex-col items-center justify-center border border-black/15">
+
+                                <span className="text-[8px] font-black text-black">
+                                  {event.month}
+                                </span>
+
+                                <span className="text-xl font-black leading-none text-black">
+                                  {event.day}
+                                </span>
+
+                                <span className="text-[6px] font-black text-black/60">
+                                  {event.year}
+                                </span>
+
+                              </div>
+
+                              <div className="pt-1">
+
+                                <p className="text-[8px] font-black uppercase leading-4 text-black">
+                                  ● {event.location}
+                                </p>
+
+                                <p className="mt-1 text-[8px] font-black uppercase text-black">
+                                  {event.distance}
+                                </p>
+
+                              </div>
+
+                            </div>
+
+                            <p className="mt-4 text-[10px] font-black uppercase text-black">
+                              {event.title}
+                            </p>
+
+                            <p className="mt-3 line-clamp-4 text-[10px] leading-5 text-black/70 sm:text-[11px]">
+                              {event.description}
+                            </p>
+
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openEvent(event)
+                              }
+                              className="mt-5 flex w-full items-center justify-center border border-black bg-white px-5 py-4 text-[10px] font-black uppercase text-black transition-all hover:bg-black hover:text-white"
                             >
-                              <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
-                              <circle cx="12" cy="10" r="2.5" />
-                            </svg>
-                            <span className="truncate">{event.location}</span>
+                              VIEW DETAILS
+
+                              <span className="ml-4 text-[#D4AF00]">
+                                →
+                              </span>
+
+                            </button>
+
                           </div>
-                        </div>
 
-                        {/* VIEW EVENT */}
+                        </article>
+                      );
 
-                        <button
-                          type="button"
-                          onClick={() => openEvent(event)}
-                          className="flex h-[28px] w-full items-center justify-between bg-white px-3 text-left text-[7px] font-black uppercase text-black transition-colors hover:bg-[#FFD400]"
-                        >
-                          <span>VIEW EVENT</span>
-                          <span className="text-sm leading-none text-[#FFD400] group-hover:text-black">
-                            ›
-                          </span>
-                        </button>
-
-                      </article>
-                    ))
+                    })
                   ) : (
-                    <div className="col-span-full border border-white/10 bg-white px-6 py-16 text-center">
-                      <div className="mx-auto mb-3 h-[3px] w-7 bg-[#FFD400]" />
-                      <p className="text-[10px] font-black uppercase text-black">
+                    <div className="col-span-full border border-black/10 bg-white px-6 py-16 text-center">
+
+                      <p className="text-[12px] font-black uppercase text-black">
                         NO EVENTS AVAILABLE
                       </p>
-                      <p className="mt-2 text-[9px] text-black/60">
+
+                      <p className="mt-2 text-[10px] text-black/60">
                         There are currently no events under this category.
                       </p>
+
                     </div>
                   )}
+
                 </div>
+
               </div>
+
             </div>
 
             <button
@@ -780,43 +940,54 @@ export default function EventsPage() {
               onClick={goNext}
               disabled={!canGoNext}
               aria-label="Next events"
-              className={`absolute -right-5 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center border border-white/30 bg-black text-base transition-all lg:flex xl:-right-10 ${
-                canGoNext
-                  ? "text-white hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
-                  : "pointer-events-none opacity-0"
-              }`}
+              className={`absolute -right-7 top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 items-center justify-center border border-black bg-white text-xl shadow-lg transition-all lg:flex ${
+  canGoNext
+    ? "text-black hover:bg-[#FFD400]"
+    : "pointer-events-none opacity-20"
+}`}
             >
               →
             </button>
+
           </div>
 
           {/* NEWSLETTER */}
 
-          <div className="mt-10 flex flex-col justify-between gap-6 border-t border-white/10 pt-8 lg:flex-row lg:items-center">
+          <div className="mt-14 flex flex-col justify-between gap-8 bg-black p-7 sm:p-8 lg:flex-row lg:items-center lg:px-10 lg:py-9">
+
             <div>
-              <h3 className="text-lg font-black uppercase text-white sm:text-xl">
+
+              <h3 className="text-xl font-black uppercase text-white sm:text-2xl">
                 STAY UPDATED!
               </h3>
-              <p className="mt-1 text-[9px] text-white/55">
+
+              <p className="mt-1 text-[9px] text-white/70">
                 Subscribe to the latest updates on our events and never miss a race.
               </p>
+
             </div>
 
-            <div className="flex w-full max-w-[360px]">
+            <div className="flex w-full max-w-[390px]">
+
               <input
                 type="email"
                 placeholder="Enter your email address"
-                className="min-w-0 flex-1 bg-[#181818] px-4 py-3 text-[9px] text-white outline-none placeholder:text-white/40"
+                className="min-w-0 flex-1 bg-[#181818] px-4 py-3 text-[9px] text-white outline-none placeholder:text-white/50"
               />
+
               <button
                 type="button"
-                className="bg-[#FFD400] px-5 py-3 text-[9px] font-black uppercase text-black transition-colors hover:bg-white"
+                className="bg-[#FFD400] px-6 py-3 text-[9px] font-black uppercase text-black"
               >
                 SUBSCRIBE
               </button>
+
             </div>
+
           </div>
+
         </div>
+
       </section>
 
       {/* =====================================================
