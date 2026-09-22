@@ -197,7 +197,7 @@ export default function HomePage() {
   );
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-white text-black">
+    <main className="min-h-screen bg-white text-black">
       <Header />
 
       {/* =========================================================
@@ -205,20 +205,20 @@ export default function HomePage() {
       ========================================================= */}
 
       <section className="relative overflow-hidden bg-black">
-        <div className="grid min-h-[470px] grid-cols-1 lg:grid-cols-[42%_58%]">
+        <div className="mx-auto grid min-h-[380px] max-w-[1320px] grid-cols-1 lg:grid-cols-[42%_58%]">
 
           {/* HERO COPY */}
 
-          <div className="relative z-10 flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-[5.2vw] lg:py-16">
-            <div className="mb-6 flex items-center gap-4">
-              <span className="h-[4px] w-9 bg-[#FFD400]" />
+          <div className="relative z-10 flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-12">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-[3px] w-7 bg-[#FFD400]" />
 
-              <span className="text-[11px] font-black uppercase tracking-[0.18em] text-white">
+              <span className="text-[10px] font-black uppercase tracking-[0.16em] text-white">
                 WE ARE HYVESPORTS
               </span>
             </div>
 
-            <h1 className="max-w-[760px] text-[52px] font-black uppercase leading-[0.84] tracking-[-0.055em] text-white sm:text-[68px] md:text-[76px] lg:text-[clamp(70px,5.2vw,96px)]">
+            <h1 className="max-w-[600px] text-[48px] font-black uppercase leading-[0.86] tracking-[-0.05em] text-white sm:text-[60px] lg:text-[68px]">
               WE CREATE
               <br />
 
@@ -231,62 +231,62 @@ export default function HomePage() {
               EXPERIENCES
             </h1>
 
-            <p className="mt-7 max-w-[620px] text-[15px] font-medium leading-7 text-white sm:text-[16px]">
+            <p className="mt-6 max-w-[530px] text-[13px] font-medium leading-6 text-white">
               We are a leading sports event management company in the
               Philippines. We build, manage, and deliver world-class sporting
               events that inspire communities and elevate brands.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/events"
-                className="bg-[#FFD400] px-9 py-5 text-[11px] font-black uppercase text-black transition-all hover:bg-white"
+                className="bg-[#FFD400] px-7 py-4 text-[10px] font-black uppercase text-black transition-all hover:bg-white"
               >
                 EXPLORE EVENTS
-                <span className="ml-5">→</span>
+                <span className="ml-4">→</span>
               </Link>
 
               <Link
                 href="/partner-with-us"
-                className="border border-[#FFD400] px-9 py-5 text-[11px] font-black uppercase text-white transition-all hover:bg-[#FFD400] hover:text-black"
+                className="border border-[#FFD400] px-7 py-4 text-[10px] font-black uppercase text-white transition-all hover:bg-[#FFD400] hover:text-black"
               >
                 PARTNER WITH US
-                <span className="ml-5">→</span>
+                <span className="ml-4">→</span>
               </Link>
             </div>
 
             {/* TRUSTED BRANDS */}
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <span className="text-[10px] font-black uppercase tracking-[0.15em] text-white/70">
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+              <span className="text-[9px] font-black uppercase tracking-[0.14em] text-white/70">
                 TRUSTED BY
               </span>
 
-              <span className="text-[13px] font-black text-white">
+              <span className="text-[11px] font-black text-white">
                 Garmin
               </span>
 
-              <span className="text-[13px] font-black text-white">
+              <span className="text-[11px] font-black text-white">
                 Yakult
               </span>
 
-              <span className="text-[13px] font-black text-white">
+              <span className="text-[11px] font-black text-white">
                 SM
               </span>
 
-              <span className="text-[13px] font-black text-white">
+              <span className="text-[11px] font-black text-white">
                 Nike
               </span>
 
-              <span className="text-[13px] font-black text-white">
+              <span className="text-[11px] font-black text-white">
                 PUMA
               </span>
 
-              <span className="text-[13px] font-black text-white">
+              <span className="text-[11px] font-black text-white">
                 Ayala
               </span>
 
-              <span className="text-[13px] font-black text-white">
+              <span className="text-[11px] font-black text-white">
                 BGC
               </span>
             </div>
@@ -294,7 +294,7 @@ export default function HomePage() {
 
           {/* HERO RUNNING IMAGE */}
 
-          <div className="relative min-h-[380px] overflow-hidden bg-black lg:min-h-0">
+          <div className="relative min-h-[320px] overflow-hidden bg-black lg:min-h-0">
             <img
               src="/images/home-hero-running.png"
               alt="Runners competing in a sports event"
@@ -303,7 +303,7 @@ export default function HomePage() {
 
             <div className="absolute inset-0 bg-black/25" />
 
-            <div className="absolute right-[8%] top-[-10%] h-[700px] w-[90px] rotate-[20deg] bg-[#FFD400]/20" />
+            <div className="absolute right-[8%] top-[-10%] h-[600px] w-[80px] rotate-[20deg] bg-[#FFD400]/20" />
 
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_50%,rgba(255,212,0,0.12),transparent_45%)]" />
           </div>
@@ -311,7 +311,7 @@ export default function HomePage() {
 
         {/* HERO STATS */}
 
-        <div className="absolute bottom-0 right-0 hidden w-[330px] border-l border-white/10 bg-black/90 lg:block xl:w-[360px]">
+        <div className="absolute bottom-0 right-0 hidden w-[270px] border-l border-white/10 bg-black/90 lg:block">
           <StatItem
             number="16+"
             label="YEARS OF EXPERIENCE"
@@ -333,7 +333,7 @@ export default function HomePage() {
           UPCOMING EVENTS
       ========================================================= */}
 
-      <section className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16">
+      <section className="relative overflow-hidden bg-white py-10 sm:py-12">
 
         {/* BACKGROUND TEXTURE */}
 
@@ -385,34 +385,35 @@ export default function HomePage() {
 
         <div className="pointer-events-none absolute -right-32 top-[-180px] h-[500px] w-[180px] rotate-[18deg] bg-[#FFD400]/[0.035]" />
 
-        <div className="relative z-10 mx-auto w-full px-6 sm:px-8 lg:px-[5.2vw]">
+        <div className="relative z-10 mx-auto max-w-[1320px] px-6 lg:px-8">
 
           {/* SECTION HEADER */}
 
-          <div className="mb-8 flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <span className="h-[4px] w-9 bg-[#FFD400]" />
+          <div className="mb-6 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="h-[3px] w-7 bg-[#FFD400]" />
 
-              <h2 className="text-[18px] font-black uppercase tracking-[0.03em] text-black sm:text-[20px]">
+              <h2 className="text-[16px] font-black uppercase tracking-[0.03em] text-black">
                 UPCOMING EVENTS
               </h2>
             </div>
 
             <Link
               href="/events"
-              className="hidden text-[11px] font-black uppercase tracking-[0.05em] text-black transition-colors hover:text-[#FFD400] sm:block"
+              className="hidden text-[10px] font-black uppercase tracking-[0.05em] text-black transition-colors hover:text-[#FFD400] sm:block"
             >
               VIEW ALL EVENTS
-              <span className="ml-4 text-[#FFD400]">→</span>
+              <span className="ml-3 text-[#FFD400]">→</span>
             </Link>
           </div>
 
           {/* EVENT CAROUSEL */}
 
           <div className="relative">
+
             <div className="overflow-hidden">
               <div
-                className={`grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 ${
+                className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 ${
                   isAnimating
                     ? eventDirection === "next"
                       ? "animate-events-next"
@@ -436,7 +437,7 @@ export default function HomePage() {
                 type="button"
                 onClick={nextEvents}
                 aria-label="Next events"
-                className="absolute -right-5 top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 items-center justify-center border border-black bg-black text-2xl font-bold text-white shadow-lg transition-all hover:bg-[#FFD400] hover:text-black xl:flex"
+                className="absolute -right-4 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-black bg-black text-xl font-bold text-white shadow-lg transition-all hover:bg-[#FFD400] hover:text-black xl:flex"
               >
                 →
               </button>
@@ -449,7 +450,7 @@ export default function HomePage() {
                 type="button"
                 onClick={previousEvents}
                 aria-label="Previous events"
-                className="absolute -left-5 top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 items-center justify-center border border-black bg-black text-2xl font-bold text-white shadow-lg transition-all hover:bg-[#FFD400] hover:text-black xl:flex"
+                className="absolute -left-4 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-black bg-black text-xl font-bold text-white shadow-lg transition-all hover:bg-[#FFD400] hover:text-black xl:flex"
               >
                 ←
               </button>
@@ -458,7 +459,7 @@ export default function HomePage() {
 
           {/* MOBILE ARROWS */}
 
-          <div className="mt-6 flex justify-end gap-2 xl:hidden">
+          <div className="mt-5 flex justify-end gap-2 xl:hidden">
             <button
               type="button"
               onClick={previousEvents}
@@ -494,22 +495,22 @@ export default function HomePage() {
           WHO WE ARE
       ========================================================= */}
 
-      <section className="bg-black py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto w-full px-6 sm:px-8 lg:px-[5.2vw]">
-          <div className="grid gap-12 lg:grid-cols-[260px_1fr_1fr] lg:gap-20">
+      <section className="bg-black py-14 sm:py-16">
+        <div className="mx-auto max-w-[1320px] px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-[220px_1fr_1fr] lg:gap-16">
 
             {/* TITLE */}
 
             <div>
-              <div className="mb-5 flex items-center gap-4">
-                <span className="h-[4px] w-9 bg-[#FFD400]" />
+              <div className="mb-4 flex items-center gap-3">
+                <span className="h-[3px] w-7 bg-[#FFD400]" />
 
-                <span className="text-[10px] font-black uppercase tracking-[0.16em] text-white">
+                <span className="text-[9px] font-black uppercase tracking-[0.16em] text-white">
                   WHO WE ARE
                 </span>
               </div>
 
-              <h2 className="text-[40px] font-black uppercase leading-[0.88] tracking-[-0.04em] text-white sm:text-[46px]">
+              <h2 className="text-[34px] font-black uppercase leading-[0.9] tracking-[-0.04em] text-white">
                 BUILT ON
                 <br />
 
@@ -531,7 +532,7 @@ export default function HomePage() {
             {/* DESCRIPTION */}
 
             <div>
-              <p className="max-w-[620px] text-[15px] font-medium leading-7 text-white sm:text-[16px]">
+              <p className="text-[13px] font-medium leading-6 text-white">
                 HyveSports is founded with a passion for sport and a vision to
                 create meaningful experiences. From concept to finish, we
                 deliver events that leave a lasting impact.
@@ -539,7 +540,7 @@ export default function HomePage() {
 
               <Link
                 href="/about-us"
-                className="mt-7 inline-block text-[11px] font-black uppercase text-[#FFD400] hover:text-white"
+                className="mt-5 inline-block text-[10px] font-black uppercase text-[#FFD400] hover:text-white"
               >
                 LEARN MORE ABOUT US
                 <span className="ml-3">→</span>
@@ -548,7 +549,7 @@ export default function HomePage() {
 
             {/* FEATURES */}
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:grid-cols-1">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:grid-cols-1">
               <FeatureItem
                 title="EXPERT TEAM"
                 description="Experienced professionals dedicated to excellence."
@@ -572,81 +573,90 @@ export default function HomePage() {
           FOOTER
       ========================================================= */}
 
-      <footer className="border-t border-white/10 bg-black py-8">
-        <div className="mx-auto flex w-full flex-col gap-6 px-6 sm:px-8 lg:px-[5.2vw]">
+     {/* =========================================================
+    FOOTER
+========================================================= */}
 
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+<footer className="border-t border-white/10 bg-black py-7">
+  <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-6 lg:px-8">
 
-            {/* COPYRIGHT */}
+    {/* TOP FOOTER */}
 
-            <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-white/70">
-              © 2026 HYVESPORTS. ALL RIGHTS RESERVED.
-            </p>
+    <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
 
-            {/* SOCIAL LINKS */}
+      {/* COPYRIGHT */}
 
-            <div className="flex items-center gap-3">
-              <span className="mr-2 text-[8px] font-black uppercase tracking-[0.12em] text-white/40">
-                FOLLOW US
-              </span>
+      <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-white/70">
+        © 2026 HYVESPORTS. ALL RIGHTS RESERVED.
+      </p>
 
-              {/* FACEBOOK */}
+      {/* SOCIAL LINKS */}
 
-              <a
-                href="https://www.facebook.com/share/1HXvgRqaTr/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="HyveSports Facebook"
-                className="flex h-9 w-9 items-center justify-center border border-white/15 text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
-              >
-                <FacebookIcon />
-              </a>
+      <div className="flex items-center gap-3">
 
-              {/* INSTAGRAM */}
+        <span className="mr-2 text-[8px] font-black uppercase tracking-[0.12em] text-white/40">
+          FOLLOW US
+        </span>
 
-              <a
-                href="https://www.instagram.com/hyvesportsph?igsi=ZHh0emFhNnpkZGRh"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="HyveSports Instagram"
-                className="flex h-9 w-9 items-center justify-center border border-white/15 text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
-              >
-                <InstagramIcon />
-              </a>
+        {/* FACEBOOK */}
 
-              {/* YOUTUBE */}
+        <a
+          href="https://www.facebook.com/share/1HXvgRqaTr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="HyveSports Facebook"
+          className="flex h-9 w-9 items-center justify-center border border-white/15 text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
+        >
+          <FacebookIcon />
+        </a>
 
-              <a
-                href="https://www.youtube.com/@HYVESportsPh"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="HyveSports YouTube"
-                className="flex h-9 w-9 items-center justify-center border border-white/15 text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
-              >
-                <YoutubeIcon />
-              </a>
-            </div>
+        {/* INSTAGRAM */}
 
-            {/* FOOTER LINKS */}
+        <a
+          href="https://www.instagram.com/hyvesportsph?igsi=ZHh0emFhNnpkZGRh"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="HyveSports Instagram"
+          className="flex h-9 w-9 items-center justify-center border border-white/15 text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
+        >
+          <InstagramIcon />
+        </a>
 
-            <div className="flex gap-5">
-              <Link
-                href="/contact"
-                className="text-[10px] font-bold uppercase text-white hover:text-[#FFD400]"
-              >
-                CONTACT
-              </Link>
+        {/* YOUTUBE */}
 
-              <Link
-                href="/partner-with-us"
-                className="text-[10px] font-bold uppercase text-white hover:text-[#FFD400]"
-              >
-                PARTNER WITH US
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+        <a
+          href="https://www.youtube.com/@HYVESportsPh"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="HyveSports YouTube"
+          className="flex h-9 w-9 items-center justify-center border border-white/15 text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
+        >
+          <YoutubeIcon />
+        </a>
+
+      </div>
+
+      {/* FOOTER LINKS */}
+
+      <div className="flex gap-5">
+        <Link
+          href="/contact"
+          className="text-[10px] font-bold uppercase text-white hover:text-[#FFD400]"
+        >
+          CONTACT
+        </Link>
+
+        <Link
+          href="/partner-with-us"
+          className="text-[10px] font-bold uppercase text-white hover:text-[#FFD400]"
+        >
+          PARTNER WITH US
+        </Link>
+      </div>
+
+    </div>
+  </div>
+</footer>
     </main>
   );
 }
@@ -663,17 +673,17 @@ function StatItem({
   label: string;
 }) {
   return (
-    <div className="flex items-center gap-5 border-b border-white/10 px-7 py-6 last:border-b-0">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 text-[18px] text-[#FFD400]">
+    <div className="flex items-center gap-4 border-b border-white/10 px-5 py-4 last:border-b-0">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/20 text-[#FFD400]">
         ✦
       </div>
 
       <div>
-        <div className="text-[30px] font-black leading-none text-[#FFD400]">
+        <div className="text-[22px] font-black leading-none text-[#FFD400]">
           {number}
         </div>
 
-        <div className="mt-2 text-[8px] font-black uppercase tracking-[0.1em] text-white">
+        <div className="mt-1 text-[7px] font-black uppercase tracking-[0.08em] text-white">
           {label}
         </div>
       </div>
@@ -695,9 +705,10 @@ function EventCard({
       href="/events"
       className="group block overflow-hidden border border-black/10 bg-white transition-all duration-300 hover:-translate-y-2 hover:border-[#FFD400] hover:shadow-[0_18px_40px_rgba(0,0,0,0.14)]"
     >
+
       {/* IMAGE */}
 
-      <div className="relative h-[285px] overflow-hidden bg-black sm:h-[300px] lg:h-[300px]">
+      <div className="relative h-[220px] overflow-hidden bg-black">
         <img
           src={event.image}
           alt={event.title}
@@ -706,47 +717,49 @@ function EventCard({
 
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
 
-        <div className="absolute -right-12 top-0 h-[300px] w-[65px] rotate-[18deg] bg-[#FFD400]/20" />
+        <div className="absolute -right-12 top-0 h-[240px] w-[55px] rotate-[18deg] bg-[#FFD400]/20" />
 
         {/* OFFICIAL */}
 
-        <div className="absolute left-4 top-4 z-10 bg-black px-3 py-2">
-          <span className="text-[8px] font-black uppercase tracking-[0.08em] text-[#FFD400]">
+        <div className="absolute left-3 top-3 z-10 bg-black px-2.5 py-1.5">
+          <span className="text-[7px] font-black uppercase tracking-[0.08em] text-[#FFD400]">
             OFFICIAL
           </span>
         </div>
 
         {/* CALENDAR */}
 
-        <div className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center border border-[#FFD400]/70 bg-black/70 text-[#FFD400]">
+        <div className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center border border-[#FFD400]/70 bg-black/70 text-[#FFD400]">
           <CalendarIcon />
         </div>
 
         {/* EVENT TITLE */}
 
-        <div className="absolute bottom-5 left-5 right-5 z-10">
-          <span className="mb-2 inline-block bg-[#FFD400] px-2.5 py-1.5 text-[8px] font-black uppercase text-black">
+        <div className="absolute bottom-4 left-4 right-4 z-10">
+          <span className="mb-2 inline-block bg-[#FFD400] px-2 py-1 text-[7px] font-black uppercase text-black">
             {event.category.split(" • ")[0]}
           </span>
 
-          <h3 className="text-[25px] font-black uppercase leading-[0.88] tracking-[-0.03em] text-white">
+          <h3 className="text-[21px] font-black uppercase leading-[0.9] tracking-[-0.03em] text-white">
             {event.title}
           </h3>
 
-          <p className="mt-2 text-[10px] font-black uppercase text-[#FFD400]">
+          <p className="mt-2 text-[9px] font-black uppercase text-[#FFD400]">
             {event.subtitle}
           </p>
         </div>
       </div>
 
-      {/* COUNTDOWN TIMER */}
+      {/* =====================================================
+          COUNTDOWN TIMER
+      ===================================================== */}
 
       <CountdownTimer targetDate={event.targetDate} />
 
       {/* CARD INFORMATION */}
 
       <div
-        className="p-5"
+        className="p-4"
         style={{
           backgroundImage:
             "linear-gradient(rgba(0,0,0,0.018) 1px, transparent 1px)",
@@ -755,20 +768,20 @@ function EventCard({
       >
         {/* DATE / LOCATION */}
 
-        <div className="flex gap-4 border-b border-black/10 pb-5">
+        <div className="flex gap-3 border-b border-black/10 pb-4">
 
           {/* DATE */}
 
-          <div className="flex h-[68px] w-[56px] shrink-0 flex-col items-center justify-center border border-black/15">
-            <span className="text-[8px] font-black uppercase text-black/60">
+          <div className="flex h-[58px] w-[48px] shrink-0 flex-col items-center justify-center border border-black/15">
+            <span className="text-[7px] font-black uppercase text-black/60">
               {event.date.split(" ")[0]}
             </span>
 
-            <span className="text-[20px] font-black leading-none text-black">
+            <span className="text-[17px] font-black leading-none text-black">
               {event.date.split(" ")[1] || "—"}
             </span>
 
-            <span className="text-[7px] font-black text-black/50">
+            <span className="text-[6px] font-black text-black/50">
               {event.date.split(" ")[2] || "2026"}
             </span>
           </div>
@@ -776,11 +789,11 @@ function EventCard({
           {/* LOCATION */}
 
           <div className="pt-1">
-            <p className="text-[9px] font-black uppercase leading-5 text-black">
+            <p className="text-[8px] font-black uppercase leading-4 text-black">
               ● {event.location}
             </p>
 
-            <p className="mt-1 text-[9px] font-black uppercase leading-5 text-black/70">
+            <p className="mt-1 text-[8px] font-black uppercase leading-4 text-black/70">
               {event.category}
             </p>
           </div>
@@ -788,20 +801,20 @@ function EventCard({
 
         {/* TITLE */}
 
-        <h4 className="mt-5 text-[11px] font-black uppercase leading-5 text-black">
+        <h4 className="mt-4 text-[10px] font-black uppercase leading-4 text-black">
           {event.title}
         </h4>
 
         {/* DESCRIPTION */}
 
-        <p className="mt-2 line-clamp-3 text-[10px] leading-5 text-black/60">
+        <p className="mt-2 line-clamp-3 text-[9px] leading-4 text-black/60">
           Official HyveSports event. Discover the event details, schedule,
           location, and registration information.
         </p>
 
         {/* BUTTON */}
 
-        <div className="mt-5 flex w-full items-center justify-center border border-black px-4 py-3.5 text-[10px] font-black uppercase text-black transition-all group-hover:bg-black group-hover:text-white">
+        <div className="mt-4 flex w-full items-center justify-center border border-black px-4 py-3 text-[9px] font-black uppercase text-black transition-all group-hover:bg-black group-hover:text-white">
           VIEW EVENT
 
           <span className="ml-4 text-[#D4AF00]">
@@ -882,12 +895,12 @@ function CountdownTimer({
   }
 
   return (
-    <div className="border-b border-black/10 bg-black px-4 py-4">
-      <p className="mb-3 text-center text-[8px] font-black uppercase tracking-[0.12em] text-[#FFD400]">
+    <div className="border-b border-black/10 bg-black px-3 py-3">
+      <p className="mb-2 text-center text-[7px] font-black uppercase tracking-[0.12em] text-[#FFD400]">
         EVENT STARTS IN
       </p>
 
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-4 gap-1">
         <CountdownUnit
           value={timeLeft.days}
           label="DAYS"
@@ -925,11 +938,11 @@ function CountdownUnit({
 }) {
   return (
     <div className="text-center">
-      <div className="text-[18px] font-black leading-none text-white">
+      <div className="text-[15px] font-black leading-none text-white">
         {String(value).padStart(2, "0")}
       </div>
 
-      <div className="mt-1 text-[7px] font-black uppercase tracking-[0.08em] text-white/60">
+      <div className="mt-1 text-[6px] font-black uppercase tracking-[0.08em] text-white/60">
         {label}
       </div>
     </div>
@@ -943,8 +956,8 @@ function CountdownUnit({
 function CalendarIcon() {
   return (
     <svg
-      width="19"
-      height="19"
+      width="17"
+      height="17"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -1040,23 +1053,22 @@ function FeatureItem({
 }) {
   return (
     <div className="flex gap-4 border-b border-white/10 pb-5 last:border-b-0">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#FFD400] text-[#FFD400]">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#FFD400] text-[#FFD400]">
         ✦
       </div>
 
       <div>
-        <h3 className="text-[11px] font-black uppercase text-white">
+        <h3 className="text-[10px] font-black uppercase text-white">
           {title}
         </h3>
 
-        <p className="mt-1 text-[10px] leading-5 text-white/70">
+        <p className="mt-1 text-[9px] leading-4 text-white/70">
           {description}
         </p>
       </div>
     </div>
   );
 }
-
 /* =========================================================
    SOCIAL ICONS
 ========================================================= */
@@ -1088,19 +1100,9 @@ function InstagramIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <rect
-        x="3"
-        y="3"
-        width="18"
-        height="18"
-        rx="5"
-      />
+      <rect x="3" y="3" width="18" height="18" rx="5" />
 
-      <circle
-        cx="12"
-        cy="12"
-        r="4"
-      />
+      <circle cx="12" cy="12" r="4" />
 
       <circle
         cx="17.5"

@@ -549,9 +549,9 @@ export default function EventsPage() {
 
       <section className="relative overflow-hidden bg-black">
 
-        <div className="mx-auto grid min-h-[460px] max-w-[1600px] grid-cols-1 lg:min-h-[540px] lg:grid-cols-[42%_58%]">
+        <div className="mx-auto grid min-h-[380px] max-w-[1320px] grid-cols-1 lg:grid-cols-[42%_58%]">
 
-          <div className="relative z-10 flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-16 xl:px-20">
+          <div className="relative z-10 flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-12">
 
             <div className="mb-5 flex items-center gap-3">
 
@@ -563,7 +563,7 @@ export default function EventsPage() {
 
             </div>
 
-            <h1 className="max-w-[800px] text-[52px] font-black uppercase leading-[0.86] tracking-[-0.05em] text-white sm:text-[68px] lg:text-[84px] xl:text-[96px]">
+            <h1 className="max-w-[600px] text-[48px] font-black uppercase leading-[0.86] tracking-[-0.05em] text-white sm:text-[60px] lg:text-[68px]">
 
               OUR{" "}
 
@@ -573,7 +573,7 @@ export default function EventsPage() {
 
             </h1>
 
-            <p className="mt-7 max-w-[680px] text-base leading-7 text-white sm:text-lg">
+            <p className="mt-6 max-w-[570px] text-sm leading-6 text-white">
               From exhilarating fun runs to endurance
               challenges, we create unforgettable sporting
               experiences that bring people together.
@@ -583,7 +583,7 @@ export default function EventsPage() {
 
               <Link
                 href="#events"
-                className="inline-flex bg-white px-8 py-5 text-[11px] font-black uppercase text-black transition-all hover:bg-[#FFD400]"
+                className="inline-flex bg-white px-7 py-4 text-[10px] font-black uppercase text-black transition-all hover:bg-[#FFD400]"
               >
                 EXPLORE EVENTS
 
@@ -623,7 +623,7 @@ export default function EventsPage() {
 
       <section
         id="events"
-        className="relative overflow-hidden bg-[#f1f1ef] py-16 sm:py-20 lg:py-24"
+        className="relative overflow-hidden bg-[#f1f1ef] py-12 lg:py-16"
       >
 
         <div
@@ -666,13 +666,13 @@ export default function EventsPage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1560px] px-5 sm:px-8 lg:px-10 xl:px-12">
+        <div className="relative z-10 mx-auto max-w-[1320px] px-5 lg:px-8">
 
           {/* TABS */}
 
-          <div className="mb-10 flex flex-col justify-between gap-7 lg:mb-12 lg:flex-row lg:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
 
-            <div className="flex flex-wrap gap-10">
+            <div className="flex flex-wrap gap-8">
 
               {tabs.map((tab) => {
 
@@ -717,11 +717,11 @@ export default function EventsPage() {
               onClick={goPrevious}
               disabled={!canGoPrevious}
               aria-label="Previous events"
-              className={`absolute -left-7 top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 items-center justify-center border border-black bg-white text-xl shadow-lg transition-all lg:flex ${
-  canGoPrevious
-    ? "text-black hover:bg-[#FFD400]"
-    : "pointer-events-none opacity-20"
-}`}
+              className={`absolute -left-5 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-black bg-white text-xl shadow-lg transition-all lg:flex ${
+                canGoPrevious
+                  ? "text-black hover:bg-[#FFD400]"
+                  : "pointer-events-none opacity-20"
+              }`}
             >
               ←
             </button>
@@ -757,7 +757,7 @@ export default function EventsPage() {
 
                           {/* IMAGE */}
 
-                          <div className="relative h-[340px] overflow-hidden bg-black sm:h-[370px] lg:h-[400px]">
+                          <div className="relative h-[305px] overflow-hidden bg-black">
 
                             <img
                               src={event.image}
@@ -829,7 +829,7 @@ export default function EventsPage() {
 
                             <div className="absolute bottom-5 left-4 right-4 z-10">
 
-                              <h2 className="text-[24px] font-black uppercase leading-[0.92] tracking-[-0.035em] text-white sm:text-[26px]">
+                              <h2 className="text-[22px] font-black uppercase leading-none tracking-[-0.03em] text-white">
                                 {event.title}
                               </h2>
 
@@ -852,7 +852,7 @@ export default function EventsPage() {
 
                           {/* BODY */}
 
-                          <div className="bg-white p-5 sm:p-6">
+                          <div className="bg-white p-4">
 
                             <div className="flex gap-4 border-b border-black/10 pb-4">
 
@@ -890,7 +890,7 @@ export default function EventsPage() {
                               {event.title}
                             </p>
 
-                            <p className="mt-3 line-clamp-4 text-[10px] leading-5 text-black/70 sm:text-[11px]">
+                            <p className="mt-2 line-clamp-4 text-[9px] leading-4 text-black/70">
                               {event.description}
                             </p>
 
@@ -899,7 +899,7 @@ export default function EventsPage() {
                               onClick={() =>
                                 openEvent(event)
                               }
-                              className="mt-5 flex w-full items-center justify-center border border-black bg-white px-5 py-4 text-[10px] font-black uppercase text-black transition-all hover:bg-black hover:text-white"
+                              className="mt-4 flex w-full items-center justify-center border border-black bg-white px-4 py-3 text-[9px] font-black uppercase text-black transition-all hover:bg-black hover:text-white"
                             >
                               VIEW DETAILS
 
@@ -940,11 +940,11 @@ export default function EventsPage() {
               onClick={goNext}
               disabled={!canGoNext}
               aria-label="Next events"
-              className={`absolute -right-7 top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 items-center justify-center border border-black bg-white text-xl shadow-lg transition-all lg:flex ${
-  canGoNext
-    ? "text-black hover:bg-[#FFD400]"
-    : "pointer-events-none opacity-20"
-}`}
+              className={`absolute -right-5 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-black bg-white text-xl shadow-lg transition-all lg:flex ${
+                canGoNext
+                  ? "text-black hover:bg-[#FFD400]"
+                  : "pointer-events-none opacity-20"
+              }`}
             >
               →
             </button>
@@ -953,11 +953,11 @@ export default function EventsPage() {
 
           {/* NEWSLETTER */}
 
-          <div className="mt-14 flex flex-col justify-between gap-8 bg-black p-7 sm:p-8 lg:flex-row lg:items-center lg:px-10 lg:py-9">
+          <div className="mt-10 flex flex-col justify-between gap-6 bg-black p-6 lg:flex-row lg:items-center">
 
             <div>
 
-              <h3 className="text-xl font-black uppercase text-white sm:text-2xl">
+              <h3 className="text-[16px] font-black uppercase text-white">
                 STAY UPDATED!
               </h3>
 
