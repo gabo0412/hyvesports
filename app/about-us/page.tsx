@@ -25,7 +25,7 @@ export default function AboutUsPage() {
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
 
-            {/* Dark overlay so text remains readable */}
+            {/* Dark overlay */}
             <div className="absolute inset-0 bg-black/70" />
 
             {/* Additional subtle gradient */}
@@ -35,9 +35,7 @@ export default function AboutUsPage() {
             <div className="relative z-10 flex h-full flex-col justify-center px-6 py-14 sm:px-10 lg:px-12 lg:py-16">
 
               {/* Small label */}
-              <div className="mb-4 flex items-center gap-2">
-                <span className="h-[3px] w-7 bg-[#FFD400]" />
-
+              <div className="mb-4">
                 <p className="text-[9px] font-black uppercase tracking-[0.16em] text-white">
                   About HyveSports
                 </p>
@@ -76,28 +74,13 @@ export default function AboutUsPage() {
               </div>
 
               {/* Bottom statement */}
-              <div className="mt-9 flex items-center gap-3">
-                <span className="h-[2px] w-12 bg-[#FFD400]" />
-
+              <div className="mt-9">
                 <p className="text-[7px] font-black uppercase tracking-[0.16em] text-white/70">
                   Sport. Community. Experience.
                 </p>
               </div>
             </div>
           </div>
-
-          {/* =================================================
-              YELLOW SLANT
-          ================================================== */}
-
-          {/* Desktop separator */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-1/2 z-30 hidden w-[26px] -translate-x-1/2 bg-[#FFD400] lg:block"
-            style={{
-              clipPath: "polygon(38% 0%, 100% 0%, 62% 100%, 0% 100%)",
-            }}
-          />
 
           {/* =================================================
               RIGHT VIDEO
@@ -154,8 +137,6 @@ export default function AboutUsPage() {
           {/* Image */}
           <div className="group relative overflow-hidden bg-black">
 
-            <div className="absolute left-0 top-0 z-10 h-full w-1 bg-[#FFD400]" />
-
             <img
               src="/images/hyve1.1.jpg"
               alt="HyveSports"
@@ -178,9 +159,7 @@ export default function AboutUsPage() {
           {/* Content */}
           <div>
 
-            <div className="mb-4 flex items-center gap-2">
-              <span className="h-[3px] w-7 bg-[#FFD400]" />
-
+            <div className="mb-4">
               <p className="text-[9px] font-black uppercase tracking-[0.15em] text-black">
                 Who We Are
               </p>
@@ -192,7 +171,7 @@ export default function AboutUsPage() {
               <span className="text-[#FFD400]">Passion.</span>
             </h2>
 
-            <div className="mt-7 border-l-2 border-[#FFD400] pl-5">
+            <div className="mt-7 border-l-2 border-black pl-5">
 
               <p className="text-[13px] font-medium leading-7 text-black">
                 HyveSports is a passionate and innovative company dedicated to
@@ -227,9 +206,7 @@ export default function AboutUsPage() {
           {/* Content */}
           <div className="order-2 lg:order-1">
 
-            <div className="mb-4 flex items-center gap-2">
-              <span className="h-[3px] w-7 bg-[#FFD400]" />
-
+            <div className="mb-4">
               <p className="text-[9px] font-black uppercase tracking-[0.15em] text-black">
                 Our Mission
               </p>
@@ -262,8 +239,6 @@ export default function AboutUsPage() {
           {/* Image */}
           <div className="group relative order-1 overflow-hidden bg-black lg:order-2">
 
-            <div className="absolute right-0 top-0 z-10 h-full w-1 bg-[#FFD400]" />
-
             <img
               src="/images/hyve1.2.jpg"
               alt="HyveSports mission"
@@ -292,9 +267,7 @@ export default function AboutUsPage() {
 
             <div>
 
-              <div className="mb-3 flex items-center gap-2">
-                <span className="h-[3px] w-7 bg-[#FFD400]" />
-
+              <div className="mb-3">
                 <p className="text-[9px] font-black uppercase tracking-[0.15em] text-white">
                   What We Do
                 </p>
@@ -328,8 +301,6 @@ export default function AboutUsPage() {
           {/* Image - LEFT */}
           <div className="group relative overflow-hidden bg-black">
 
-            <div className="absolute left-0 top-0 z-10 h-full w-1 bg-[#FFD400]" />
-
             <img
               src="/images/hyve1.jpg"
               alt="Event Production and Management"
@@ -348,11 +319,9 @@ export default function AboutUsPage() {
           {/* Text - RIGHT */}
           <div>
 
-            <div className="mb-4 flex items-center gap-2">
-              <span className="h-[3px] w-7 bg-[#FFD400]" />
-
+            <div className="mb-4">
               <p className="text-[9px] font-black uppercase tracking-[0.15em] text-black">
-                Event Production & Management
+                Event Production &amp; Management
               </p>
             </div>
 
@@ -394,9 +363,7 @@ export default function AboutUsPage() {
           {/* Text - LEFT */}
           <div className="order-2 lg:order-1">
 
-            <div className="mb-4 flex items-center gap-2">
-              <span className="h-[3px] w-7 bg-[#FFD400]" />
-
+            <div className="mb-4">
               <p className="text-[9px] font-black uppercase tracking-[0.15em] text-black">
                 Mass Participation Sporting Events
               </p>
@@ -425,8 +392,6 @@ export default function AboutUsPage() {
 
           {/* Image - RIGHT */}
           <div className="group relative order-1 overflow-hidden bg-black lg:order-2">
-
-            <div className="absolute right-0 top-0 z-10 h-full w-1 bg-[#FFD400]" />
 
             <img
               src="/images/hyve1.jpg"
@@ -458,8 +423,6 @@ export default function AboutUsPage() {
 
             <div className="group relative overflow-hidden bg-black">
 
-              <div className="absolute left-0 top-0 z-10 h-full w-1 bg-[#FFD400]" />
-
               <img
                 src="/images/hyve2.jpg"
                 alt="Emerging sports development"
@@ -477,8 +440,6 @@ export default function AboutUsPage() {
             </div>
 
             <div className="group relative mt-10 overflow-hidden bg-black sm:mt-14">
-
-              <div className="absolute right-0 top-0 z-10 h-full w-1 bg-[#FFD400]" />
 
               <img
                 src="/images/hyve3.jpg"
@@ -500,9 +461,7 @@ export default function AboutUsPage() {
           {/* Text - RIGHT */}
           <div>
 
-            <div className="mb-4 flex items-center gap-2">
-              <span className="h-[3px] w-7 bg-[#FFD400]" />
-
+            <div className="mb-4">
               <p className="text-[9px] font-black uppercase tracking-[0.15em] text-black">
                 Emerging Sports Development
               </p>

@@ -170,7 +170,10 @@ export default function HomePage() {
       setEventStart((current) =>
         Math.min(
           current + visibleEvents,
-          Math.max(upcomingEvents.length - visibleEvents, 0)
+          Math.max(
+            upcomingEvents.length - visibleEvents,
+            0
+          )
         )
       );
 
@@ -185,7 +188,9 @@ export default function HomePage() {
     setIsAnimating(true);
 
     setTimeout(() => {
-      setEventStart((current) => Math.max(current - visibleEvents, 0));
+      setEventStart((current) =>
+        Math.max(current - visibleEvents, 0)
+      );
 
       setIsAnimating(false);
     }, 350);
@@ -206,13 +211,10 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden bg-black">
         <div className="mx-auto grid min-h-[380px] max-w-[1320px] grid-cols-1 lg:grid-cols-[42%_58%]">
-
           {/* HERO COPY */}
 
           <div className="relative z-10 flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-12">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-[3px] w-7 bg-[#FFD400]" />
-
+            <div className="mb-5">
               <span className="text-[10px] font-black uppercase tracking-[0.16em] text-white">
                 WE ARE HYVESPORTS
               </span>
@@ -232,9 +234,10 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-[530px] text-[13px] font-medium leading-6 text-white">
-              We are a leading sports event management company in the
-              Philippines. We build, manage, and deliver world-class sporting
-              events that inspire communities and elevate brands.
+              We are a leading sports event management company
+              in the Philippines. We build, manage, and deliver
+              world-class sporting events that inspire
+              communities and elevate brands.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -303,8 +306,6 @@ export default function HomePage() {
 
             <div className="absolute inset-0 bg-black/25" />
 
-            <div className="absolute right-[8%] top-[-10%] h-[600px] w-[80px] rotate-[20deg] bg-[#FFD400]/20" />
-
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_50%,rgba(255,212,0,0.12),transparent_45%)]" />
           </div>
         </div>
@@ -334,7 +335,6 @@ export default function HomePage() {
       ========================================================= */}
 
       <section className="relative overflow-hidden bg-white py-10 sm:py-12">
-
         {/* BACKGROUND TEXTURE */}
 
         <div
@@ -379,20 +379,16 @@ export default function HomePage() {
                 transparent 180px
               )
             `,
-            backgroundSize: "18px 18px, 23px 23px, 100% 100%",
+            backgroundSize:
+              "18px 18px, 23px 23px, 100% 100%",
           }}
         />
 
-        <div className="pointer-events-none absolute -right-32 top-[-180px] h-[500px] w-[180px] rotate-[18deg] bg-[#FFD400]/[0.035]" />
-
         <div className="relative z-10 mx-auto max-w-[1320px] px-6 lg:px-8">
-
           {/* SECTION HEADER */}
 
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="h-[3px] w-7 bg-[#FFD400]" />
-
               <h2 className="text-[16px] font-black uppercase tracking-[0.03em] text-black">
                 UPCOMING EVENTS
               </h2>
@@ -403,14 +399,15 @@ export default function HomePage() {
               className="hidden text-[10px] font-black uppercase tracking-[0.05em] text-black transition-colors hover:text-[#FFD400] sm:block"
             >
               VIEW ALL EVENTS
-              <span className="ml-3 text-[#FFD400]">→</span>
+              <span className="ml-3 text-[#FFD400]">
+                →
+              </span>
             </Link>
           </div>
 
           {/* EVENT CAROUSEL */}
 
           <div className="relative">
-
             <div className="overflow-hidden">
               <div
                 className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 ${
@@ -490,173 +487,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* =========================================================
-          WHO WE ARE
-      ========================================================= */}
-
-      <section className="bg-black py-14 sm:py-16">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[220px_1fr_1fr] lg:gap-16">
-
-            {/* TITLE */}
-
-            <div>
-              <div className="mb-4 flex items-center gap-3">
-                <span className="h-[3px] w-7 bg-[#FFD400]" />
-
-                <span className="text-[9px] font-black uppercase tracking-[0.16em] text-white">
-                  WHO WE ARE
-                </span>
-              </div>
-
-              <h2 className="text-[34px] font-black uppercase leading-[0.9] tracking-[-0.04em] text-white">
-                BUILT ON
-                <br />
-
-                <span className="text-[#FFD400]">
-                  PASSION.
-                </span>
-
-                <br />
-
-                DRIVEN BY
-                <br />
-
-                <span className="text-[#FFD400]">
-                  EXCELLENCE.
-                </span>
-              </h2>
-            </div>
-
-            {/* DESCRIPTION */}
-
-            <div>
-              <p className="text-[13px] font-medium leading-6 text-white">
-                HyveSports is founded with a passion for sport and a vision to
-                create meaningful experiences. From concept to finish, we
-                deliver events that leave a lasting impact.
-              </p>
-
-              <Link
-                href="/about-us"
-                className="mt-5 inline-block text-[10px] font-black uppercase text-[#FFD400] hover:text-white"
-              >
-                LEARN MORE ABOUT US
-                <span className="ml-3">→</span>
-              </Link>
-            </div>
-
-            {/* FEATURES */}
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:grid-cols-1">
-              <FeatureItem
-                title="EXPERT TEAM"
-                description="Experienced professionals dedicated to excellence."
-              />
-
-              <FeatureItem
-                title="END-TO-END SERVICE"
-                description="From planning to execution, we have you covered."
-              />
-
-              <FeatureItem
-                title="COMMUNITY FOCUSED"
-                description="We create events that bring people together."
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          FOOTER
-      ========================================================= */}
-
-     {/* =========================================================
-    FOOTER
-========================================================= */}
-
-<footer className="border-t border-white/10 bg-black py-7">
-  <div className="mx-auto flex max-w-[1320px] flex-col gap-6 px-6 lg:px-8">
-
-    {/* TOP FOOTER */}
-
-    <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-
-      {/* COPYRIGHT */}
-
-      <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-white/70">
-        © 2026 HYVESPORTS. ALL RIGHTS RESERVED.
-      </p>
-
-      {/* SOCIAL LINKS */}
-
-      <div className="flex items-center gap-3">
-
-        <span className="mr-2 text-[8px] font-black uppercase tracking-[0.12em] text-white/40">
-          FOLLOW US
-        </span>
-
-        {/* FACEBOOK */}
-
-        <a
-          href="https://www.facebook.com/share/1HXvgRqaTr/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="HyveSports Facebook"
-          className="flex h-9 w-9 items-center justify-center border border-white/15 text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
-        >
-          <FacebookIcon />
-        </a>
-
-        {/* INSTAGRAM */}
-
-        <a
-          href="https://www.instagram.com/hyvesportsph?igsi=ZHh0emFhNnpkZGRh"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="HyveSports Instagram"
-          className="flex h-9 w-9 items-center justify-center border border-white/15 text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
-        >
-          <InstagramIcon />
-        </a>
-
-        {/* YOUTUBE */}
-
-        <a
-          href="https://www.youtube.com/@HYVESportsPh"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="HyveSports YouTube"
-          className="flex h-9 w-9 items-center justify-center border border-white/15 text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
-        >
-          <YoutubeIcon />
-        </a>
-
-      </div>
-
-      {/* FOOTER LINKS */}
-
-      <div className="flex gap-5">
-        <Link
-          href="/contact"
-          className="text-[10px] font-bold uppercase text-white hover:text-[#FFD400]"
-        >
-          CONTACT
-        </Link>
-
-        <Link
-          href="/partner-with-us"
-          className="text-[10px] font-bold uppercase text-white hover:text-[#FFD400]"
-        >
-          PARTNER WITH US
-        </Link>
-      </div>
-
-    </div>
-  </div>
-</footer>
     </main>
   );
 }
@@ -705,7 +535,6 @@ function EventCard({
       href="/events"
       className="group block overflow-hidden border border-black/10 bg-white transition-all duration-300 hover:-translate-y-2 hover:border-[#FFD400] hover:shadow-[0_18px_40px_rgba(0,0,0,0.14)]"
     >
-
       {/* IMAGE */}
 
       <div className="relative h-[220px] overflow-hidden bg-black">
@@ -716,8 +545,6 @@ function EventCard({
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-
-        <div className="absolute -right-12 top-0 h-[240px] w-[55px] rotate-[18deg] bg-[#FFD400]/20" />
 
         {/* OFFICIAL */}
 
@@ -750,9 +577,7 @@ function EventCard({
         </div>
       </div>
 
-      {/* =====================================================
-          COUNTDOWN TIMER
-      ===================================================== */}
+      {/* COUNTDOWN TIMER */}
 
       <CountdownTimer targetDate={event.targetDate} />
 
@@ -769,7 +594,6 @@ function EventCard({
         {/* DATE / LOCATION */}
 
         <div className="flex gap-3 border-b border-black/10 pb-4">
-
           {/* DATE */}
 
           <div className="flex h-[58px] w-[48px] shrink-0 flex-col items-center justify-center border border-black/15">
@@ -808,8 +632,9 @@ function EventCard({
         {/* DESCRIPTION */}
 
         <p className="mt-2 line-clamp-3 text-[9px] leading-4 text-black/60">
-          Official HyveSports event. Discover the event details, schedule,
-          location, and registration information.
+          Official HyveSports event. Discover the event
+          details, schedule, location, and registration
+          information.
         </p>
 
         {/* BUTTON */}
@@ -1036,95 +861,6 @@ function CalendarIcon() {
         x2="16"
         y2="17"
       />
-    </svg>
-  );
-}
-
-/* =========================================================
-   FEATURE ITEM
-========================================================= */
-
-function FeatureItem({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className="flex gap-4 border-b border-white/10 pb-5 last:border-b-0">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#FFD400] text-[#FFD400]">
-        ✦
-      </div>
-
-      <div>
-        <h3 className="text-[10px] font-black uppercase text-white">
-          {title}
-        </h3>
-
-        <p className="mt-1 text-[9px] leading-4 text-white/70">
-          {description}
-        </p>
-      </div>
-    </div>
-  );
-}
-/* =========================================================
-   SOCIAL ICONS
-========================================================= */
-
-function FacebookIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M14 8h3V4h-3c-3.31 0-5 1.69-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9c0-.67.33-1 1-1z" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-
-      <circle cx="12" cy="12" r="4" />
-
-      <circle
-        cx="17.5"
-        cy="6.5"
-        r="1"
-        fill="currentColor"
-        stroke="none"
-      />
-    </svg>
-  );
-}
-
-function YoutubeIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.5 15.5v-7l6 3.5-6 3.5Z" />
     </svg>
   );
 }
