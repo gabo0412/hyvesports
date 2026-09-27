@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -14,15 +15,23 @@ const navigation = [
 
 export default function Header() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black">
       <div className="mx-auto flex h-[68px] max-w-[1440px] items-center px-5 sm:px-8 lg:px-10">
 
-        {/* LOGO */}
+        {/* =====================================================
+            LOGO
+        ===================================================== */}
         <Link
           href="/"
           aria-label="HyveSports Home"
+          onClick={closeMenu}
           className="flex shrink-0 items-center"
         >
           <img
@@ -32,7 +41,9 @@ export default function Header() {
           />
         </Link>
 
-        {/* DESKTOP NAVIGATION */}
+        {/* =====================================================
+            DESKTOP NAVIGATION
+        ===================================================== */}
         <nav className="ml-auto hidden h-full items-center lg:flex">
           {navigation.map((item) => {
             const isActive =
@@ -55,9 +66,7 @@ export default function Header() {
                 {/* YELLOW ACTIVE / HOVER LINE */}
                 <span
                   className={`absolute bottom-[8px] left-1/2 h-[3px] -translate-x-1/2 bg-[#FFD400] transition-all duration-200 ${
-                    isActive
-                      ? "w-[18px]"
-                      : "w-0 group-hover:w-[18px]"
+                    isActive ? "w-[18px]" : "w-0 group-hover:w-[18px]"
                   }`}
                 />
               </Link>
@@ -65,7 +74,9 @@ export default function Header() {
           })}
         </nav>
 
-        {/* RIGHT SIDE */}
+        {/* =====================================================
+            DESKTOP RIGHT SIDE
+        ===================================================== */}
         <div className="ml-4 hidden h-full items-center lg:flex">
 
           {/* LET'S CONNECT */}
@@ -118,17 +129,90 @@ export default function Header() {
           </Link>
         </div>
 
-        {/* MOBILE MENU BUTTON */}
+        {/* =====================================================
+            MOBILE MENU BUTTON
+        ===================================================== */}
         <button
           type="button"
-          aria-label="Open navigation menu"
-          className="ml-auto flex h-10 w-10 flex-col items-center justify-center gap-[4px] border border-white/20 lg:hidden"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMenuOpen((current) => !current)}
+          className="ml-auto flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-[4px] border border-white/20 transition-colors duration-200 hover:border-[#FFD400] lg:hidden"
         >
-          <span className="h-[1.5px] w-4 bg-white" />
-          <span className="h-[1.5px] w-4 bg-white" />
-          <span className="h-[1.5px] w-4 bg-white" />
-        </button>
+          {/* TOP LINE */}
+          <span
+            className={`h-[1.5px] w-4 bg-white transition-all duration-200 ${
+              menuOpen ? "translate-y-[5.5px] rotate-45" : ""
+            }`}
+          />
 
+          {/* MIDDLE LINE */}
+          <span
+            className={`h-[1.5px] w-4 bg-white transition-all duration-200 ${
+              menuOpen ? "opacity-0" : ""
+            }`}
+          />
+
+          {/* BOTTOM LINE */}
+          <span
+            className={`h-[1.5px] w-4 bg-white transition-all duration-200 ${
+              menuOpen ? "-translate-y-[5.5px] -rotate-45" : ""
+            }`}
+          />
+        </button>
+      </div>
+
+      {/* =====================================================
+          MOBILE NAVIGATION
+      ===================================================== */}
+      <div
+        id="mobile-navigation"
+        className={`absolute left-0 right-0 top-[68px] border-b border-white/10 bg-black lg:hidden ${
+          menuOpen
+            ? "pointer-events-auto visible opacity-100"
+            : "pointer-events-none invisible opacity-0"
+        } transition-all duration-200`}
+      >
+        <nav className="mx-auto max-w-[1440px] px-5 pb-5 pt-3 sm:px-8">
+
+          {navigation.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={closeMenu}
+                className={`flex min-h-[52px] items-center border-b border-white/10 text-[12px] font-black uppercase tracking-[0.04em] transition-colors duration-200 ${
+                  isActive
+                    ? "text-[#FFD400]"
+                    : "text-white hover:text-[#FFD400]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+
+          {/* MOBILE LET'S CONNECT */}
+          <Link
+            href="/contact"
+            onClick={closeMenu}
+            className="mt-5 flex h-[48px] w-full items-center justify-center bg-[#FFD400] text-[11px] font-black uppercase tracking-[0.04em] text-black transition-colors duration-200 hover:bg-white"
+          >
+            <span className="flex items-center gap-3">
+              Let&apos;s Connect
+
+              <span className="text-[16px] leading-none">
+                →
+              </span>
+            </span>
+          </Link>
+        </nav>
       </div>
     </header>
   );

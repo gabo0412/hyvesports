@@ -1,179 +1,141 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
 import Header from "@/components/Header";
 
-type EventItem = {
-  id: number;
-  title: string;
-  subtitle: string;
-  date: string;
-  location: string;
-  category: string;
-  image: string;
-  targetDate?: string;
-};
+import {
+  upcomingEvents,
+  type EventItem,
+} from "./data/event";
 
 /* =========================================================
-   ALL EVENTS
-========================================================= */
-
-const allEvents: EventItem[] = [
-  {
-    id: 1,
-    title: "WATSONS X UNILAB SHARE THE ALAGA RUN",
-    subtitle: "2026",
-    date: "FEB 22, 2026",
-    location: "SM MOA COMPLEX, PASAY CITY",
-    category: "RUN • 1K • 3K • 5K • 10K",
-    image: "/images/watsons-p1.jpg",
-  },
-
-  {
-    id: 2,
-    title: "THE MUSIC RUN BY ACER | INTEL",
-    subtitle: "2026",
-    date: "SEP 13 2026",
-    location: "SM MOA COMPLEX, PASAY CITY",
-    category: "RUN • 5K • 10K • 5K PARTY PACE",
-    image: "/images/tmr-p1.jpg",
-    targetDate: "2026-09-13T00:00:00+08:00",
-  },
-
-  {
-    id: 3,
-    title: "TRIFACTOR ASIA SERIES - PHILIPPINES",
-    subtitle: "2026",
-    date: "TBC 2026",
-    location: "NEW CLARK CITY / CLARK",
-    category: "TRIATHLON • RUN",
-    image: "/images/tri-p4.jpg",
-  },
-
-  {
-    id: 4,
-    title: "AWR ASIA SHINE",
-    subtitle: "2026",
-    date: "TBC 2026",
-    location: "ASIA",
-    category: "WOMEN'S RUNNING",
-    image: "/images/awr-1.jpg",
-  },
-
-  {
-    id: 5,
-    title: "COLORFEST",
-    subtitle: "2026",
-    date: "TBC 2026",
-    location: "PHILIPPINES",
-    category: "FUN RUN",
-    image: "/images/colorfest-p1.jpg",
-  },
-
-  {
-    id: 6,
-    title: "PHILIPPINE FLAG FOOTBALL",
-    subtitle: "2026",
-    date: "TBC 2026",
-    location: "PHILIPPINES",
-    category: "FLAG FOOTBALL",
-    image: "/images/mfl-p1.jpg",
-  },
-
-  {
-    id: 7,
-    title: "YAKULT 10-MILER",
-    subtitle: "2026",
-    date: "OCT 18 2026",
-    location: "DAVAO • CEBU • MANILA",
-    category: "10-MILER",
-    image: "/images/yakult-1.jpg",
-    targetDate: "2026-10-18T00:00:00+08:00",
-  },
-
-  {
-    id: 8,
-    title: "GARMIN RUN MARATHON SERIES - PHILIPPINES",
-    subtitle: "2026",
-    date: "OCT 25 2026",
-    location: "SM MOA COMPLEX, PASAY CITY",
-    category: "RUN • 5K • 10K • 21K",
-    image: "/images/garmin-1.jpg",
-    targetDate: "2026-10-25T00:00:00+08:00",
-  },
-
-  {
-    id: 9,
-    title: "2026 ACER COLORFEST ELECTRIC AI NIGHTRUN",
-    subtitle: "2026",
-    date: "TBC 2026",
-    location: "PHILIPPINES",
-    category: "ELECTRIC NIGHT RUN",
-    image: "/images/electric-1.jpg",
-  },
-];
-
-/* =========================================================
-   HOMEPAGE UPCOMING EVENT LOGIC
-========================================================= */
-
-const homepageUpcomingEventIds = [2, 7, 8];
-
-function isEventUpcoming(event: EventItem) {
-  if (event.date.startsWith("TBC")) {
-    return homepageUpcomingEventIds.includes(event.id);
-  }
-
-  const eventDate = new Date(event.date);
-
-  if (Number.isNaN(eventDate.getTime())) {
-    return false;
-  }
-
-  eventDate.setHours(23, 59, 59, 999);
-
-  const today = new Date();
-
-  return eventDate >= today;
-}
-
-const upcomingEvents = allEvents.filter(isEventUpcoming);
-
-const visibleEvents = 4;
-
-/* =========================================================
-   HOMEPAGE
+   HOME PAGE
 ========================================================= */
 
 export default function HomePage() {
-  const [eventStart, setEventStart] = useState(0);
+  const visibleEvents = 4;
 
+  const [eventStart, setEventStart] = useState(0);
   const [eventDirection, setEventDirection] = useState<
     "next" | "previous"
   >("next");
-
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const canGoNext =
-    eventStart + visibleEvents < upcomingEvents.length;
+  /* =======================================================
+     MOBILE SWIPE
+  ======================================================= */
 
-  const canGoPrevious = eventStart > 0;
+  const [mobileEventIndex, setMobileEventIndex] = useState(0);
+
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+
+  const mobileCanGoNext =
+    mobileEventIndex < upcomingEvents.length - 1;
+
+  const mobileCanGoPrevious =
+    mobileEventIndex > 0;
+
+  const handleTouchStart = (
+    event: React.TouchEvent<HTMLDivElement>
+  ) => {
+    touchStartX.current =
+      event.touches[0].clientX;
+
+    touchStartY.current =
+      event.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (
+    event: React.TouchEvent<HTMLDivElement>
+  ) => {
+    if (
+      touchStartX.current === null ||
+      touchStartY.current === null
+    ) {
+      return;
+    }
+
+    const touchEndX =
+      event.changedTouches[0].clientX;
+
+    const touchEndY =
+      event.changedTouches[0].clientY;
+
+    const deltaX =
+      touchEndX - touchStartX.current;
+
+    const deltaY =
+      touchEndY - touchStartY.current;
+
+    const minimumSwipeDistance = 50;
+
+    /*
+      Only treat the gesture as a horizontal swipe
+      when the horizontal movement is greater than
+      the vertical movement.
+    */
+    if (
+      Math.abs(deltaX) > minimumSwipeDistance &&
+      Math.abs(deltaX) > Math.abs(deltaY)
+    ) {
+      if (
+        deltaX < 0 &&
+        mobileCanGoNext
+      ) {
+        setMobileEventIndex(
+          (current) => current + 1
+        );
+      }
+
+      if (
+        deltaX > 0 &&
+        mobileCanGoPrevious
+      ) {
+        setMobileEventIndex(
+          (current) => current - 1
+        );
+      }
+    }
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+  };
+
+  /* =======================================================
+     EVENT CAROUSEL LIMITS
+  ======================================================= */
+
+  const maxEventStart = Math.max(
+    upcomingEvents.length - visibleEvents,
+    0
+  );
+
+  const canGoNext =
+    eventStart < maxEventStart;
+
+  const canGoPrevious =
+    eventStart > 0;
+
+  /* =======================================================
+     NEXT EVENTS
+  ======================================================= */
 
   const nextEvents = () => {
-    if (!canGoNext || isAnimating) return;
+    if (!canGoNext || isAnimating) {
+      return;
+    }
 
     setEventDirection("next");
     setIsAnimating(true);
 
-    setTimeout(() => {
+    window.setTimeout(() => {
       setEventStart((current) =>
         Math.min(
           current + visibleEvents,
-          Math.max(
-            upcomingEvents.length - visibleEvents,
-            0
-          )
+          maxEventStart
         )
       );
 
@@ -181,164 +143,347 @@ export default function HomePage() {
     }, 350);
   };
 
+  /* =======================================================
+     PREVIOUS EVENTS
+  ======================================================= */
+
   const previousEvents = () => {
-    if (!canGoPrevious || isAnimating) return;
+    if (!canGoPrevious || isAnimating) {
+      return;
+    }
 
     setEventDirection("previous");
     setIsAnimating(true);
 
-    setTimeout(() => {
+    window.setTimeout(() => {
       setEventStart((current) =>
-        Math.max(current - visibleEvents, 0)
+        Math.max(
+          current - visibleEvents,
+          0
+        )
       );
 
       setIsAnimating(false);
     }, 350);
   };
 
-  const displayedEvents = upcomingEvents.slice(
-    eventStart,
-    eventStart + visibleEvents
-  );
+  /* =======================================================
+     DISPLAYED EVENTS
+  ======================================================= */
+
+  const displayedEvents =
+    upcomingEvents.slice(
+      eventStart,
+      eventStart + visibleEvents
+    );
 
   return (
-    <main className="min-h-screen bg-white text-black">
+    <main className="min-h-screen overflow-x-hidden bg-white text-black">
       <Header />
 
-      {/* =========================================================
+      {/* =====================================================
           HERO
-      ========================================================= */}
+      ===================================================== */}
 
       <section className="relative overflow-hidden bg-black">
-        <div className="mx-auto grid min-h-[380px] max-w-[1320px] grid-cols-1 lg:grid-cols-[42%_58%]">
-          {/* HERO COPY */}
+        <div
+          className="
+            mx-auto
+            grid
+            min-h-[500px]
+            max-w-[1600px]
+            grid-cols-1
+            lg:grid-cols-[44%_56%]
+          "
+        >
+          {/* =================================================
+              HERO COPY
+          ================================================= */}
 
-          <div className="relative z-10 flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-12">
-            <div className="mb-5">
-              <span className="text-[10px] font-black uppercase tracking-[0.16em] text-white">
+          <div
+            className="
+              relative
+              z-10
+              flex
+              flex-col
+              justify-center
+              px-6
+              py-14
+              sm:px-10
+              lg:px-12
+              xl:px-16
+            "
+          >
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-[3px] w-7 shrink-0 bg-[#FFD400]" />
+
+              <span
+                className="
+                  whitespace-nowrap
+                  text-[9px]
+                  font-black
+                  uppercase
+                  tracking-[0.12em]
+                  text-white
+                  sm:text-[10px]
+                  sm:tracking-[0.16em]
+                "
+              >
                 WE ARE HYVESPORTS
               </span>
             </div>
 
-            <h1 className="max-w-[600px] text-[48px] font-black uppercase leading-[0.86] tracking-[-0.05em] text-white sm:text-[60px] lg:text-[68px]">
-              WE CREATE
-              <br />
+            <h1
+              className="
+                max-w-full
+                overflow-visible
+                text-[30px]
+                font-black
+                uppercase
+                leading-[0.9]
+                tracking-[-0.055em]
+                text-white
+                sm:text-[52px]
+                sm:leading-[0.88]
+                sm:tracking-[-0.05em]
+                md:text-[60px]
+                lg:max-w-[700px]
+                lg:text-[68px]
+                xl:text-[76px]
+              "
+            >
+              <span className="block whitespace-nowrap">
+                WE CREATE
+              </span>
 
-              <span className="text-[#FFD400]">
+              <span className="block whitespace-nowrap text-[#FFD400]">
                 UNFORGETTABLE
               </span>
 
-              <br />
-
-              EXPERIENCES
+              <span className="block whitespace-nowrap">
+                EXPERIENCES
+              </span>
             </h1>
 
-            <p className="mt-6 max-w-[530px] text-[13px] font-medium leading-6 text-white">
-              We are a leading sports event management company
-              in the Philippines. We build, manage, and deliver
-              world-class sporting events that inspire
-              communities and elevate brands.
+            <p
+              className="
+                mt-6
+                max-w-[560px]
+                text-[12px]
+                font-medium
+                leading-5
+                text-white
+                sm:text-[14px]
+                sm:leading-6
+              "
+            >
+              We are a leading sports event management
+              company in the Philippines. We build,
+              manage, and deliver world-class sporting
+              events that inspire communities and
+              elevate brands.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div
+              className="
+                mt-7
+                flex
+                flex-col
+                items-start
+                gap-3
+                sm:flex-row
+                sm:flex-wrap
+              "
+            >
               <Link
                 href="/events"
-                className="bg-[#FFD400] px-7 py-4 text-[10px] font-black uppercase text-black transition-all hover:bg-white"
+                className="
+                  inline-flex
+                  min-h-[48px]
+                  items-center
+                  justify-center
+                  bg-[#FFD400]
+                  px-7
+                  py-4
+                  text-[9px]
+                  font-black
+                  uppercase
+                  text-black
+                  transition-all
+                  hover:bg-white
+                  sm:text-[10px]
+                "
               >
                 EXPLORE EVENTS
-                <span className="ml-4">→</span>
+
+                <span className="ml-4">
+                  →
+                </span>
               </Link>
 
               <Link
                 href="/partner-with-us"
-                className="border border-[#FFD400] px-7 py-4 text-[10px] font-black uppercase text-white transition-all hover:bg-[#FFD400] hover:text-black"
+                className="
+                  inline-flex
+                  min-h-[48px]
+                  items-center
+                  justify-center
+                  border
+                  border-[#FFD400]
+                  px-7
+                  py-4
+                  text-[9px]
+                  font-black
+                  uppercase
+                  text-white
+                  transition-all
+                  hover:bg-[#FFD400]
+                  hover:text-black
+                  sm:text-[10px]
+                "
               >
                 PARTNER WITH US
-                <span className="ml-4">→</span>
+
+                <span className="ml-4">
+                  →
+                </span>
               </Link>
-            </div>
-
-            {/* TRUSTED BRANDS */}
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <span className="text-[9px] font-black uppercase tracking-[0.14em] text-white/70">
-                TRUSTED BY
-              </span>
-
-              <span className="text-[11px] font-black text-white">
-                Garmin
-              </span>
-
-              <span className="text-[11px] font-black text-white">
-                Yakult
-              </span>
-
-              <span className="text-[11px] font-black text-white">
-                SM
-              </span>
-
-              <span className="text-[11px] font-black text-white">
-                Nike
-              </span>
-
-              <span className="text-[11px] font-black text-white">
-                PUMA
-              </span>
-
-              <span className="text-[11px] font-black text-white">
-                Ayala
-              </span>
-
-              <span className="text-[11px] font-black text-white">
-                BGC
-              </span>
             </div>
           </div>
 
-          {/* HERO RUNNING IMAGE */}
+          {/* =================================================
+              HERO IMAGE
+          ================================================= */}
 
-          <div className="relative min-h-[320px] overflow-hidden bg-black lg:min-h-0">
+          <div
+            className="
+              relative
+              min-h-[340px]
+              overflow-hidden
+              bg-black
+              lg:min-h-0
+            "
+          >
             <img
               src="/images/home-hero-running.png"
               alt="Runners competing in a sports event"
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className="
+                absolute
+                inset-0
+                h-full
+                w-full
+                object-cover
+                object-center
+              "
             />
 
             <div className="absolute inset-0 bg-black/25" />
 
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_50%,rgba(255,212,0,0.12),transparent_45%)]" />
+            <div
+              className="
+                absolute
+                right-[8%]
+                top-[-10%]
+                h-[700px]
+                w-[80px]
+                rotate-[20deg]
+                bg-[#FFD400]/20
+              "
+            />
+
+            <div
+              className="
+                absolute
+                inset-0
+                bg-[radial-gradient(circle_at_60%_50%,rgba(255,212,0,0.12),transparent_45%)]
+              "
+            />
           </div>
         </div>
 
-        {/* HERO STATS */}
+        {/* =====================================================
+            DESKTOP STATS
+        ===================================================== */}
 
-        <div className="absolute bottom-0 right-0 hidden w-[270px] border-l border-white/10 bg-black/90 lg:block">
-          <StatItem
+        <div
+          className="
+            absolute
+            right-[3%]
+            top-1/2
+            z-30
+            hidden
+            w-[300px]
+            -translate-y-1/2
+            lg:block
+          "
+        >
+          <div className="border border-white/20 bg-black/95 shadow-2xl">
+            <StatItem
+              number="16+"
+              label="YEARS OF EXPERIENCE"
+            />
+
+            <StatItem
+              number="300+"
+              label="EVENTS ORGANIZED"
+            />
+
+            <StatItem
+              number="500K+"
+              label="PARTICIPANTS NATIONWIDE"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          MOBILE STATS
+      ===================================================== */}
+
+      <section className="bg-black px-5 py-7 lg:hidden">
+        <div
+          className="
+            mx-auto
+            grid
+            max-w-[600px]
+            grid-cols-3
+            divide-x
+            divide-white/15
+            border
+            border-white/10
+          "
+        >
+          <MobileStat
             number="16+"
-            label="YEARS OF EXPERIENCE"
+            label="YEARS"
           />
 
-          <StatItem
+          <MobileStat
             number="300+"
-            label="EVENTS ORGANIZED"
+            label="EVENTS"
           />
 
-          <StatItem
+          <MobileStat
             number="500K+"
-            label="PARTICIPANTS NATIONWIDE"
+            label="PARTICIPANTS"
           />
         </div>
       </section>
 
-      {/* =========================================================
+      {/* =====================================================
           UPCOMING EVENTS
-      ========================================================= */}
+      ===================================================== */}
 
       <section className="relative overflow-hidden bg-white py-10 sm:py-12">
         {/* BACKGROUND TEXTURE */}
 
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.45]"
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            opacity-[0.45]
+          "
           style={{
             backgroundImage: `
               repeating-linear-gradient(
@@ -360,7 +505,12 @@ export default function HomePage() {
         />
 
         <div
-          className="pointer-events-none absolute inset-0 opacity-70"
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            opacity-70
+          "
           style={{
             backgroundImage: `
               radial-gradient(
@@ -384,110 +534,584 @@ export default function HomePage() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1320px] px-6 lg:px-8">
-          {/* SECTION HEADER */}
+        <div
+          className="
+            pointer-events-none
+            absolute
+            -right-32
+            top-[-180px]
+            h-[500px]
+            w-[180px]
+            rotate-[18deg]
+            bg-[#FFD400]/[0.035]
+          "
+        />
+
+        <div
+          className="
+            relative
+            z-10
+            mx-auto
+            max-w-[1600px]
+            px-5
+            sm:px-6
+            lg:px-8
+          "
+        >
+          {/* =================================================
+              SECTION HEADER
+          ================================================= */}
 
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <h2 className="text-[16px] font-black uppercase tracking-[0.03em] text-black">
+              <span className="h-[3px] w-7 bg-[#FFD400]" />
+
+              <h2
+                className="
+                  text-[16px]
+                  font-black
+                  uppercase
+                  tracking-[0.03em]
+                  text-black
+                "
+              >
                 UPCOMING EVENTS
               </h2>
             </div>
 
             <Link
               href="/events"
-              className="hidden text-[10px] font-black uppercase tracking-[0.05em] text-black transition-colors hover:text-[#FFD400] sm:block"
+              className="
+                hidden
+                text-[10px]
+                font-black
+                uppercase
+                tracking-[0.05em]
+                text-black
+                transition-colors
+                hover:text-[#FFD400]
+                sm:block
+              "
             >
               VIEW ALL EVENTS
+
               <span className="ml-3 text-[#FFD400]">
                 →
               </span>
             </Link>
           </div>
 
-          {/* EVENT CAROUSEL */}
+          {/* =================================================
+              MOBILE EVENT CAROUSEL
+              
+              IMPORTANT:
+              This is only for mobile.
+              It does not modify the desktop carousel.
+          ================================================= */}
 
-          <div className="relative">
-            <div className="overflow-hidden">
-              <div
-                className={`grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 ${
-                  isAnimating
-                    ? eventDirection === "next"
-                      ? "animate-events-next"
-                      : "animate-events-previous"
-                    : ""
-                }`}
-              >
-                {displayedEvents.map((event) => (
-                  <EventCard
-                    key={event.id}
-                    event={event}
-                  />
-                ))}
+          {upcomingEvents.length > 0 ? (
+            <>
+              <div className="block sm:hidden">
+                <div
+                  className="
+                    overflow-hidden
+                    touch-pan-y
+                    select-none
+                  "
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
+                >
+                  <div
+                    className="
+                      flex
+                      transition-transform
+                      duration-300
+                      ease-out
+                    "
+                    style={{
+                      transform: `translateX(-${
+                        mobileEventIndex * 100
+                      }%)`,
+                    }}
+                  >
+                    {upcomingEvents.map(
+                      (event: EventItem) => (
+                        <div
+                          key={event.id}
+                          className="
+                            w-full
+                            shrink-0
+                            px-0
+                          "
+                        >
+                          <EventCard
+                            event={event}
+                          />
+                        </div>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                {/* MOBILE SWIPE INDICATOR */}
+
+                <div className="mt-5 flex items-center justify-center gap-2">
+                  {upcomingEvents.map(
+                    (event, index) => (
+                      <button
+                        key={event.id}
+                        type="button"
+                        aria-label={`Go to event ${index + 1}`}
+                        onClick={() =>
+                          setMobileEventIndex(index)
+                        }
+                        className={`
+                          h-1.5
+                          transition-all
+                          duration-300
+                          ${
+                            index ===
+                            mobileEventIndex
+                              ? "w-7 bg-black"
+                              : "w-1.5 bg-black/20"
+                          }
+                        `}
+                      />
+                    )
+                  )}
+                </div>
+
+                {/* MOBILE ARROWS */}
+
+                <div className="mt-5 flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileEventIndex(
+                        (current) =>
+                          Math.max(
+                            current - 1,
+                            0
+                          )
+                      )
+                    }
+                    disabled={
+                      !mobileCanGoPrevious
+                    }
+                    aria-label="Previous event"
+                    className={`
+                      flex
+                      h-11
+                      w-11
+                      items-center
+                      justify-center
+                      border
+                      border-black
+                      text-lg
+                      font-bold
+                      ${
+                        mobileCanGoPrevious
+                          ? "bg-black text-white"
+                          : "cursor-not-allowed bg-white text-black/20"
+                      }
+                    `}
+                  >
+                    ←
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileEventIndex(
+                        (current) =>
+                          Math.min(
+                            current + 1,
+                            upcomingEvents.length -
+                              1
+                          )
+                      )
+                    }
+                    disabled={
+                      !mobileCanGoNext
+                    }
+                    aria-label="Next event"
+                    className={`
+                      flex
+                      h-11
+                      w-11
+                      items-center
+                      justify-center
+                      border
+                      border-black
+                      text-lg
+                      font-bold
+                      ${
+                        mobileCanGoNext
+                          ? "bg-black text-white"
+                          : "cursor-not-allowed bg-white text-black/20"
+                      }
+                    `}
+                  >
+                    →
+                  </button>
+                </div>
               </div>
+
+              {/* =================================================
+                  DESKTOP / TABLET EVENT CAROUSEL
+              ================================================= */}
+
+              <div className="hidden sm:block">
+                <div className="relative">
+                  <div className="overflow-hidden">
+                    <div
+                      className={`
+                        grid
+                        grid-cols-2
+                        gap-4
+                        lg:grid-cols-4
+                        ${
+                          isAnimating
+                            ? eventDirection ===
+                              "next"
+                              ? "animate-events-next"
+                              : "animate-events-previous"
+                            : ""
+                        }
+                      `}
+                    >
+                      {displayedEvents.map(
+                        (event: EventItem) => (
+                          <EventCard
+                            key={event.id}
+                            event={event}
+                          />
+                        )
+                      )}
+                    </div>
+                  </div>
+
+                  {/* DESKTOP RIGHT ARROW */}
+
+                  {canGoNext && (
+                    <button
+                      type="button"
+                      onClick={nextEvents}
+                      aria-label="Next events"
+                      className="
+                        absolute
+                        -right-4
+                        top-1/2
+                        z-20
+                        hidden
+                        h-12
+                        w-12
+                        -translate-y-1/2
+                        items-center
+                        justify-center
+                        border
+                        border-black
+                        bg-black
+                        text-xl
+                        font-bold
+                        text-white
+                        shadow-lg
+                        transition-all
+                        hover:bg-[#FFD400]
+                        hover:text-black
+                        xl:flex
+                      "
+                    >
+                      →
+                    </button>
+                  )}
+
+                  {/* DESKTOP LEFT ARROW */}
+
+                  {canGoPrevious && (
+                    <button
+                      type="button"
+                      onClick={previousEvents}
+                      aria-label="Previous events"
+                      className="
+                        absolute
+                        -left-4
+                        top-1/2
+                        z-20
+                        hidden
+                        h-12
+                        w-12
+                        -translate-y-1/2
+                        items-center
+                        justify-center
+                        border
+                        border-black
+                        bg-black
+                        text-xl
+                        font-bold
+                        text-white
+                        shadow-lg
+                        transition-all
+                        hover:bg-[#FFD400]
+                        hover:text-black
+                        xl:flex
+                      "
+                    >
+                      ←
+                    </button>
+                  )}
+                </div>
+
+                {/* TABLET / MOBILE ARROWS */}
+
+                <div className="mt-5 flex justify-end gap-2 xl:hidden">
+                  <button
+                    type="button"
+                    onClick={previousEvents}
+                    disabled={!canGoPrevious}
+                    aria-label="Previous events"
+                    className={`
+                      flex
+                      h-11
+                      w-11
+                      items-center
+                      justify-center
+                      border
+                      border-black
+                      text-lg
+                      font-bold
+                      ${
+                        canGoPrevious
+                          ? "bg-black text-white hover:bg-[#FFD400] hover:text-black"
+                          : "cursor-not-allowed bg-white text-black/20"
+                      }
+                    `}
+                  >
+                    ←
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={nextEvents}
+                    disabled={!canGoNext}
+                    aria-label="Next events"
+                    className={`
+                      flex
+                      h-11
+                      w-11
+                      items-center
+                      justify-center
+                      border
+                      border-black
+                      text-lg
+                      font-bold
+                      ${
+                        canGoNext
+                          ? "bg-black text-white hover:bg-[#FFD400] hover:text-black"
+                          : "cursor-not-allowed bg-white text-black/20"
+                      }
+                    `}
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div
+              className="
+                border
+                border-black/10
+                bg-white
+                px-6
+                py-16
+                text-center
+              "
+            >
+              <p
+                className="
+                  text-sm
+                  font-black
+                  uppercase
+                  tracking-[0.1em]
+                "
+              >
+                NO UPCOMING EVENTS
+              </p>
             </div>
-
-            {/* RIGHT ARROW */}
-
-            {canGoNext && (
-              <button
-                type="button"
-                onClick={nextEvents}
-                aria-label="Next events"
-                className="absolute -right-4 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-black bg-black text-xl font-bold text-white shadow-lg transition-all hover:bg-[#FFD400] hover:text-black xl:flex"
-              >
-                →
-              </button>
-            )}
-
-            {/* LEFT ARROW */}
-
-            {canGoPrevious && (
-              <button
-                type="button"
-                onClick={previousEvents}
-                aria-label="Previous events"
-                className="absolute -left-4 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-black bg-black text-xl font-bold text-white shadow-lg transition-all hover:bg-[#FFD400] hover:text-black xl:flex"
-              >
-                ←
-              </button>
-            )}
-          </div>
-
-          {/* MOBILE ARROWS */}
-
-          <div className="mt-5 flex justify-end gap-2 xl:hidden">
-            <button
-              type="button"
-              onClick={previousEvents}
-              disabled={!canGoPrevious}
-              aria-label="Previous events"
-              className={`flex h-11 w-11 items-center justify-center border border-black text-lg font-bold ${
-                canGoPrevious
-                  ? "bg-black text-white hover:bg-[#FFD400] hover:text-black"
-                  : "cursor-not-allowed bg-white text-black/20"
-              }`}
-            >
-              ←
-            </button>
-
-            <button
-              type="button"
-              onClick={nextEvents}
-              disabled={!canGoNext}
-              aria-label="Next events"
-              className={`flex h-11 w-11 items-center justify-center border border-black text-lg font-bold ${
-                canGoNext
-                  ? "bg-black text-white hover:bg-[#FFD400] hover:text-black"
-                  : "cursor-not-allowed bg-white text-black/20"
-              }`}
-            >
-              →
-            </button>
-          </div>
+          )}
         </div>
       </section>
+
+      {/* =====================================================
+          OUR PARTNERS
+      ===================================================== */}
+
+      <PartnersSection />
     </main>
+  );
+}
+
+/* =========================================================
+   PARTNER LOGOS
+========================================================= */
+
+const partnerLogos = [
+  "WILKINS.PNG",
+  "VELORIAN.PNG",
+  "TMR.PNG",
+  "TRONIX.PNG",
+  "TITAN PH.PNG",
+  "THE PINK INC.PNG",
+  "STARBALM.PNG",
+  "SIP PLUS.PNG",
+  "RUDY PROJECT.PNG",
+  "ROTARY.PNG",
+  "REV.PNG",
+  "QUAKER.PNG",
+  "PLANET SPORTS.PNG",
+  "PICKLEBALL PH.PNG",
+  "PHILSTAR.PNG",
+  "OGAWA.PNG",
+  "NUTRIFIZZ.PNG",
+  "MIZUNO.PNG",
+  "MET PARK.PNG",
+  "MET LIVE.PNG",
+  "LISTERINE.PNG",
+  "LINDT.PNG",
+  "LANSON.PNG",
+  "LANGSDOM.PNG",
+  "JCI.PNG",
+  "IMODIUM.PNG",
+  "HYDRO AID.PNG",
+  "Herbalife - Colored.PNG",
+  "Goodday Friz.PNG",
+  "GARMIN.PNG",
+  "FNG.PNG",
+  "FITBAR.PNG",
+  "FEDERAL LAND.PNG",
+  "EVER ORGANICS.PNG",
+  "DOOH.PNG",
+  "CARMAN'S.PNG",
+  "AVOLUTION.PNG",
+  "ACER.PNG",
+];
+
+/* =========================================================
+   PARTNERS SECTION
+========================================================= */
+
+function PartnersSection() {
+  return (
+    <section className="bg-white py-10 sm:py-14 lg:py-16">
+      <div
+        className="
+          mx-auto
+          max-w-[1600px]
+          px-5
+          sm:px-6
+          lg:px-8
+        "
+      >
+        <div
+          className="
+            mb-7
+            flex
+            items-center
+            gap-3
+            sm:mb-10
+          "
+        >
+          <span className="h-[3px] w-7 bg-[#FFD400]" />
+
+          <h2
+            className="
+              text-[15px]
+              font-black
+              uppercase
+              tracking-[0.03em]
+              text-black
+              sm:text-[18px]
+            "
+          >
+            OUR PARTNERS
+          </h2>
+        </div>
+
+        <div
+          className="
+            grid
+            grid-cols-4
+            items-center
+            gap-x-2
+            gap-y-5
+            sm:grid-cols-4
+            sm:gap-x-5
+            sm:gap-y-7
+            md:grid-cols-5
+            md:gap-x-7
+            md:gap-y-8
+            lg:grid-cols-6
+            lg:gap-x-8
+            lg:gap-y-10
+            xl:grid-cols-7
+            xl:gap-x-10
+            xl:gap-y-12
+          "
+        >
+          {partnerLogos.map((logo) => (
+            <div
+              key={logo}
+              className="
+                flex
+                h-[62px]
+                w-full
+                items-center
+                justify-center
+                overflow-hidden
+                bg-white
+                px-1
+                py-1
+                sm:h-[82px]
+                sm:px-2
+                md:h-[95px]
+                md:px-3
+                lg:h-[110px]
+                lg:px-4
+                xl:h-[120px]
+              "
+            >
+              <img
+                src={`/images/partners/${encodeURIComponent(
+                  logo
+                )}`}
+                alt={logo.replace(/\.[^/.]+$/, "")}
+                loading="lazy"
+                className="
+                  block
+                  h-auto
+                  w-auto
+                  max-h-[48px]
+                  max-w-[88px]
+                  object-contain
+                  transition-transform
+                  duration-300
+                  hover:scale-110
+                  sm:max-h-[62px]
+                  sm:max-w-[125px]
+                  md:max-h-[72px]
+                  md:max-w-[145px]
+                  lg:max-h-[82px]
+                  lg:max-w-[165px]
+                  xl:max-h-[92px]
+                  xl:max-w-[185px]
+                "
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -503,19 +1127,108 @@ function StatItem({
   label: string;
 }) {
   return (
-    <div className="flex items-center gap-4 border-b border-white/10 px-5 py-4 last:border-b-0">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/20 text-[#FFD400]">
+    <div
+      className="
+        flex
+        items-center
+        gap-4
+        border-b
+        border-white/10
+        px-5
+        py-4
+        last:border-b-0
+      "
+    >
+      <div
+        className="
+          flex
+          h-8
+          w-8
+          shrink-0
+          items-center
+          justify-center
+          border
+          border-white/20
+          text-[#FFD400]
+        "
+      >
         ✦
       </div>
 
       <div>
-        <div className="text-[22px] font-black leading-none text-[#FFD400]">
+        <div
+          className="
+            text-[22px]
+            font-black
+            leading-none
+            text-[#FFD400]
+          "
+        >
           {number}
         </div>
 
-        <div className="mt-1 text-[7px] font-black uppercase tracking-[0.08em] text-white">
+        <div
+          className="
+            mt-1
+            text-[7px]
+            font-black
+            uppercase
+            tracking-[0.08em]
+            text-white
+          "
+        >
           {label}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================
+   MOBILE STAT
+========================================================= */
+
+function MobileStat({
+  number,
+  label,
+}: {
+  number: string;
+  label: string;
+}) {
+  return (
+    <div
+      className="
+        flex
+        min-h-[82px]
+        flex-col
+        items-center
+        justify-center
+        px-2
+        text-center
+      "
+    >
+      <div
+        className="
+          text-[22px]
+          font-black
+          leading-none
+          text-[#FFD400]
+        "
+      >
+        {number}
+      </div>
+
+      <div
+        className="
+          mt-2
+          text-[7px]
+          font-black
+          uppercase
+          tracking-[0.08em]
+          text-white
+        "
+      >
+        {label}
       </div>
     </div>
   );
@@ -533,118 +1246,245 @@ function EventCard({
   return (
     <Link
       href="/events"
-      className="group block overflow-hidden border border-black/10 bg-white transition-all duration-300 hover:-translate-y-2 hover:border-[#FFD400] hover:shadow-[0_18px_40px_rgba(0,0,0,0.14)]"
+      className="
+        group
+        block
+        overflow-hidden
+        border
+        border-black/10
+        bg-white
+        transition-all
+        duration-300
+        hover:-translate-y-2
+        hover:border-[#FFD400]
+        hover:shadow-[0_18px_40px_rgba(0,0,0,0.14)]
+      "
     >
       {/* IMAGE */}
 
-      <div className="relative h-[220px] overflow-hidden bg-black">
+      <div
+        className="
+          relative
+          h-[220px]
+          overflow-hidden
+          bg-black
+        "
+      >
         <img
           src={event.image}
           alt={event.title}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          loading="lazy"
+          className="
+            absolute
+            inset-0
+            h-full
+            w-full
+            object-cover
+            transition-transform
+            duration-700
+            group-hover:scale-105
+          "
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+        <div
+          className="
+            absolute
+            inset-0
+            bg-gradient-to-t
+            from-black
+            via-black/30
+            to-transparent
+          "
+        />
 
-        {/* OFFICIAL */}
-
-        <div className="absolute left-3 top-3 z-10 bg-black px-2.5 py-1.5">
-          <span className="text-[7px] font-black uppercase tracking-[0.08em] text-[#FFD400]">
-            OFFICIAL
-          </span>
-        </div>
-
-        {/* CALENDAR */}
-
-        <div className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center border border-[#FFD400]/70 bg-black/70 text-[#FFD400]">
-          <CalendarIcon />
-        </div>
+        <div
+          className="
+            absolute
+            -right-12
+            top-0
+            h-[240px]
+            w-[55px]
+            rotate-[18deg]
+            bg-[#FFD400]/20
+          "
+        />
 
         {/* EVENT TITLE */}
 
-        <div className="absolute bottom-4 left-4 right-4 z-10">
-          <span className="mb-2 inline-block bg-[#FFD400] px-2 py-1 text-[7px] font-black uppercase text-black">
-            {event.category.split(" • ")[0]}
-          </span>
+        <div
+          className="
+            absolute
+            bottom-4
+            left-4
+            right-4
+            z-10
+          "
+        >
+          <p
+            className="
+              text-[9px]
+              font-black
+              uppercase
+              tracking-[0.08em]
+              text-[#FFD400]
+            "
+          >
+            {event.year}
+          </p>
 
-          <h3 className="text-[21px] font-black uppercase leading-[0.9] tracking-[-0.03em] text-white">
+          <h3
+            className="
+              mt-1
+              text-[17px]
+              font-black
+              uppercase
+              leading-[0.95]
+              text-white
+            "
+          >
             {event.title}
           </h3>
-
-          <p className="mt-2 text-[9px] font-black uppercase text-[#FFD400]">
-            {event.subtitle}
-          </p>
         </div>
       </div>
 
-      {/* COUNTDOWN TIMER */}
+      {/* EVENT INFORMATION */}
 
-      <CountdownTimer targetDate={event.targetDate} />
+      <div className="bg-black">
+        {/* COUNTDOWN */}
 
-      {/* CARD INFORMATION */}
-
-      <div
-        className="p-4"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(0,0,0,0.018) 1px, transparent 1px)",
-          backgroundSize: "100% 8px",
-        }}
-      >
-        {/* DATE / LOCATION */}
-
-        <div className="flex gap-3 border-b border-black/10 pb-4">
-          {/* DATE */}
-
-          <div className="flex h-[58px] w-[48px] shrink-0 flex-col items-center justify-center border border-black/15">
-            <span className="text-[7px] font-black uppercase text-black/60">
-              {event.date.split(" ")[0]}
-            </span>
-
-            <span className="text-[17px] font-black leading-none text-black">
-              {event.date.split(" ")[1] || "—"}
-            </span>
-
-            <span className="text-[6px] font-black text-black/50">
-              {event.date.split(" ")[2] || "2026"}
+        {event.targetDate ? (
+          <CountdownTimer
+            targetDate={event.targetDate}
+          />
+        ) : (
+          <div
+            className="
+              flex
+              min-h-[92px]
+              items-center
+              justify-center
+              px-4
+            "
+          >
+            <span
+              className="
+                text-center
+                text-[10px]
+                font-black
+                uppercase
+                tracking-[0.12em]
+                text-[#FFD400]
+              "
+            >
+              EVENT DETAILS COMING SOON
             </span>
           </div>
+        )}
 
-          {/* LOCATION */}
+        {/* DETAILS */}
 
-          <div className="pt-1">
-            <p className="text-[8px] font-black uppercase leading-4 text-black">
-              ● {event.location}
-            </p>
+        <div
+          className="
+            border-t
+            border-white/10
+            bg-white
+            px-4
+            py-5
+          "
+        >
+          <div className="flex gap-3">
+            {/* DATE */}
 
-            <p className="mt-1 text-[8px] font-black uppercase leading-4 text-black/70">
-              {event.category}
-            </p>
+            <div
+              className="
+                flex
+                w-[55px]
+                shrink-0
+                flex-col
+                items-center
+                justify-center
+                border
+                border-black/15
+                bg-white
+                px-2
+                py-2
+              "
+            >
+              <span
+                className="
+                  text-[8px]
+                  font-black
+                  uppercase
+                  text-black
+                "
+              >
+                {event.month}
+              </span>
+
+              <span
+                className="
+                  text-[22px]
+                  font-black
+                  leading-none
+                  text-black
+                "
+              >
+                {event.day}
+              </span>
+
+              <span
+                className="
+                  text-[7px]
+                  font-bold
+                  text-black/60
+                "
+              >
+                {event.year}
+              </span>
+            </div>
+
+            {/* DETAILS */}
+
+            <div
+              className="
+                flex
+                min-w-0
+                flex-1
+                flex-col
+                justify-center
+              "
+            >
+              <div className="flex items-center gap-2">
+                <CalendarIcon />
+
+                <span
+                  className="
+                    truncate
+                    text-[9px]
+                    font-black
+                    uppercase
+                    tracking-[0.03em]
+                    text-black
+                  "
+                >
+                  {event.location}
+                </span>
+              </div>
+
+              <p
+                className="
+                  mt-3
+                  text-[9px]
+                  font-black
+                  uppercase
+                  tracking-[0.05em]
+                  text-black
+                "
+              >
+                {event.distance}
+              </p>
+            </div>
           </div>
-        </div>
-
-        {/* TITLE */}
-
-        <h4 className="mt-4 text-[10px] font-black uppercase leading-4 text-black">
-          {event.title}
-        </h4>
-
-        {/* DESCRIPTION */}
-
-        <p className="mt-2 line-clamp-3 text-[9px] leading-4 text-black/60">
-          Official HyveSports event. Discover the event
-          details, schedule, location, and registration
-          information.
-        </p>
-
-        {/* BUTTON */}
-
-        <div className="mt-4 flex w-full items-center justify-center border border-black px-4 py-3 text-[9px] font-black uppercase text-black transition-all group-hover:bg-black group-hover:text-white">
-          VIEW EVENT
-
-          <span className="ml-4 text-[#D4AF00]">
-            →
-          </span>
         </div>
       </div>
     </Link>
@@ -658,7 +1498,7 @@ function EventCard({
 function CountdownTimer({
   targetDate,
 }: {
-  targetDate?: string;
+  targetDate: string;
 }) {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -668,64 +1508,78 @@ function CountdownTimer({
   });
 
   useEffect(() => {
-    if (!targetDate) return;
-
     const calculateTimeLeft = () => {
+      const target =
+        new Date(targetDate).getTime();
+
+      const now = Date.now();
+
       const difference =
-        new Date(targetDate).getTime() -
-        new Date().getTime();
+        target - now;
 
       if (difference <= 0) {
-        setTimeLeft({
+        return {
           days: 0,
           hours: 0,
           minutes: 0,
           seconds: 0,
-        });
-
-        return;
+        };
       }
 
-      setTimeLeft({
+      return {
         days: Math.floor(
-          difference / (1000 * 60 * 60 * 24)
+          difference /
+            (1000 * 60 * 60 * 24)
         ),
 
         hours: Math.floor(
-          (difference / (1000 * 60 * 60)) % 24
+          (difference /
+            (1000 * 60 * 60)) %
+            24
         ),
 
         minutes: Math.floor(
-          (difference / (1000 * 60)) % 60
+          (difference /
+            (1000 * 60)) %
+            60
         ),
 
         seconds: Math.floor(
-          (difference / 1000) % 60
+          (difference / 1000) %
+            60
         ),
-      });
+      };
     };
 
-    calculateTimeLeft();
+    const interval =
+      window.setInterval(() => {
+        setTimeLeft(
+          calculateTimeLeft()
+        );
+      }, 1000);
 
-    const timer = setInterval(
-      calculateTimeLeft,
-      1000
-    );
-
-    return () => clearInterval(timer);
+    return () => {
+      window.clearInterval(interval);
+    };
   }, [targetDate]);
 
-  if (!targetDate) {
-    return null;
-  }
-
   return (
-    <div className="border-b border-black/10 bg-black px-3 py-3">
-      <p className="mb-2 text-center text-[7px] font-black uppercase tracking-[0.12em] text-[#FFD400]">
-        EVENT STARTS IN
-      </p>
+    <div className="bg-black px-3 py-4">
+      <div className="mb-3 text-center">
+        <span
+          className="
+            text-[8px]
+            font-black
+            uppercase
+            tracking-[0.18em]
+            text-[#FFD400]
+          "
+        >
+          EVENT STARTS IN
+        </span>
+      </div>
 
-      <div className="grid grid-cols-4 gap-1">
+      <div className="grid grid-cols-4 gap-2">
         <CountdownUnit
           value={timeLeft.days}
           label="DAYS"
@@ -762,14 +1616,41 @@ function CountdownUnit({
   label: string;
 }) {
   return (
-    <div className="text-center">
-      <div className="text-[15px] font-black leading-none text-white">
+    <div
+      className="
+        flex
+        min-h-[58px]
+        flex-col
+        items-center
+        justify-center
+        border
+        border-white/20
+        bg-[#111111]
+      "
+    >
+      <span
+        className="
+          text-[21px]
+          font-black
+          leading-none
+          text-white
+        "
+      >
         {String(value).padStart(2, "0")}
-      </div>
+      </span>
 
-      <div className="mt-1 text-[6px] font-black uppercase tracking-[0.08em] text-white/60">
+      <span
+        className="
+          mt-2
+          text-[7px]
+          font-black
+          uppercase
+          tracking-[0.08em]
+          text-white/60
+        "
+      >
         {label}
-      </div>
+      </span>
     </div>
   );
 }
@@ -781,8 +1662,8 @@ function CountdownUnit({
 function CalendarIcon() {
   return (
     <svg
-      width="17"
-      height="17"
+      width="14"
+      height="14"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -790,6 +1671,7 @@ function CalendarIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className="mt-[1px] shrink-0"
     >
       <rect
         x="3"

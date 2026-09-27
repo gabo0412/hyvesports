@@ -5,18 +5,84 @@ export default function Footer() {
     <footer className="w-full bg-black text-white">
       <div className="h-px w-full bg-white/10" />
 
-      <div className="mx-auto flex min-h-[84px] w-full max-w-[1440px] items-center px-6 sm:px-10 lg:px-12">
-        <div className="flex w-full items-center justify-between gap-6">
-          {/* COPYRIGHT */}
-          <div className="shrink-0">
-            <p className="text-[8px] font-black uppercase tracking-[0.08em] text-white">
+      <div
+        className="
+          mx-auto
+          w-full
+          max-w-[1440px]
+          px-5
+          py-6
+          sm:px-10
+          sm:py-7
+          lg:px-12
+          lg:py-0
+        "
+      >
+        <div
+          className="
+            flex
+            w-full
+            flex-col
+            items-center
+            justify-center
+            gap-6
+
+            sm:gap-6
+
+            lg:min-h-[84px]
+            lg:flex-row
+            lg:items-center
+            lg:justify-between
+            lg:gap-6
+          "
+        >
+          {/* =====================================================
+              COPYRIGHT
+          ===================================================== */}
+          <div
+            className="
+              shrink-0
+              text-center
+
+              lg:text-left
+            "
+          >
+            <p
+              className="
+                whitespace-nowrap
+                text-[8px]
+                font-black
+                uppercase
+                tracking-[0.08em]
+                text-white
+              "
+            >
               © 2026 HYVESPORTS. ALL RIGHTS RESERVED.
             </p>
           </div>
 
-          {/* SOCIAL MEDIA */}
-          <div className="flex items-center gap-3">
-            <span className="mr-2 text-[7px] font-black uppercase tracking-[0.15em] text-white/50">
+          {/* =====================================================
+              SOCIAL MEDIA
+          ===================================================== */}
+          <div
+            className="
+              flex
+              items-center
+              justify-center
+              gap-3
+            "
+          >
+            <span
+              className="
+                mr-1
+                text-[7px]
+                font-black
+                uppercase
+                tracking-[0.15em]
+                text-white/50
+                sm:mr-2
+              "
+            >
               Follow Us
             </span>
 
@@ -24,7 +90,22 @@ export default function Footer() {
             <a
               href="#"
               aria-label="Facebook"
-              className="flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-all duration-300 hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
+              className="
+                flex
+                h-8
+                w-8
+                shrink-0
+                items-center
+                justify-center
+                border
+                border-white/20
+                text-white
+                transition-all
+                duration-300
+                hover:border-[#FFD400]
+                hover:bg-[#FFD400]
+                hover:text-black
+              "
             >
               <svg
                 viewBox="0 0 24 24"
@@ -38,7 +119,22 @@ export default function Footer() {
             <a
               href="#"
               aria-label="Instagram"
-              className="flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-all duration-300 hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
+              className="
+                flex
+                h-8
+                w-8
+                shrink-0
+                items-center
+                justify-center
+                border
+                border-white/20
+                text-white
+                transition-all
+                duration-300
+                hover:border-[#FFD400]
+                hover:bg-[#FFD400]
+                hover:text-black
+              "
             >
               <svg
                 viewBox="0 0 24 24"
@@ -60,7 +156,22 @@ export default function Footer() {
             <a
               href="#"
               aria-label="YouTube"
-              className="flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-all duration-300 hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
+              className="
+                flex
+                h-8
+                w-8
+                shrink-0
+                items-center
+                justify-center
+                border
+                border-white/20
+                text-white
+                transition-all
+                duration-300
+                hover:border-[#FFD400]
+                hover:bg-[#FFD400]
+                hover:text-black
+              "
             >
               <svg
                 viewBox="0 0 24 24"
@@ -71,18 +182,46 @@ export default function Footer() {
             </a>
           </div>
 
-          {/* RIGHT LINKS */}
-          <div className="flex items-center gap-6">
+          {/* =====================================================
+              RIGHT LINKS
+          ===================================================== */}
+          <div
+            className="
+              flex
+              items-center
+              justify-center
+              gap-6
+              sm:gap-8
+            "
+          >
             <Link
               href="/contact"
-              className="text-[8px] font-black uppercase text-white transition-colors duration-300 hover:text-[#FFD400]"
+              className="
+                whitespace-nowrap
+                text-[8px]
+                font-black
+                uppercase
+                text-white
+                transition-colors
+                duration-300
+                hover:text-[#FFD400]
+              "
             >
               Contact
             </Link>
 
             <Link
               href="/partner-with-us"
-              className="text-[8px] font-black uppercase text-white transition-colors duration-300 hover:text-[#FFD400]"
+              className="
+                whitespace-nowrap
+                text-[8px]
+                font-black
+                uppercase
+                text-white
+                transition-colors
+                duration-300
+                hover:text-[#FFD400]
+              "
             >
               Partner With Us
             </Link>

@@ -12,18 +12,77 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
 }
 
 body {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+
   background: var(--background);
   color: var(--foreground);
+
   font-family: Arial, Helvetica, sans-serif;
 }
+
+body > * {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Next.js root */
+#__next {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* =========================================================
+   MOBILE WIDTH FIX
+========================================================= */
+
+main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/*
+  Prevent containers, grids and flex elements from
+  accidentally forcing the mobile page wider/narrower.
+*/
+section,
+header,
+footer,
+nav,
+div {
+  min-width: 0;
+}
+
+/* =========================================================
+   EVENT CAROUSEL DESKTOP ANIMATIONS
+========================================================= */
+
 @keyframes eventsNext {
   0% {
     opacity: 1;
@@ -75,6 +134,11 @@ body {
 .animate-events-previous {
   animation: eventsPrevious 350ms ease-in-out;
 }
+
+/* =========================================================
+   EVENT FLOAT ANIMATION
+========================================================= */
+
 @keyframes eventFloatIn {
   0% {
     opacity: 0;
@@ -120,8 +184,42 @@ body {
   animation-delay: 350ms;
 }
 
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .event-float-in {
     animation: none;
+  }
+
+  .animate-events-next,
+  .animate-events-previous {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 1023px) {
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 }
