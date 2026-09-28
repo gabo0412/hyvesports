@@ -17,7 +17,7 @@ const sponsorshipPackages = [
       "Social media & digital exposure",
       "Complimentary race slots",
     ],
-    icon: "♔",
+    icon: "♛",
   },
   {
     level: "Silver",
@@ -44,7 +44,7 @@ const sponsorshipPackages = [
       "On-ground signage",
       "Complimentary race slots",
     ],
-    icon: "♢",
+    icon: "◆",
   },
 ];
 
@@ -67,9 +67,7 @@ export default function PartnerWithUsPage() {
         </div>
 
         <div className="relative mx-auto grid min-h-[350px] max-w-[1440px] lg:grid-cols-2">
-          {/* =====================================================
-              HERO COPY
-          ====================================================== */}
+          {/* HERO COPY */}
 
           <div className="relative z-10 flex flex-col justify-center px-6 py-14 sm:px-10 lg:px-12 xl:px-16">
             <div className="mb-4">
@@ -90,9 +88,7 @@ export default function PartnerWithUsPage() {
             </p>
           </div>
 
-          {/* =====================================================
-              HERO VISUAL
-          ====================================================== */}
+          {/* HERO VISUAL */}
 
           <div className="relative hidden min-h-[350px] overflow-hidden lg:block">
             <img
@@ -102,8 +98,6 @@ export default function PartnerWithUsPage() {
             />
 
             <div className="absolute inset-0 bg-black/10" />
-
-            {/* Bottom branding */}
 
             <div className="absolute bottom-6 right-8 text-right">
               <p className="text-[8px] font-black uppercase tracking-[0.15em] text-[#FFD400]">
@@ -123,9 +117,7 @@ export default function PartnerWithUsPage() {
       ========================================================== */}
 
       <section className="relative overflow-hidden bg-white px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
-        {/* =====================================================
-            BACKGROUND TEXTURE
-        ====================================================== */}
+        {/* BACKGROUND TEXTURE */}
 
         <div
           aria-hidden="true"
@@ -147,9 +139,7 @@ export default function PartnerWithUsPage() {
           className="pointer-events-none absolute left-[-100px] top-[250px] h-[520px] w-[7px] rotate-[18deg] bg-[#FFD400]/30"
         />
 
-        {/* =====================================================
-            DOT TEXTURE - TOP RIGHT
-        ====================================================== */}
+        {/* DOT TEXTURE - TOP RIGHT */}
 
         <div
           aria-hidden="true"
@@ -161,9 +151,7 @@ export default function PartnerWithUsPage() {
           }}
         />
 
-        {/* =====================================================
-            DOT TEXTURE - BOTTOM LEFT
-        ====================================================== */}
+        {/* DOT TEXTURE - BOTTOM LEFT */}
 
         <div
           aria-hidden="true"
@@ -175,9 +163,7 @@ export default function PartnerWithUsPage() {
           }}
         />
 
-        {/* =====================================================
-            DIAGONAL GRID
-        ====================================================== */}
+        {/* DIAGONAL GRID */}
 
         <div
           aria-hidden="true"
@@ -207,9 +193,7 @@ export default function PartnerWithUsPage() {
           ====================================================== */}
 
           <div className="grid gap-5 md:grid-cols-2">
-            {/* =================================================
-                SPONSORS & BRANDS
-            ================================================== */}
+            {/* SPONSORS & BRANDS */}
 
             <div
               className="
@@ -221,8 +205,6 @@ export default function PartnerWithUsPage() {
                 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)]
               "
             >
-              {/* Animated yellow fill */}
-
               <div
                 aria-hidden="true"
                 className="
@@ -236,8 +218,6 @@ export default function PartnerWithUsPage() {
                 "
               />
 
-              {/* Decorative diagonal */}
-
               <div
                 aria-hidden="true"
                 className="
@@ -249,18 +229,16 @@ export default function PartnerWithUsPage() {
                 "
               />
 
-              {/* Content */}
-
               <div className="relative z-10 flex w-full flex-col justify-center p-6 sm:p-7">
                 <div className="flex items-start gap-5">
-                  {/* Icon */}
+                  {/* FILLED HEART */}
 
                   <div
                     className="
                       flex h-14 w-14 shrink-0 items-center justify-center
                       rounded-md
                       border border-[#FFD400]
-                      text-2xl text-[#FFD400]
+                      text-3xl leading-none text-[#FFD400]
                       transition-all duration-500
                       group-hover:border-black
                       group-hover:text-black
@@ -268,12 +246,10 @@ export default function PartnerWithUsPage() {
                       group-hover:scale-105
                     "
                   >
-                    ♡
+                    ♥
                   </div>
 
                   <div>
-                    {/* Title */}
-
                     <h3
                       className="
                         text-xl font-black uppercase leading-none
@@ -284,8 +260,6 @@ export default function PartnerWithUsPage() {
                     >
                       For Sponsors &amp; Brands
                     </h3>
-
-                    {/* Description */}
 
                     <p
                       className="
@@ -299,8 +273,6 @@ export default function PartnerWithUsPage() {
                       Increase brand visibility and connect with a highly
                       engaged and passionate sports community.
                     </p>
-
-                    {/* Button */}
 
                     <Link
                       href="/contact"
@@ -334,8 +306,6 @@ export default function PartnerWithUsPage() {
                 </div>
               </div>
 
-              {/* Dot pattern */}
-
               <div
                 aria-hidden="true"
                 className="
@@ -353,9 +323,7 @@ export default function PartnerWithUsPage() {
               />
             </div>
 
-            {/* =================================================
-                EVENT ORGANIZERS
-            ================================================== */}
+            {/* EVENT ORGANIZERS */}
 
             <div
               className="
@@ -367,8 +335,6 @@ export default function PartnerWithUsPage() {
                 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)]
               "
             >
-              {/* Animated black fill */}
-
               <div
                 aria-hidden="true"
                 className="
@@ -382,8 +348,6 @@ export default function PartnerWithUsPage() {
                 "
               />
 
-              {/* Decorative diagonal */}
-
               <div
                 aria-hidden="true"
                 className="
@@ -395,18 +359,16 @@ export default function PartnerWithUsPage() {
                 "
               />
 
-              {/* Content */}
-
               <div className="relative z-10 flex w-full flex-col justify-center p-6 sm:p-7">
                 <div className="flex items-start gap-5">
-                  {/* Icon */}
+                  {/* FILLED SQUARE */}
 
                   <div
                     className="
                       flex h-14 w-14 shrink-0 items-center justify-center
                       rounded-md
                       border border-black
-                      text-2xl text-black
+                      text-3xl leading-none text-black
                       transition-all duration-500
                       group-hover:border-[#FFD400]
                       group-hover:text-[#FFD400]
@@ -418,8 +380,6 @@ export default function PartnerWithUsPage() {
                   </div>
 
                   <div>
-                    {/* Title */}
-
                     <h3
                       className="
                         text-xl font-black uppercase leading-none
@@ -430,8 +390,6 @@ export default function PartnerWithUsPage() {
                     >
                       For Event Organizers
                     </h3>
-
-                    {/* Description */}
 
                     <p
                       className="
@@ -445,8 +403,6 @@ export default function PartnerWithUsPage() {
                       Looking for a reliable partner to manage and produce your
                       next sporting event? We&apos;ve got you covered.
                     </p>
-
-                    {/* Button */}
 
                     <Link
                       href="/contact"
@@ -478,8 +434,6 @@ export default function PartnerWithUsPage() {
                   </div>
                 </div>
               </div>
-
-              {/* Decorative dots */}
 
               <div
                 aria-hidden="true"
@@ -524,7 +478,7 @@ export default function PartnerWithUsPage() {
               <div
                 key={packageItem.level}
                 className="
-                  group relative flex h-[268px] flex-col overflow-hidden rounded-md
+                  group relative flex h-[330px] flex-col overflow-hidden rounded-md
                   border border-black/10
                   bg-white
                   shadow-[0_10px_30px_rgba(0,0,0,0.05)]
@@ -534,28 +488,28 @@ export default function PartnerWithUsPage() {
                   hover:shadow-[0_16px_35px_rgba(0,0,0,0.09)]
                 "
               >
-                {/* =================================================
-                    PACKAGE CONTENT
-                ================================================== */}
+                {/* PACKAGE CONTENT */}
 
                 <div className="grid min-h-0 flex-1 grid-cols-[64px_1fr]">
-                  {/* =================================================
-                      LEVEL
-                  ================================================== */}
+                  {/* LEVEL */}
 
-                  <div className="flex flex-col items-center justify-center border-r border-black/10 px-2 py-5">
-                    <span className="text-2xl text-[#FFD400]">
+                  <div className="flex flex-col items-center justify-start border-r border-black/10 px-2 pt-6">
+                    <span
+                      className="
+                        text-3xl font-black leading-none text-[#FFD400]
+                        transition-transform duration-300
+                        group-hover:scale-110
+                      "
+                    >
                       {packageItem.icon}
                     </span>
 
-                    <p className="mt-2 text-[10px] font-black uppercase">
+                    <p className="mt-3 text-[10px] font-black uppercase">
                       {packageItem.level}
                     </p>
                   </div>
 
-                  {/* =================================================
-                      DETAILS
-                  ================================================== */}
+                  {/* DETAILS */}
 
                   <div className="flex min-h-0 flex-col p-5">
                     <h3 className="text-base font-black uppercase">
@@ -579,13 +533,13 @@ export default function PartnerWithUsPage() {
                       ))}
                     </ul>
 
-                    {/* Get Proposal */}
+                    {/* GET PROPOSAL */}
 
                     <Link
                       href="/contact"
                       className="
                         mt-auto
-                        flex h-[36px] w-full
+                        flex h-[38px] w-full
                         shrink-0
                         items-center justify-center gap-3
                         bg-black px-4
@@ -597,28 +551,10 @@ export default function PartnerWithUsPage() {
                     >
                       Get Proposal
 
-                      <span className="text-[#FFD400]">
-                        →
-                      </span>
+                      <span className="text-[#FFD400]">→</span>
                     </Link>
                   </div>
                 </div>
-
-                {/* Decorative corner */}
-
-                <div
-                  aria-hidden="true"
-                  className="
-                    pointer-events-none
-                    absolute bottom-0 right-0
-                    h-10 w-10
-                    translate-x-5 translate-y-5
-                    rotate-45
-                    bg-[#FFD400]/20
-                    transition-all duration-300
-                    group-hover:bg-[#FFD400]/40
-                  "
-                />
               </div>
             ))}
           </div>

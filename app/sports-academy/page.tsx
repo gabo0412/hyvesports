@@ -10,52 +10,12 @@ export default function SportsAcademyPage() {
           COMING SOON HERO
       ====================================================== */}
       <section className="relative flex min-h-[calc(100vh-80px)] items-center overflow-hidden bg-black text-white">
-        {/* Background texture */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "linear-gradient(45deg, rgba(255,212,0,0.08) 1px, transparent 1px), linear-gradient(-45deg, rgba(255,212,0,0.08) 1px, transparent 1px)",
-            backgroundSize: "55px 55px",
-          }}
-        />
-
-        {/* Yellow glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[-180px] top-1/2 h-[500px] w-[500px] -translate-y-1/2 rounded-full bg-[#FFD400]/10 blur-3xl"
-        />
-
-        {/* Yellow diagonal shape */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[15%] top-[-20%] h-[150%] w-[90px] -skew-x-[22deg] bg-[#FFD400]/10"
-        />
-
-        {/* Large yellow line */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[18%] top-0 h-full w-[5px] -skew-x-[18deg] bg-[#FFD400]"
-        />
-
-        {/* Dot pattern */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-[15%] right-[7%] h-[150px] w-[190px] opacity-30"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, #FFD400 1.3px, transparent 1.3px)",
-            backgroundSize: "14px 14px",
-          }}
-        />
-
         {/* Content */}
         <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 py-20 sm:px-10 lg:px-12">
           <div className="max-w-[850px]">
             {/* Label */}
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-[3px] w-8 bg-[#FFD400]" />
+              
 
               <p className="text-[10px] font-black uppercase tracking-[0.18em] text-white">
                 HyveSports Academy
@@ -97,7 +57,7 @@ export default function SportsAcademyPage() {
 
             {/* Bottom statement */}
             <div className="mt-16 flex items-center gap-3">
-              <span className="h-[3px] w-12 bg-[#FFD400]" />
+              
 
               <p className="text-[8px] font-black uppercase tracking-[0.16em] text-white/40">
                 Sport. Community. Experience.

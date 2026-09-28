@@ -564,7 +564,7 @@ export default function HomePage() {
 
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="h-[3px] w-7 bg-[#FFD400]" />
+              
 
               <h2
                 className="
@@ -1022,7 +1022,7 @@ function PartnersSection() {
             sm:mb-10
           "
         >
-          <span className="h-[3px] w-7 bg-[#FFD400]" />
+        
 
           <h2
             className="
