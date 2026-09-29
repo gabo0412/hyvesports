@@ -24,9 +24,9 @@ export default function ContactPage() {
               <span className="text-[#FFD400]">Touch.</span>
             </h1>
 
-           <p className="mt-5 max-w-[520px] text-sm leading-6 text-white">
-  Have a question, partnership idea, or event enquiry? We&apos;d love
-  to hear from you.
+           <p className="mt-5 max-w-[550px] text-sm leading-6 text-white">
+  Have an event to build, a partnership to explore, or a question for our team? Lets talk.
+
 </p>
           </div>
 
@@ -54,15 +54,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[1180px]">
 
           {/* BACK BUTTON */}
-          <div className="mb-8">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-3 border border-black bg-black px-5 py-3 text-[9px] font-black uppercase tracking-wide text-white transition-all hover:bg-[#FFD400] hover:text-black"
-            >
-              <span className="text-sm">←</span>
-              Back to Site
-            </Link>
-          </div>
+         
 
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
 
@@ -77,16 +69,18 @@ export default function ContactPage() {
               </div>
 
               <h2 className="max-w-[500px] text-4xl font-black uppercase leading-[0.9] tracking-[-0.045em] text-black sm:text-5xl">
-                Let&apos;s Start
+                Let&apos;s BUILD
+
                 <br />
-                a
-                <br />
-                <span className="text-[#FFD400]">Conversation.</span>
+                
+                
+                <span className="text-[#FFD400]">WHAT&apos;S NEXT.</span>
               </h2>
 
               <p className="mt-5 max-w-[500px] text-sm leading-6 text-black">
-  Whether you&apos;re interested in an upcoming event, Sports
-  Academy, partnership, or event management, send us a message.
+  
+Whether you&apos;re looking to organize an event, explore a partnership, or work with HyveSports, send us a message and our team will get back to you.
+
 </p>
 
               {/* EMAIL */}

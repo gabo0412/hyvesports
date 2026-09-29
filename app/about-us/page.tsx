@@ -90,8 +90,8 @@ export default function AboutUsPage() {
                   sm:leading-6
                 "
               >
-                Creating extraordinary sporting experiences and taking the
-                world of sports to the next level.
+                Creating, managing, and delivering premium sporting experiences that bring people, communities, and brands together.
+
               </p>
 
               {/* Buttons */}
@@ -155,7 +155,7 @@ export default function AboutUsPage() {
               {/* Bottom statement */}
               <div className="mt-9">
                 <p className="text-[7px] font-black uppercase tracking-[0.14em] text-white/70 sm:tracking-[0.16em]">
-                  Sport. Community. Experience.
+                  Sports. Community. Experience.
                 </p>
               </div>
             </div>
@@ -194,7 +194,7 @@ export default function AboutUsPage() {
               </p>
 
               <p className="mt-1 text-[7px] font-bold uppercase tracking-[0.12em] text-white/40">
-                Sport. Community. Experience.
+                Sports. Community. Experience.
               </p>
             </div>
           </div>
@@ -247,22 +247,17 @@ export default function AboutUsPage() {
             <h2 className="w-full max-w-full text-[36px] font-black uppercase leading-[0.88] tracking-[-0.04em] sm:text-[48px]">
               Built On
               <br />
-              <span className="text-[#FFD400]">Passion.</span>
+              <span className="text-[#FFD400]">Sport..</span>
             </h2>
 
             <div className="mt-7 border-l-2 border-black pl-5">
 
               <p className="text-[13px] font-medium leading-7 text-black">
-                HyveSports is a passionate and innovative company dedicated to
-                creating extraordinary sporting events and taking the world of
-                sports to the next level.
+                HyveSports is a sports company creating and delivering experiences that bring people, communities, and brands together.
               </p>
 
               <p className="mt-4 text-[13px] font-medium leading-7 text-black">
-                With our expertise as Race Organizer, organizing mass
-                participation sporting events and our commitment to promoting
-                emerging sports, we have established ourselves as a leading
-                force in the Philippines and throughout Asia.
+                From event production and mass-participation sporting events to emerging sports development, HyveSports builds platforms and experiences that move sport forward across the Philippines and Asia.
               </p>
 
             </div>
@@ -300,16 +295,13 @@ export default function AboutUsPage() {
             <div className="mt-7 border-l-2 border-black pl-5">
 
               <p className="text-[13px] font-medium leading-7 text-black">
-                At HyveSports, our mission is to inspire individuals,
-                communities, and nations through the power of sports. We
-                strive to create unforgettable experiences for participants,
-                spectators, and partners alike.
+                HyveSports inspires individuals, communities, and nations through sport. We create experiences that bring people together and make sport more accessible, engaging, and meaningful.
+
               </p>
 
               <p className="mt-4 text-[13px] font-medium leading-7 text-black">
-                By pushing boundaries and embracing creativity, we aim to
-                elevate the sporting landscape, driving growth and development
-                in the industry.
+               By pushing boundaries and embracing new ideas, HyveSports continues to create opportunities that support the growth and development of sport.
+
               </p>
 
             </div>
@@ -361,10 +353,10 @@ export default function AboutUsPage() {
             </div>
 
             <p className="hidden max-w-[380px] text-right text-[10px] font-medium leading-5 text-white/60 md:block">
-              From large-scale sporting events to the development of emerging
-              sports, HyveSports brings together expertise, creativity, and
-              execution.
+              From event production and mass participation to emerging sports development, HyveSports brings together the expertise, creativity, and execution to build sporting experiences that move people.
+
             </p>
+            
 
           </div>
         </div>
@@ -381,7 +373,7 @@ export default function AboutUsPage() {
           <div className="group relative min-w-0 overflow-hidden bg-black">
 
             <img
-              src="/images/hyve1.jpg"
+              src="/images/hyve11.jpg"
               alt="Event Production and Management"
               className="h-[300px] w-full max-w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[390px]"
             />
@@ -389,9 +381,9 @@ export default function AboutUsPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
             <div className="absolute bottom-5 left-5 z-10">
-              <span className="bg-[#FFD400] px-3 py-2 text-[7px] font-black uppercase text-black">
-                01
-              </span>
+             
+                
+              
             </div>
           </div>
 
@@ -411,16 +403,13 @@ export default function AboutUsPage() {
             </h3>
 
             <p className="mt-6 text-[13px] font-medium leading-7 text-black">
-              Event Production and Management: Our expertise extends beyond the
-              sporting domain. HyveSports boasts a team of skilled professionals
-              experienced in event production and management.
+              From concept and venue selection to logistics, marketing, sponsorship, and on-ground execution, HyveSports manages the details that bring sporting experiences to life.
+
             </p>
 
             <p className="mt-4 text-[13px] font-medium leading-7 text-black">
-              From venue selection and logistics planning to marketing and
-              sponsorship acquisition, we ensure every aspect of an event is
-              meticulously handled, guaranteeing a seamless and successful
-              experience.
+             PLAN. PRODUCE. DELIVER.
+
             </p>
 
           </div>
@@ -455,25 +444,26 @@ export default function AboutUsPage() {
             </h3>
 
             <p className="mt-6 text-[13px] font-medium leading-7 text-black">
-              Mass Participation Sporting Events: We specialize in organizing
-              large-scale sporting events that engage and unite people from
-              diverse backgrounds.
+              HyveSports creates large-scale sporting events that bring people of all backgrounds together through movement, competition, and shared experiences.
             </p>
 
             <p className="mt-4 text-[13px] font-medium leading-7 text-black">
-              From marathons and triathlons to cycling races and obstacle
-              courses, we excel in conceptualizing, planning, and executing
-              events that encourage active lifestyles and foster a sense of
-              camaraderie.
+            From running and triathlon to cycling and obstacle sports, we create experiences that encourage active lifestyles and build communities.
+
             </p>
 
+            <p className="mt-4 text-[13px] font-bold leading-7 text-black">
+           MOVE. COMPETE. CONNECT.
+
+
+            </p>
           </div>
 
           {/* Image - RIGHT */}
           <div className="group relative order-1 min-w-0 overflow-hidden bg-black lg:order-2">
 
             <img
-              src="/images/hyve1.jpg"
+              src="/images/hyve111.jpg"
               alt="Mass participation sporting events"
               className="h-[300px] w-full max-w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[390px]"
             />
@@ -481,9 +471,7 @@ export default function AboutUsPage() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
             <div className="absolute bottom-5 right-5 z-10">
-              <span className="bg-[#FFD400] px-3 py-2 text-[7px] font-black uppercase text-black">
-                02
-              </span>
+             
             </div>
 
           </div>
@@ -500,37 +488,21 @@ export default function AboutUsPage() {
           {/* Images - LEFT */}
           <div className="relative grid min-w-0 grid-cols-2 gap-3">
 
-            <div className="group relative min-w-0 overflow-hidden bg-black">
-
-              <img
-                src="/images/hyve2.jpg"
-                alt="Emerging sports development"
-                className="h-[280px] w-full max-w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[390px]"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-              <div className="absolute bottom-4 left-4 z-10">
-                <span className="text-[8px] font-black text-[#FFD400]">
-                  03A
-                </span>
-              </div>
-
-            </div>
+            
 
             <div className="group relative mt-10 min-w-0 overflow-hidden bg-black sm:mt-14">
 
               <img
-                src="/images/hyve3.jpg"
+                src="/images/hyve33.jpg"
                 alt="Emerging sports development"
-                className="h-[280px] w-full max-w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[390px]"
+                className="h-[300px] w-full max-w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[390px]"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
               <div className="absolute bottom-4 left-4 z-10">
                 <span className="text-[8px] font-black text-[#FFD400]">
-                  03B
+                  
                 </span>
               </div>
 
@@ -553,17 +525,13 @@ export default function AboutUsPage() {
             </h3>
 
             <p className="mt-6 text-[13px] font-medium leading-7 text-black">
-              Emerging Sports Development: Hyve Sports is at the forefront of
-              promoting emerging sports in the Philippines and across Asia. We
-              recognize the potential of these up-and-coming disciplines and
-              work closely with athletes, governing bodies, and sponsors to
-              introduce and nurture these sports.
+             HyveSports creates opportunities for emerging sports to grow through competition, community, and development.
+
             </p>
 
             <p className="mt-4 text-[13px] font-medium leading-7 text-black">
-              By providing platforms for competition, training programs, and
-              infrastructure development, we help these sports thrive and gain
-              recognition.
+              We work with athletes, organizations, governing bodies, and sponsors to build platforms that bring emerging sports to more people.
+
             </p>
 
             <div className="mt-7 grid grid-cols-2 gap-px bg-black/10">
@@ -574,8 +542,7 @@ export default function AboutUsPage() {
                 </p>
 
                 <p className="mt-2 text-[9px] leading-4 text-white/70">
-                  Creating platforms where emerging sports can compete and
-                  grow.
+                   Platforms for emerging sports to compete and grow
                 </p>
               </div>
 
@@ -585,8 +552,8 @@ export default function AboutUsPage() {
                 </p>
 
                 <p className="mt-2 text-[9px] leading-4 text-black/70">
-                  Supporting athletes, organizations, and the wider sporting
-                  community.
+                   Supporting athletes, organizations, and communities.
+
                 </p>
               </div>
 

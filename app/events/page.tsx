@@ -702,11 +702,8 @@ export default function EventsPage() {
             </h1>
 
             <p className="mt-6 max-w-[570px] text-[15px] leading-7 text-white">
-              From exhilarating fun runs
-              to endurance challenges,
-              we create unforgettable
-              sporting experiences that
-              bring people together.
+             From mass-participation races to multisport competitions and emerging sports, we create sporting experiences that bring people together.
+
             </p>
 
             <div className="mt-7">

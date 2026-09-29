@@ -60,7 +60,7 @@ export default function SportsAcademyPage() {
               
 
               <p className="text-[8px] font-black uppercase tracking-[0.16em] text-white/40">
-                Sport. Community. Experience.
+                Sports. Community. Experience.
               </p>
             </div>
           </div>

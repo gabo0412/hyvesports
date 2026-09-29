@@ -83,8 +83,8 @@ export default function PartnerWithUsPage() {
             </h1>
 
             <p className="mt-6 max-w-[500px] text-sm leading-6 text-white">
-              Join hands with HyveSports and be part of creating meaningful
-              sporting experiences that inspire communities and elevate brands.
+              Build sporting experiences with a team that brings together
+              strategy, production, marketing, and execution.
             </p>
           </div>
 
@@ -116,66 +116,9 @@ export default function PartnerWithUsPage() {
           WAYS TO PARTNER
       ========================================================== */}
 
-      <section className="relative overflow-hidden bg-white px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
-        {/* BACKGROUND TEXTURE */}
+      <section className="bg-white px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
+        <div className="mx-auto max-w-[1200px]">
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[-180px] top-[120px] h-[500px] w-[500px] rounded-full bg-[#FFD400]/[0.08] blur-3xl"
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[-180px] top-[420px] h-[500px] w-[500px] rounded-full bg-black/[0.035] blur-3xl"
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[-140px] top-[80px] h-[700px] w-[180px] rotate-[18deg] bg-black/[0.025]"
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[-100px] top-[250px] h-[520px] w-[7px] rotate-[18deg] bg-[#FFD400]/30"
-        />
-
-        {/* DOT TEXTURE - TOP RIGHT */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[5%] top-[70px] h-[130px] w-[180px] opacity-30"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, #000 1.2px, transparent 1.2px)",
-            backgroundSize: "14px 14px",
-          }}
-        />
-
-        {/* DOT TEXTURE - BOTTOM LEFT */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-[140px] left-[3%] h-[120px] w-[170px] opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, #FFD400 1.4px, transparent 1.4px)",
-            backgroundSize: "13px 13px",
-          }}
-        />
-
-        {/* DIAGONAL GRID */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[18%] top-[350px] h-[250px] w-[250px] rotate-12 opacity-[0.035]"
-          style={{
-            backgroundImage:
-              "linear-gradient(45deg, #000 1px, transparent 1px), linear-gradient(-45deg, #000 1px, transparent 1px)",
-            backgroundSize: "22px 22px",
-          }}
-        />
-
-        <div className="relative z-10 mx-auto max-w-[1200px]">
           {/* =====================================================
               SECTION HEADING
           ====================================================== */}
@@ -193,69 +136,51 @@ export default function PartnerWithUsPage() {
           ====================================================== */}
 
           <div className="grid gap-5 md:grid-cols-2">
-            {/* SPONSORS & BRANDS */}
+
+            {/* ===================================================
+                SPONSORS & BRANDS
+            ==================================================== */}
 
             <div
               className="
                 group relative flex min-h-[175px] overflow-hidden rounded-md
                 bg-black
                 shadow-[0_12px_30px_rgba(0,0,0,0.08)]
-                transition-all duration-500
+                transition-transform duration-300
                 hover:-translate-y-1
                 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)]
               "
             >
-              <div
-                aria-hidden="true"
-                className="
-                  absolute inset-0 z-0
-                  origin-left
-                  -translate-x-full
-                  bg-[#FFD400]
-                  transition-transform duration-700
-                  ease-[cubic-bezier(0.77,0,0.175,1)]
-                  group-hover:translate-x-0
-                "
-              />
-
-              <div
-                aria-hidden="true"
-                className="
-                  absolute -right-12 -top-16 z-[1]
-                  h-48 w-24 rotate-[25deg]
-                  bg-[#FFD400]/10
-                  transition-all duration-700
-                  group-hover:bg-black/10
-                "
-              />
-
               <div className="relative z-10 flex w-full flex-col justify-center p-6 sm:p-7">
                 <div className="flex items-start gap-5">
-                  {/* FILLED HEART */}
+
+                  {/* HANDSHAKE ICON */}
 
                   <div
                     className="
                       flex h-14 w-14 shrink-0 items-center justify-center
                       rounded-md
-                      border border-[#FFD400]
-                      text-3xl leading-none text-[#FFD400]
-                      transition-all duration-500
-                      group-hover:border-black
-                      group-hover:text-black
+                      border border-white
+                      text-3xl leading-none text-white
+                      transition-transform duration-300
+                      group-hover:translate-x-1
+                      group-hover:-translate-y-1
                       group-hover:rotate-3
-                      group-hover:scale-105
                     "
                   >
-                    ♥
+                    🤝
                   </div>
 
-                  <div>
+                  {/* CONTENT */}
+
+                  <div className="min-w-0">
                     <h3
                       className="
-                        text-xl font-black uppercase leading-none
+                        text-xl
+                        font-black
+                        uppercase
+                        leading-none
                         text-white
-                        transition-colors duration-500
-                        group-hover:text-black
                       "
                     >
                       For Sponsors &amp; Brands
@@ -263,39 +188,42 @@ export default function PartnerWithUsPage() {
 
                     <p
                       className="
-                        mt-2 max-w-[390px]
-                        text-xs leading-5
+                        mt-2
+                        max-w-[390px]
+                        text-xs
+                        leading-5
                         text-white
-                        transition-colors duration-500
-                        group-hover:text-black
                       "
                     >
-                      Increase brand visibility and connect with a highly
-                      engaged and passionate sports community.
+                      Connect your brand with sporting experiences and
+                      communities that move people.
                     </p>
 
                     <Link
                       href="/contact"
                       className="
-                        mt-4 inline-flex items-center gap-4
-                        bg-black px-4 py-3
-                        text-[9px] font-black uppercase
-                        text-white
-                        ring-1 ring-[#FFD400]
-                        transition-all duration-500
-                        hover:bg-white
-                        hover:text-black
-                        group-hover:bg-black
-                        group-hover:text-white
-                        group-hover:ring-black
+                        mt-4
+                        inline-flex
+                        items-center
+                        gap-4
+                        bg-white
+                        px-4
+                        py-3
+                        text-[9px]
+                        font-black
+                        uppercase
+                        text-black
+                        transition-all
+                        duration-300
+                        hover:bg-[#FFD400]
                       "
                     >
                       View Sponsorship Opportunities
 
                       <span
                         className="
-                          text-[#FFD400]
-                          transition-transform duration-300
+                          transition-transform
+                          duration-300
                           group-hover:translate-x-1
                         "
                       >
@@ -305,87 +233,63 @@ export default function PartnerWithUsPage() {
                   </div>
                 </div>
               </div>
-
-              <div
-                aria-hidden="true"
-                className="
-                  absolute right-[5%] top-[15%] z-[2]
-                  h-24 w-24
-                  opacity-20
-                  transition-opacity duration-500
-                  group-hover:opacity-30
-                "
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle, #000 1px, transparent 1px)",
-                  backgroundSize: "10px 10px",
-                }}
-              />
             </div>
 
-            {/* EVENT ORGANIZERS */}
+            {/* ===================================================
+                EVENT ORGANIZERS
+            ==================================================== */}
 
             <div
               className="
                 group relative flex min-h-[175px] overflow-hidden rounded-md
-                bg-[#FFD400]
+                bg-black
                 shadow-[0_12px_30px_rgba(0,0,0,0.08)]
-                transition-all duration-500
+                transition-transform duration-300
                 hover:-translate-y-1
                 hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)]
               "
             >
-              <div
-                aria-hidden="true"
-                className="
-                  absolute inset-0 z-0
-                  origin-left
-                  -translate-x-full
-                  bg-black
-                  transition-transform duration-700
-                  ease-[cubic-bezier(0.77,0,0.175,1)]
-                  group-hover:translate-x-0
-                "
-              />
-
-              <div
-                aria-hidden="true"
-                className="
-                  absolute -right-12 -top-16 z-[1]
-                  h-48 w-24 rotate-[25deg]
-                  bg-black/10
-                  transition-all duration-700
-                  group-hover:bg-[#FFD400]/10
-                "
-              />
-
               <div className="relative z-10 flex w-full flex-col justify-center p-6 sm:p-7">
                 <div className="flex items-start gap-5">
-                  {/* FILLED SQUARE */}
+
+                  {/* HYVEE IMAGE */}
 
                   <div
                     className="
                       flex h-14 w-14 shrink-0 items-center justify-center
+                      overflow-hidden
                       rounded-md
-                      border border-black
-                      text-3xl leading-none text-black
-                      transition-all duration-500
-                      group-hover:border-[#FFD400]
-                      group-hover:text-[#FFD400]
+                      border border-white
+                      transition-transform duration-300
+                      group-hover:-translate-x-1
+                      group-hover:-translate-y-1
                       group-hover:-rotate-3
-                      group-hover:scale-105
                     "
                   >
-                    ▣
+                    <img
+                      src="/images/hyvee.png"
+                      alt="HyveSports"
+                      className="
+                        h-10
+                        w-10
+                        object-contain
+                        transition-transform
+                        duration-300
+                        group-hover:scale-110
+                      "
+                    />
                   </div>
 
-                  <div>
+                  {/* CONTENT */}
+
+                  <div className="min-w-0">
                     <h3
                       className="
-                        text-xl font-black uppercase leading-none
-                        text-black
-                        transition-colors duration-500
-                        group-hover:text-white
+                        text-xl
+                        font-black
+                        uppercase
+                        leading-none
+                        text-white
                       "
                     >
                       For Event Organizers
@@ -393,38 +297,42 @@ export default function PartnerWithUsPage() {
 
                     <p
                       className="
-                        mt-2 max-w-[390px]
-                        text-xs leading-5
-                        text-black
-                        transition-colors duration-500
-                        group-hover:text-white
+                        mt-2
+                        max-w-[390px]
+                        text-xs
+                        leading-5
+                        text-white
                       "
                     >
-                      Looking for a reliable partner to manage and produce your
-                      next sporting event? We&apos;ve got you covered.
+                      Bring your next sporting event to life with
+                      HyveSports’ production and event management expertise.
                     </p>
 
                     <Link
                       href="/contact"
                       className="
-                        mt-4 inline-flex items-center gap-4
-                        bg-black px-4 py-3
-                        text-[9px] font-black uppercase
-                        text-white
-                        transition-all duration-500
-                        hover:bg-white
-                        hover:text-black
-                        group-hover:bg-[#FFD400]
-                        group-hover:text-black
+                        mt-4
+                        inline-flex
+                        items-center
+                        gap-4
+                        bg-white
+                        px-4
+                        py-3
+                        text-[9px]
+                        font-black
+                        uppercase
+                        text-black
+                        transition-all
+                        duration-300
+                        hover:bg-[#FFD400]
                       "
                     >
                       Explore Our Services
 
                       <span
                         className="
-                          text-[#FFD400]
-                          transition-all duration-300
-                          group-hover:text-black
+                          transition-transform
+                          duration-300
                           group-hover:translate-x-1
                         "
                       >
@@ -434,22 +342,6 @@ export default function PartnerWithUsPage() {
                   </div>
                 </div>
               </div>
-
-              <div
-                aria-hidden="true"
-                className="
-                  absolute bottom-5 right-8 z-[2]
-                  h-20 w-24
-                  opacity-20
-                  transition-all duration-500
-                  group-hover:opacity-30
-                "
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle, #000 1.2px, transparent 1.2px)",
-                  backgroundSize: "11px 11px",
-                }}
-              />
             </div>
           </div>
 
@@ -491,13 +383,18 @@ export default function PartnerWithUsPage() {
                 {/* PACKAGE CONTENT */}
 
                 <div className="grid min-h-0 flex-1 grid-cols-[64px_1fr]">
+
                   {/* LEVEL */}
 
                   <div className="flex flex-col items-center justify-start border-r border-black/10 px-2 pt-6">
                     <span
                       className="
-                        text-3xl font-black leading-none text-[#FFD400]
-                        transition-transform duration-300
+                        text-3xl
+                        font-black
+                        leading-none
+                        text-[#FFD400]
+                        transition-transform
+                        duration-300
                         group-hover:scale-110
                       "
                     >
@@ -524,9 +421,25 @@ export default function PartnerWithUsPage() {
                       {packageItem.benefits.map((benefit) => (
                         <li
                           key={benefit}
-                          className="flex items-start gap-2 text-[9px] leading-4 text-black"
+                          className="
+                            flex
+                            items-start
+                            gap-2
+                            text-[9px]
+                            leading-4
+                            text-black
+                          "
                         >
-                          <span className="mt-[4px] h-[5px] w-[5px] shrink-0 rounded-full bg-[#FFD400]" />
+                          <span
+                            className="
+                              mt-[4px]
+                              h-[5px]
+                              w-[5px]
+                              shrink-0
+                              rounded-full
+                              bg-[#FFD400]
+                            "
+                          />
 
                           <span>{benefit}</span>
                         </li>
@@ -539,19 +452,30 @@ export default function PartnerWithUsPage() {
                       href="/contact"
                       className="
                         mt-auto
-                        flex h-[38px] w-full
+                        flex
+                        h-[38px]
+                        w-full
                         shrink-0
-                        items-center justify-center gap-3
-                        bg-black px-4
-                        text-[9px] font-black uppercase text-white
-                        transition-all duration-300
+                        items-center
+                        justify-center
+                        gap-3
+                        bg-black
+                        px-4
+                        text-[9px]
+                        font-black
+                        uppercase
+                        text-white
+                        transition-all
+                        duration-300
                         hover:bg-[#FFD400]
                         hover:text-black
                       "
                     >
                       Get Proposal
 
-                      <span className="text-[#FFD400]">→</span>
+                      <span className="text-[#FFD400]">
+                        →
+                      </span>
                     </Link>
                   </div>
                 </div>
@@ -563,7 +487,20 @@ export default function PartnerWithUsPage() {
               CUSTOM PACKAGE CTA
           ====================================================== */}
 
-          <div className="relative mt-6 overflow-hidden border border-black/10 bg-white px-5 py-5 text-center shadow-[0_8px_25px_rgba(0,0,0,0.04)]">
+          <div
+            className="
+              relative
+              mt-6
+              overflow-hidden
+              border
+              border-black/10
+              bg-white
+              px-5
+              py-5
+              text-center
+              shadow-[0_8px_25px_rgba(0,0,0,0.04)]
+            "
+          >
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <p className="text-[10px] text-black">
                 Need a custom package? Let&apos;s create something that
@@ -573,10 +510,16 @@ export default function PartnerWithUsPage() {
               <Link
                 href="/contact"
                 className="
-                  border border-[#FFD400]
-                  px-6 py-2
-                  text-[9px] font-black uppercase text-black
-                  transition-all duration-300
+                  border
+                  border-[#FFD400]
+                  px-6
+                  py-2
+                  text-[9px]
+                  font-black
+                  uppercase
+                  text-black
+                  transition-all
+                  duration-300
                   hover:-translate-y-0.5
                   hover:bg-[#FFD400]
                 "
@@ -585,6 +528,7 @@ export default function PartnerWithUsPage() {
               </Link>
             </div>
           </div>
+
         </div>
       </section>
     </main>

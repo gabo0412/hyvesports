@@ -2,13 +2,57 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-
 import Header from "@/components/Header";
 
 import {
   upcomingEvents,
   type EventItem,
 } from "./data/event";
+
+/* =========================================================
+   TYPES
+========================================================= */
+
+type TimeLeft = {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+};
+
+/* =========================================================
+   COUNTDOWN CALCULATOR
+========================================================= */
+
+function calculateTimeLeft(targetDate: string): TimeLeft {
+  const target = new Date(targetDate).getTime();
+  const now = Date.now();
+  const difference = target - now;
+
+  if (difference <= 0) {
+    return {
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+    };
+  }
+
+  return {
+    days: Math.floor(
+      difference / (1000 * 60 * 60 * 24)
+    ),
+    hours: Math.floor(
+      (difference / (1000 * 60 * 60)) % 24
+    ),
+    minutes: Math.floor(
+      (difference / (1000 * 60)) % 60
+    ),
+    seconds: Math.floor(
+      (difference / 1000) % 60
+    ),
+  };
+}
 
 /* =========================================================
    HOME PAGE
@@ -18,9 +62,11 @@ export default function HomePage() {
   const visibleEvents = 4;
 
   const [eventStart, setEventStart] = useState(0);
+
   const [eventDirection, setEventDirection] = useState<
     "next" | "previous"
   >("next");
+
   const [isAnimating, setIsAnimating] = useState(false);
 
   /* =======================================================
@@ -74,9 +120,10 @@ export default function HomePage() {
 
     /*
       Only treat the gesture as a horizontal swipe
-      when the horizontal movement is greater than
-      the vertical movement.
+      when horizontal movement is greater than
+      vertical movement.
     */
+
     if (
       Math.abs(deltaX) > minimumSwipeDistance &&
       Math.abs(deltaX) > Math.abs(deltaY)
@@ -215,8 +262,6 @@ export default function HomePage() {
             "
           >
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-[3px] w-7 shrink-0 bg-[#FFD400]" />
-
               <span
                 className="
                   whitespace-nowrap
@@ -229,7 +274,7 @@ export default function HomePage() {
                   sm:tracking-[0.16em]
                 "
               >
-                WE ARE HYVESPORTS
+                A SPORTS COMPANY
               </span>
             </div>
 
@@ -249,20 +294,18 @@ export default function HomePage() {
                 md:text-[60px]
                 lg:max-w-[700px]
                 lg:text-[68px]
-                xl:text-[76px]
+                xl:text-[56px]
               "
             >
               <span className="block whitespace-nowrap">
-                WE CREATE
+                WE BUILD PREMIUM
               </span>
 
               <span className="block whitespace-nowrap text-[#FFD400]">
-                UNFORGETTABLE
+                SPORTING EXPERIENCES.
               </span>
 
-              <span className="block whitespace-nowrap">
-                EXPERIENCES
-              </span>
+              
             </h1>
 
             <p
@@ -277,11 +320,8 @@ export default function HomePage() {
                 sm:leading-6
               "
             >
-              We are a leading sports event management
-              company in the Philippines. We build,
-              manage, and deliver world-class sporting
-              events that inspire communities and
-              elevate brands.
+              HyveSports PH creates, manages, and delivers premium sporting experiences—from mass-participation events to emerging sports across the Philippines and Asia.
+
             </p>
 
             <div
@@ -474,79 +514,15 @@ export default function HomePage() {
           UPCOMING EVENTS
       ===================================================== */}
 
-      <section className="relative overflow-hidden bg-white py-10 sm:py-12">
-        {/* BACKGROUND TEXTURE */}
-
-        <div
-          className="
-            pointer-events-none
-            absolute
-            inset-0
-            opacity-[0.45]
-          "
-          style={{
-            backgroundImage: `
-              repeating-linear-gradient(
-                0deg,
-                rgba(0,0,0,0.035) 0px,
-                rgba(0,0,0,0.035) 1px,
-                transparent 1px,
-                transparent 9px
-              ),
-              repeating-linear-gradient(
-                90deg,
-                rgba(0,0,0,0.025) 0px,
-                rgba(0,0,0,0.025) 1px,
-                transparent 1px,
-                transparent 9px
-              )
-            `,
-          }}
-        />
-
-        <div
-          className="
-            pointer-events-none
-            absolute
-            inset-0
-            opacity-70
-          "
-          style={{
-            backgroundImage: `
-              radial-gradient(
-                circle at 15% 20%,
-                rgba(0,0,0,0.045) 0px,
-                transparent 2px
-              ),
-              radial-gradient(
-                circle at 80% 70%,
-                rgba(0,0,0,0.035) 0px,
-                transparent 2px
-              ),
-              radial-gradient(
-                circle at 50% 40%,
-                rgba(255,212,0,0.055) 0px,
-                transparent 180px
-              )
-            `,
-            backgroundSize:
-              "18px 18px, 23px 23px, 100% 100%",
-          }}
-        />
-
-        <div
-          className="
-            pointer-events-none
-            absolute
-            -right-32
-            top-[-180px]
-            h-[500px]
-            w-[180px]
-            rotate-[18deg]
-            bg-[#FFD400]/[0.035]
-          "
-        />
-
+      <section
+        className="
+          relative
+          overflow-hidden
+          bg-white
+          py-10
+          sm:py-12
+        "
+      >
         <div
           className="
             relative
@@ -564,8 +540,6 @@ export default function HomePage() {
 
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              
-
               <h2
                 className="
                   text-[16px]
@@ -602,15 +576,15 @@ export default function HomePage() {
           </div>
 
           {/* =================================================
-              MOBILE EVENT CAROUSEL
-              
-              IMPORTANT:
-              This is only for mobile.
-              It does not modify the desktop carousel.
+              EVENTS
           ================================================= */}
 
           {upcomingEvents.length > 0 ? (
             <>
+              {/* =================================================
+                  MOBILE EVENT CAROUSEL
+              ================================================= */}
+
               <div className="block sm:hidden">
                 <div
                   className="
@@ -661,7 +635,9 @@ export default function HomePage() {
                       <button
                         key={event.id}
                         type="button"
-                        aria-label={`Go to event ${index + 1}`}
+                        aria-label={`Go to event ${
+                          index + 1
+                        }`}
                         onClick={() =>
                           setMobileEventIndex(index)
                         }
@@ -726,8 +702,7 @@ export default function HomePage() {
                         (current) =>
                           Math.min(
                             current + 1,
-                            upcomingEvents.length -
-                              1
+                            upcomingEvents.length - 1
                           )
                       )
                     }
@@ -862,7 +837,7 @@ export default function HomePage() {
                   )}
                 </div>
 
-                {/* TABLET / MOBILE ARROWS */}
+                {/* TABLET ARROWS */}
 
                 <div className="mt-5 flex justify-end gap-2 xl:hidden">
                   <button
@@ -945,6 +920,9 @@ export default function HomePage() {
 
       {/* =====================================================
           OUR PARTNERS
+
+          IMPORTANT:
+          This is AFTER the event cards.
       ===================================================== */}
 
       <PartnersSection />
@@ -953,48 +931,63 @@ export default function HomePage() {
 }
 
 /* =========================================================
-   PARTNER LOGOS
+   PRIORITY PARTNER LOGOS
+
+   These 10 appear FIRST and are larger.
 ========================================================= */
 
-const partnerLogos = [
-  "WILKINS.png",
-  "VELORIAN.png",
-  "TMR.png",
-  "TRONIX.png",
-  "TITAN PH.png",
-  "THE PINK INC.png",
-  "STARBALM.png",
-  "SIP PLUS.png",
-  "RUDY PROJECT.png",
-  "ROTARY.png",
-  "REV.png",
-  "QUAKER.png",
-  "PLANET SPORTS.png",
-  "PICKLEBALL PH.png",
-  "PHILSTAR.png",
-  "OGAWA.png",
-  "NUTRIFIZZ.png",
-  "MIZUNO.png",
-  "MET PARK.png",
-  "MET LIVE.png",
-  "LISTERINE.png",
-  "LINDT.png",
-  "LANSON.png",
-  "LANGSDOM.png",
-  "JCI.png",
-  "IMODIUM.png",
-  "HYDRO AID.png",
-  "Herbalife - Colored.png",
-  "Goodday Friz.png",
-  "GARMIN.png",
-  "FNG.png",
-  "FITBAR.png",
-  "FEDERAL LAND.png",
-  "EVER ORGANICS.png",
-  "DOOH.png",
-  "CARMAN'S.png",
-  "AVOLUTION.png",
-  "ACER.png",
+const priorityPartnerLogos = [
+  "GARMIN.PNG",
+  "YAKULT.PNG",
+  "JCI.PNG",
+  "ACER.PNG",
+  "Herbalife - Colored.PNG",
+  "LEGARDE.PNG",
+  "SPORTS CENTRAL INC.PNG",
+  "UNDER ARMOUR.PNG",
+  "IMODIUM.PNG",
+  "LISTERINE.PNG",
+];
+
+/* =========================================================
+   ALL OTHER PARTNER LOGOS
+
+   All existing partner logos remain here.
+========================================================= */
+
+const otherPartnerLogos = [
+  "WILKINS.PNG",
+  "VELORIAN.PNG",
+  "TMR.PNG",
+  "TRONIX.PNG",
+  "TITAN PH.PNG",
+  "THE PINK INC.PNG",
+  "STARBALM.PNG",
+  "SIP PLUS.PNG",
+  "RUDY PROJECT.PNG",
+  "ROTARY.PNG",
+  "REV.PNG",
+  "QUAKER.PNG",
+  "PLANET SPORTS.PNG",
+  "PICKLEBALL PH.PNG",
+  "PHILSTAR.PNG",
+  "OGAWA.PNG",
+  "NUTRIFIZZ.PNG",
+  "MIZUNO.PNG",
+  "MET PARK.PNG",
+  "MET LIVE.PNG",
+  "LINDT.PNG",
+  "LANSON.PNG",
+  "LANGSDOM.PNG",
+  "HYDRO AID.PNG",
+  "Goodday Friz.PNG",
+  "FNG.PNG",
+  "FITBAR.PNG",
+  "FEDERAL LAND.PNG",
+  "EVER ORGANICS.PNG",
+  "DOOH.PNG",
+  "CARMAN'S.PNG",
+  "AVOLUTION.PNG",
 ];
 
 /* =========================================================
@@ -1013,17 +1006,11 @@ function PartnersSection() {
           lg:px-8
         "
       >
-        <div
-          className="
-            mb-7
-            flex
-            items-center
-            gap-3
-            sm:mb-10
-          "
-        >
-        
+        {/* =================================================
+            SECTION TITLE
+        ================================================= */}
 
+        <div className="mb-8 flex items-center gap-3 sm:mb-10">
           <h2
             className="
               text-[15px]
@@ -1037,6 +1024,95 @@ function PartnersSection() {
             OUR PARTNERS
           </h2>
         </div>
+
+        {/* =================================================
+            PRIORITY PARTNERS
+
+            Staggered arrangement.
+            These are larger than the other logos.
+        ================================================= */}
+
+        <div
+          className="
+            mx-auto
+            grid
+            max-w-[1200px]
+            grid-cols-2
+            items-center
+            justify-items-center
+            gap-x-5
+            gap-y-5
+            sm:grid-cols-3
+            sm:gap-x-8
+            sm:gap-y-7
+            md:grid-cols-5
+            md:gap-x-10
+            md:gap-y-8
+          "
+        >
+          {priorityPartnerLogos.map((logo, index) => {
+            const staggerClass =
+              index % 5 === 1
+                ? "md:translate-y-5"
+                : index % 5 === 3
+                  ? "md:-translate-y-3"
+                  : index % 5 === 4
+                    ? "md:translate-y-4"
+                    : "";
+
+            return (
+              <div
+                key={logo}
+                className={`
+                  flex
+                  h-[85px]
+                  w-full
+                  items-center
+                  justify-center
+                  ${staggerClass}
+                  sm:h-[100px]
+                  md:h-[115px]
+                `}
+              >
+                <img
+                  src={`/images/partners/${encodeURIComponent(
+                    logo
+                  )}`}
+                  alt={logo.replace(
+                    /\.[^/.]+$/,
+                    ""
+                  )}
+                  loading="lazy"
+                  className="
+                    block
+                    h-auto
+                    w-auto
+                    max-h-[65px]
+                    max-w-[135px]
+                    object-contain
+                    transition-transform
+                    duration-300
+                    hover:scale-110
+                    sm:max-h-[75px]
+                    sm:max-w-[155px]
+                    md:max-h-[85px]
+                    md:max-w-[180px]
+                  "
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        {/* =================================================
+            DIVIDER
+        ================================================= */}
+
+        <div className="mx-auto my-10 h-px max-w-[1200px] bg-black/10 sm:my-12" />
+
+        {/* =================================================
+            REMAINING PARTNERS
+        ================================================= */}
 
         <div
           className="
@@ -1059,7 +1135,7 @@ function PartnersSection() {
             xl:gap-y-12
           "
         >
-          {partnerLogos.map((logo) => (
+          {otherPartnerLogos.map((logo) => (
             <div
               key={logo}
               className="
@@ -1085,7 +1161,10 @@ function PartnersSection() {
                 src={`/images/partners/${encodeURIComponent(
                   logo
                 )}`}
-                alt={logo.replace(/\.[^/.]+$/, "")}
+                alt={logo.replace(
+                  /\.[^/.]+$/,
+                  ""
+                )}
                 loading="lazy"
                 className="
                   block
@@ -1249,6 +1328,7 @@ function EventCard({
       className="
         group
         block
+        h-full
         overflow-hidden
         border
         border-black/10
@@ -1260,12 +1340,14 @@ function EventCard({
         hover:shadow-[0_18px_40px_rgba(0,0,0,0.14)]
       "
     >
-      {/* IMAGE */}
+      {/* ===================================================
+          EVENT IMAGE
+      =================================================== */}
 
       <div
         className="
           relative
-          h-[220px]
+          w-full
           overflow-hidden
           bg-black
         "
@@ -1275,30 +1357,38 @@ function EventCard({
           alt={event.title}
           loading="lazy"
           className="
-            absolute
-            inset-0
-            h-full
+            block
+            h-auto
             w-full
-            object-cover
+            object-contain
+            object-center
             transition-transform
             duration-700
-            group-hover:scale-105
+            group-hover:scale-[1.03]
           "
         />
 
+        {/* DARK GRADIENT */}
+
         <div
           className="
+            pointer-events-none
             absolute
-            inset-0
+            inset-x-0
+            bottom-0
+            h-1/2
             bg-gradient-to-t
-            from-black
-            via-black/30
+            from-black/90
+            via-black/35
             to-transparent
           "
         />
 
+        {/* YELLOW DECORATION */}
+
         <div
           className="
+            pointer-events-none
             absolute
             -right-12
             top-0
@@ -1347,7 +1437,9 @@ function EventCard({
         </div>
       </div>
 
-      {/* EVENT INFORMATION */}
+      {/* ===================================================
+          EVENT INFORMATION
+      =================================================== */}
 
       <div className="bg-black">
         {/* COUNTDOWN */}
@@ -1443,7 +1535,7 @@ function EventCard({
               </span>
             </div>
 
-            {/* DETAILS */}
+            {/* EVENT DETAILS */}
 
             <div
               className="
@@ -1454,6 +1546,8 @@ function EventCard({
                 justify-center
               "
             >
+              {/* LOCATION */}
+
               <div className="flex items-center gap-2">
                 <CalendarIcon />
 
@@ -1470,6 +1564,8 @@ function EventCard({
                   {event.location}
                 </span>
               </div>
+
+              {/* DISTANCE */}
 
               <p
                 className="
@@ -1500,61 +1596,16 @@ function CountdownTimer({
 }: {
   targetDate: string;
 }) {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  const [timeLeft, setTimeLeft] =
+    useState<TimeLeft>(() =>
+      calculateTimeLeft(targetDate)
+    );
 
   useEffect(() => {
-    const calculateTimeLeft = () => {
-      const target =
-        new Date(targetDate).getTime();
-
-      const now = Date.now();
-
-      const difference =
-        target - now;
-
-      if (difference <= 0) {
-        return {
-          days: 0,
-          hours: 0,
-          minutes: 0,
-          seconds: 0,
-        };
-      }
-
-      return {
-        days: Math.floor(
-          difference /
-            (1000 * 60 * 60 * 24)
-        ),
-
-        hours: Math.floor(
-          (difference /
-            (1000 * 60 * 60)) %
-            24
-        ),
-
-        minutes: Math.floor(
-          (difference /
-            (1000 * 60)) %
-            60
-        ),
-
-        seconds: Math.floor(
-          (difference / 1000) %
-            60
-        ),
-      };
-    };
-
     const interval =
       window.setInterval(() => {
         setTimeLeft(
-          calculateTimeLeft()
+          calculateTimeLeft(targetDate)
         );
       }, 1000);
 
