@@ -929,16 +929,16 @@ export default function HomePage() {
 ========================================================= */
 
 const priorityPartnerLogos = [
-  "GARMIN.PNG",
-  "YAKULT.PNG",
-  "JCI.PNG",
-  "ACER.PNG",
-  "Herbalife - Colored.PNG",
-  "LEGARDE.PNG",
-  "SPORTS CENTRAL INC.PNG",
-  "UNDER ARMOUR.PNG",
-  "IMODIUM.PNG",
-  "LISTERINE.PNG",
+  "GARMIN.png",
+  "YAKULT.png",
+  "JCI.png",
+  "ACER.png",
+  "Herbalife - Colored.png",
+  "LEGARDE.png",
+  "SPORTS CENTRAL INC.png",
+  "UNDER ARMOUR.png",
+  "IMODIUM.png",
+  "LISTERINE.png",
 ];
 
 /* =========================================================
@@ -946,38 +946,38 @@ const priorityPartnerLogos = [
 ========================================================= */
 
 const otherPartnerLogos = [
-  "WILKINS.PNG",
-  "VELORIAN.PNG",
-  "TMR.PNG",
-  "TRONIX.PNG",
-  "TITAN PH.PNG",
-  "THE PINK INC.PNG",
-  "STARBALM.PNG",
-  "SIP PLUS.PNG",
-  "RUDY PROJECT.PNG",
-  "ROTARY.PNG",
-  "REV.PNG",
-  "QUAKER.PNG",
-  "PLANET SPORTS.PNG",
-  "PICKLEBALL PH.PNG",
-  "PHILSTAR.PNG",
-  "OGAWA.PNG",
-  "NUTRIFIZZ.PNG",
-  "MIZUNO.PNG",
-  "MET PARK.PNG",
-  "MET LIVE.PNG",
-  "LINDT.PNG",
-  "LANSON.PNG",
-  "LANGSDOM.PNG",
-  "HYDRO AID.PNG",
-  "Goodday Friz.PNG",
-  "FNG.PNG",
-  "FITBAR.PNG",
-  "FEDERAL LAND.PNG",
-  "EVER ORGANICS.PNG",
-  "DOOH.PNG",
-  "CARMAN'S.PNG",
-  "AVOLUTION.PNG",
+  "WILKINS.png",
+  "VELORIAN.png",
+  "TMR.png",
+  "TRONIX.png",
+  "TITAN PH.png",
+  "THE PINK INC.png",
+  "STARBALM.png",
+  "SIP PLUS.png",
+  "RUDY PROJECT.png",
+  "ROTARY.png",
+  "REV.png",
+  "QUAKER.png",
+  "PLANET SPORTS.png",
+  "PICKLEBALL PH.png",
+  "PHILSTAR.png",
+  "OGAWA.png",
+  "NUTRIFIZZ.png",
+  "MIZUNO.png",
+  "MET PARK.png",
+  "MET LIVE.png",
+  "LINDT.png",
+  "LANSON.png",
+  "LANGSDOM.png",
+  "HYDRO AID.png",
+  "Goodday Friz.png",
+  "FNG.png",
+  "FITBAR.png",
+  "FEDERAL LAND.png",
+  "EVER ORGANICS.png",
+  "DOOH.png",
+  "CARMAN'S.png",
+  "AVOLUTION.png",
 ];
 
 /* =========================================================
@@ -1332,28 +1332,29 @@ function EventCard({
       =================================================== */}
 
       <div
-        className="
-          relative
-          w-full
-          overflow-hidden
-          bg-black
-        "
-      >
-        <img
-          src={event.image}
-          alt={event.title}
-          loading="lazy"
-          className="
-            block
-            h-auto
-            w-full
-            object-contain
-            object-center
-            transition-transform
-            duration-700
-            group-hover:scale-[1.03]
-          "
-        />
+  className="
+    relative
+    aspect-[1080/1120]
+    w-full
+    overflow-hidden
+    bg-black
+  "
+>
+  <img
+    src={event.image}
+    alt={event.title}
+    loading="lazy"
+    className="
+      block
+      h-full
+      w-full
+      object-cover
+      object-center
+      transition-transform
+      duration-700
+      group-hover:scale-[1.03]
+    "
+  />
 
         {/* DARK GRADIENT */}
 
