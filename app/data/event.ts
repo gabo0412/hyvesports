@@ -37,6 +37,13 @@ export type EventItem = {
   extraText?: string;
 
   highlights?: string[];
+
+  raceDetails?: {
+    distance: string;
+    fee: string;
+    description: string;
+    inclusions: string;
+  }[];
 };
 
 /**
@@ -201,6 +208,69 @@ export const events: EventItem[] = [
   },
 
   {
+    id: 12,
+    title: "SHARE THE ALAGA RUN YEAR 2",
+    year: "2027",
+    status: "UPCOMING",
+
+    targetDate: "2027-02-20T00:00:00+08:00",
+
+    month: "FEB",
+    day: "20",
+
+    location: "SM MOA COMPLEX, PASAY CITY",
+    distance: "21K · 10K · 5K · 1KM",
+    category: "RUNNING",
+
+    description:
+      "Share The Alaga Run returns for Year 2! Get ready for another exciting running experience at the SM MOA Complex in Pasay City, with race categories for every kind of runner.",
+
+    image: "/images/Watsons2.jpg",
+
+    gallery: [
+      "/images/Watsons2.jpg",
+      "/images/SizeWatsons.jpg",
+      "/images/Watsons1k.jpg",
+      "/images/Watsons3k.jpg",
+      "/images/Watsons5k.jpg",
+      "/images/Watsons10k.jpg",
+      "/images/Watsons21k.jpg",
+     
+    ],
+
+    raceDetails: [
+      {
+        distance: "21K",
+        fee: "₱2,500",
+        description: "Competitive runners",
+        inclusions:
+          "Event Shirt, Race Bib, Drawstring Bag, 21K Finisher's Medal, 21K Finisher's Shirt",
+      },
+      {
+        distance: "10K",
+        fee: "₱1,800",
+        description: "Largest participation",
+        inclusions:
+          "Event Shirt, Race Bib, Drawstring Bag, Finisher's Medal",
+      },
+      {
+        distance: "5K",
+        fee: "₱1,500",
+        description: "Popular mid-distance",
+        inclusions:
+          "Event Shirt, Race Bib, Drawstring Bag, Finisher's Medal",
+      },
+      {
+        distance: "1KM",
+        fee: "₱1,000",
+        description: "Entry-level distance, family friendly",
+        inclusions:
+          "Event Shirt, Race Bib, Drawstring Bag, Finisher's Medal",
+      },
+    ],
+  },
+
+  {
     id: 11,
     title: "TRIFACTOR ASIA SERIES - PHILIPPINES 2027",
     year: "2027",
@@ -260,14 +330,33 @@ export const events: EventItem[] = [
  * =========================================================
  */
 
-export const upcomingEvents = events.filter((event) => {
-  if (event.status !== "UPCOMING") {
-    return false;
-  }
+export const upcomingEvents = events
+  .filter((event) => {
+    if (event.status !== "UPCOMING") {
+      return false;
+    }
 
-  if (!event.targetDate) {
-    return true;
-  }
+    if (!event.targetDate) {
+      return true;
+    }
 
-  return new Date(event.targetDate).getTime() > Date.now();
-});
+    return new Date(event.targetDate).getTime() > Date.now();
+  })
+  .sort((a, b) => {
+    if (!a.targetDate && !b.targetDate) {
+      return 0;
+    }
+
+    if (!a.targetDate) {
+      return 1;
+    }
+
+    if (!b.targetDate) {
+      return -1;
+    }
+
+    return (
+      new Date(a.targetDate).getTime() -
+      new Date(b.targetDate).getTime()
+    );
+  });

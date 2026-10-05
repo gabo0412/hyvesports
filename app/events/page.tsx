@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Header from "@/components/Header";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import type { EventItem } from "../data/event";
 import { events } from "../data/event";
@@ -128,6 +128,96 @@ function CountdownUnit({
       <div className="mt-2 text-[8px] font-black uppercase tracking-[0.12em] text-white/60">
         {label}
       </div>
+    </div>
+  );
+}
+
+/* =========================================================
+   DETAIL ACCORDION
+
+   Reusable accordion used by the event details panel.
+
+   All accordions are CLOSED by default.
+   Each accordion has its own ID, so they are independent.
+========================================================= */
+
+function DetailAccordion({
+  id,
+  title,
+  isOpen,
+  onToggle,
+  children,
+}: {
+  id: string;
+  title: string;
+  isOpen: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <section className="border-b border-white/15">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls={id}
+        className="flex w-full items-center justify-between gap-5 py-5 text-left transition-colors hover:bg-white/[0.03]"
+      >
+        <div className="flex min-w-0 items-center">
+          <span className="text-[10px] font-black uppercase tracking-[0.15em] text-white sm:text-[11px]">
+            {title}
+          </span>
+        </div>
+
+        <span
+          className={`flex h-8 w-8 shrink-0 items-center justify-center border text-lg font-light transition-all ${
+            isOpen
+              ? "border-[#FFD400] bg-[#FFD400] text-black"
+              : "border-white/30 bg-black text-white"
+          }`}
+        >
+          {isOpen ? "−" : "+"}
+        </span>
+      </button>
+
+      <div
+        id={id}
+        className={`grid transition-all duration-300 ease-in-out ${
+          isOpen
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="pb-6 pt-1">
+            {children}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================================================
+   DETAIL INFO BOX
+========================================================= */
+
+function DetailInfoBox({
+  label,
+  value,
+}: {
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="bg-black p-4">
+      <p className="text-[9px] font-black uppercase text-white/40">
+        {label}
+      </p>
+
+      <p className="mt-2 text-[12px] font-black uppercase leading-5 text-white">
+        {value}
+      </p>
     </div>
   );
 }
@@ -341,6 +431,33 @@ export default function EventsPage() {
 
   const [selectedEvent, setSelectedEvent] =
     useState<EventItem | null>(null);
+
+  /* =========================================================
+     EVENT DETAIL ACCORDIONS
+
+     Each section is independent.
+     Multiple sections can be open at the same time.
+
+     IMPORTANT:
+     The actual event information is still edited in:
+     app/data/event.ts
+
+     See the comments in that file for where to put:
+     - description
+     - date / month / day / year
+     - location
+     - distance
+     - category
+     - time
+     - highlights
+     - extraTitle / extraText
+     - gallery
+     - youtubeUrl
+     - registerUrl / websiteUrl
+  ========================================================= */
+
+  const [openDetailSections, setOpenDetailSections] =
+    useState<string[]>([]);
 
   const [slideDirection, setSlideDirection] =
     useState<"left" | "right">("left");
@@ -644,6 +761,9 @@ export default function EventsPage() {
     event: EventItem
   ) => {
     setSelectedEvent(event);
+
+    // Start every event with all accordions CLOSED.
+    setOpenDetailSections([]);
   };
 
   /* =========================================================
@@ -652,6 +772,23 @@ export default function EventsPage() {
 
   const closeEvent = () => {
     setSelectedEvent(null);
+    setOpenDetailSections([]);
+  };
+
+  /* =========================================================
+     TOGGLE ONE DETAIL ACCORDION
+  ========================================================= */
+
+  const toggleDetailSection = (
+    sectionId: string
+  ) => {
+    setOpenDetailSections((current) =>
+      current.includes(sectionId)
+        ? current.filter(
+            (id) => id !== sectionId
+          )
+        : [...current, sectionId]
+    );
   };
 
   /* =========================================================
@@ -976,7 +1113,10 @@ export default function EventsPage() {
                             className="block max-h-[404px] max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                           />
 
-                          <span className="absolute bottom-7 left-3 bg-[#FFD400] px-3 py-1.5 text-[9px] font-black uppercase text-black">
+                          {/* SAME GRADIENT AS UPCOMING EVENT CARDS */}
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+
+                          <span className="absolute bottom-7 left-3 z-10 bg-[#FFD400] px-3 py-1.5 text-[9px] font-black uppercase text-black">
                             COMPLETED
                           </span>
                         </div>
@@ -1030,7 +1170,10 @@ export default function EventsPage() {
                                 className="block max-h-[404px] max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                               />
 
-                              <span className="absolute bottom-7 left-3 bg-[#FFD400] px-3 py-1.5 text-[9px] font-black uppercase text-black">
+                              {/* SAME GRADIENT AS UPCOMING EVENT CARDS */}
+                              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+
+                              <span className="absolute bottom-7 left-3 z-10 bg-[#FFD400] px-3 py-1.5 text-[9px] font-black uppercase text-black">
                                 COMPLETED
                               </span>
                             </div>
@@ -1126,6 +1269,18 @@ export default function EventsPage() {
 
       {/* =====================================================
           EVENT DETAILS POPUP
+
+          IMPORTANT:
+          All detail sections below are ACCORDIONS.
+
+          The visitor only sees the SECTION HEADER first.
+          Clicking the header opens that section.
+
+          Each section is independent, so opening one does
+          NOT close the others.
+
+          To change the actual event information, edit:
+          app/data/event.ts
       ===================================================== */}
 
       {selectedEvent && (
@@ -1139,10 +1294,14 @@ export default function EventsPage() {
             className="absolute inset-0 bg-black/80 backdrop-blur-sm"
           />
 
-          {/* PANEL */}
+          {/* =================================================
+              DETAIL PANEL
+          ================================================= */}
 
           <aside className="event-detail-panel absolute right-0 top-0 h-full w-full overflow-y-auto bg-black text-white shadow-2xl sm:w-[90%] lg:w-[720px]">
-            {/* HEADER */}
+            {/* =================================================
+                PANEL HEADER
+            ================================================= */}
 
             <div className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-black px-5 py-4 lg:px-7">
               <button
@@ -1163,7 +1322,12 @@ export default function EventsPage() {
               </button>
             </div>
 
-            {/* HERO */}
+            {/* =================================================
+                EVENT POSTER / HERO
+
+                The poster stays visible.
+                The INFORMATION below is what is collapsed.
+            ================================================= */}
 
             <div className="relative bg-black">
               <div className="relative h-[280px] overflow-hidden lg:h-[360px]">
@@ -1177,281 +1341,406 @@ export default function EventsPage() {
 
                 <div className="absolute left-5 top-5 z-10 bg-black px-4 py-2 lg:left-7">
                   <span className="text-[9px] font-black uppercase tracking-[0.12em] text-[#FFD400]">
-                    {
-                      selectedEvent.category
-                    }
+                    {selectedEvent.category}
                   </span>
                 </div>
 
                 <div className="absolute bottom-6 left-5 right-5 z-10 lg:left-7 lg:right-7">
                   <h2 className="text-3xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl">
-                    {
-                      selectedEvent.title
-                    }
+                    {selectedEvent.title}
                   </h2>
 
                   <p className="mt-3 text-[11px] font-black uppercase text-[#FFD400]">
-                    {
-                      selectedEvent.year
-                    }
+                    {selectedEvent.year}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* COUNTDOWN */}
+            {/* =================================================
+                COUNTDOWN
+
+                Countdown is kept outside the accordions because
+                it is useful event status information.
+            ================================================= */}
 
             {selectedEvent.targetDate &&
-              selectedEvent.status ===
-                "UPCOMING" && (
+              selectedEvent.status === "UPCOMING" && (
                 <CountdownTimer
-                  targetDate={
-                    selectedEvent.targetDate
-                  }
+                  targetDate={selectedEvent.targetDate}
                 />
               )}
 
-            {/* CONTENT */}
+            {/* =================================================
+                ACCORDION CONTENT
+            ================================================= */}
 
             <div className="bg-black px-5 py-8 lg:px-7 lg:py-10">
-              {/* EVENT DETAILS */}
 
-              <div>
-                <p className="mb-4 text-[11px] font-black uppercase tracking-[0.15em] text-white">
-                  EVENT DETAILS
-                </p>
+              {/* =================================================
+                  1. EVENT DETAILS / OVERVIEW
 
-                <h3 className="text-2xl font-black uppercase leading-none text-white lg:text-3xl">
-                  {
-                    selectedEvent.title
-                  }
-                </h3>
+                  👇 EDIT THE DESCRIPTION IN app/data/event.ts
+                  using the `description` field.
+              ================================================= */}
 
-                <p className="mt-5 text-[15px] leading-7 text-white/80">
-                  {
-                    selectedEvent.description
-                  }
-                </p>
-              </div>
-
-              {/* DETAILS GRID */}
-
-              <div className="mt-8 grid grid-cols-2 border border-white/15">
-                <div className="border-b border-r border-white/15 p-4">
-                  <p className="text-[9px] font-black uppercase text-white/40">
-                    DATE
-                  </p>
-
-                  <p className="mt-2 text-[12px] font-black uppercase text-white">
-                    {
-                      selectedEvent.month
-                    }{" "}
-                    {
-                      selectedEvent.day
-                    }
-                    ,{" "}
-                    {
-                      selectedEvent.year
-                    }
-                  </p>
-                </div>
-
-                <div className="border-b border-white/15 p-4">
-                  <p className="text-[9px] font-black uppercase text-white/40">
-                    LOCATION
-                  </p>
-
-                  <p className="mt-2 text-[12px] font-black uppercase leading-5 text-white">
-                    {
-                      selectedEvent.location
-                    }
-                  </p>
-                </div>
-
-                <div className="border-r border-white/15 p-4">
-                  <p className="text-[9px] font-black uppercase text-white/40">
-                    DISTANCE
-                  </p>
-
-                  <p className="mt-2 text-[12px] font-black uppercase text-white">
-                    {
-                      selectedEvent.distance
-                    }
-                  </p>
-                </div>
-
-                <div className="p-4">
-                  <p className="text-[9px] font-black uppercase text-white/40">
-                    CATEGORY
-                  </p>
-
-                  <p className="mt-2 text-[12px] font-black uppercase text-white">
-                    {
-                      selectedEvent.category
-                    }
-                  </p>
-                </div>
-
-                {selectedEvent.time && (
-                  <div className="col-span-2 border-t border-white/15 p-4">
-                    <p className="text-[9px] font-black uppercase text-white/40">
-                      EVENT TIME
-                    </p>
-
-                    <p className="mt-2 text-[12px] font-black uppercase text-white">
-                      {
-                        selectedEvent.time
-                      }
-                    </p>
-                  </div>
+              <DetailAccordion
+                id="event-overview"
+                title="EVENT DETAILS"
+                isOpen={openDetailSections.includes(
+                  "event-overview"
                 )}
-              </div>
+                onToggle={() =>
+                  toggleDetailSection(
+                    "event-overview"
+                  )
+                }
+              >
+                <p className="text-[15px] leading-7 text-white/80">
+                  {selectedEvent.description}
+                </p>
+              </DetailAccordion>
 
-              {/* EVENT INFORMATION */}
+              {/* =================================================
+                  2. DATE & SCHEDULE
+
+                  👇 EDIT IN app/data/event.ts:
+                  month / day / year / time
+              ================================================= */}
+
+              <DetailAccordion
+                id="event-date"
+                title="DATE & SCHEDULE"
+                isOpen={openDetailSections.includes(
+                  "event-date"
+                )}
+                onToggle={() =>
+                  toggleDetailSection(
+                    "event-date"
+                  )
+                }
+              >
+                <div className="grid grid-cols-1 gap-px border border-white/15 bg-white/15 sm:grid-cols-2">
+                  <DetailInfoBox
+                    label="DATE"
+                    value={`${selectedEvent.month} ${selectedEvent.day}, ${selectedEvent.year}`}
+                  />
+
+                  {selectedEvent.time && (
+                    <DetailInfoBox
+                      label="EVENT TIME"
+                      value={selectedEvent.time}
+                    />
+                  )}
+                </div>
+              </DetailAccordion>
+
+              {/* =================================================
+                  3. LOCATION
+
+                  👇 EDIT `location` IN app/data/event.ts
+              ================================================= */}
+
+              <DetailAccordion
+                id="event-location"
+                title="LOCATION"
+                isOpen={openDetailSections.includes(
+                  "event-location"
+                )}
+                onToggle={() =>
+                  toggleDetailSection(
+                    "event-location"
+                  )
+                }
+              >
+                <DetailInfoBox
+                  label="EVENT LOCATION"
+                  value={selectedEvent.location}
+                />
+              </DetailAccordion>
+
+              {/* =================================================
+                  4. RACE DISTANCE / CATEGORIES
+
+                  👇 EDIT `distance` IN app/data/event.ts
+              ================================================= */}
+
+              <DetailAccordion
+                id="event-distance"
+                title="RACE DISTANCES"
+                isOpen={openDetailSections.includes(
+                  "event-distance"
+                )}
+                onToggle={() =>
+                  toggleDetailSection(
+                    "event-distance"
+                  )
+                }
+              >
+                <DetailInfoBox
+                  label="DISTANCE / CATEGORY"
+                  value={selectedEvent.distance}
+                />
+              </DetailAccordion>
+
+              {/* =================================================
+                  5. EVENT CATEGORY
+
+                  👇 EDIT `category` IN app/data/event.ts
+              ================================================= */}
+
+              <DetailAccordion
+                id="event-category"
+                title="SPORT / CATEGORY"
+                isOpen={openDetailSections.includes(
+                  "event-category"
+                )}
+                onToggle={() =>
+                  toggleDetailSection(
+                    "event-category"
+                  )
+                }
+              >
+                <DetailInfoBox
+                  label="CATEGORY"
+                  value={selectedEvent.category}
+                />
+              </DetailAccordion>
+
+              {/* =================================================
+                  6. EVENT INFORMATION
+
+                  👇 EDIT `highlights` IN app/data/event.ts
+
+                  Example:
+
+                  highlights: [
+                    "October 11, 2026",
+                    "ICA 90th Year Celebration",
+                    "5K — ₱950",
+                    "3K — ₱950",
+                    "1K — ₱950",
+                    "500M — ₱950",
+                  ],
+              ================================================= */}
 
               {selectedEvent.highlights &&
-                selectedEvent.highlights
-                  .length > 0 && (
-                <div className="mt-10">
-                  <p className="mb-5 text-[11px] font-black uppercase tracking-[0.15em] text-white">
-                    EVENT INFORMATION
-                  </p>
-
-                  <div className="grid grid-cols-1 border-l border-t border-white/15 sm:grid-cols-2">
-                    {selectedEvent.highlights.map(
-                      (
-                        item: string
-                      ) => (
-                        <div
-                          key={item}
-                          className="border-b border-r border-white/15 p-4"
-                        >
-                          <p className="text-[12px] font-black uppercase leading-5 text-white">
-                            {item}
-                          </p>
-                        </div>
-                      )
+                selectedEvent.highlights.length > 0 && (
+                  <DetailAccordion
+                    id="event-information"
+                    title="EVENT INFORMATION"
+                    isOpen={openDetailSections.includes(
+                      "event-information"
                     )}
-                  </div>
-                </div>
-              )}
+                    onToggle={() =>
+                      toggleDetailSection(
+                        "event-information"
+                      )
+                    }
+                  >
+                    <div className="grid grid-cols-1 border-l border-t border-white/15 sm:grid-cols-2">
+                      {selectedEvent.highlights.map(
+                        (
+                          item: string,
+                          index: number
+                        ) => (
+                          <div
+                            key={`${item}-${index}`}
+                            className="border-b border-r border-white/15 p-4"
+                          >
+                            <div className="flex items-start gap-3">
+                              <span className="mt-1 text-[#FFD400]">
+                                +
+                              </span>
 
-              {/* EXTRA INFORMATION */}
+                              <p className="text-[12px] font-black uppercase leading-5 text-white">
+                                {item}
+                              </p>
+                            </div>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  </DetailAccordion>
+                )}
+
+              {/* =================================================
+                  7. CUSTOM / EXTRA INFORMATION
+
+                  👇 EDIT THESE IN app/data/event.ts:
+                  extraTitle
+                  extraText
+
+                  Example:
+                  extraTitle: "REGISTRATION"
+                  extraText: "Registration is open..."
+              ================================================= */}
 
               {selectedEvent.extraTitle &&
                 selectedEvent.extraText && (
-                  <div className="mt-10 border-t border-white/15 pt-8">
-                    <p className="mb-5 text-[11px] font-black uppercase tracking-[0.15em] text-white">
-                      {
-                        selectedEvent.extraTitle
-                      }
-                    </p>
-
+                  <DetailAccordion
+                    id="event-extra"
+                    title={selectedEvent.extraTitle}
+                    isOpen={openDetailSections.includes(
+                      "event-extra"
+                    )}
+                    onToggle={() =>
+                      toggleDetailSection(
+                        "event-extra"
+                      )
+                    }
+                  >
                     <p className="text-[15px] leading-7 text-white/80">
-                      {
-                        selectedEvent.extraText
-                      }
+                      {selectedEvent.extraText}
                     </p>
-                  </div>
+                  </DetailAccordion>
                 )}
 
-              {/* YOUTUBE */}
+              {/* =================================================
+                  8. VIDEO
+
+                  👇 EDIT `youtubeUrl` IN app/data/event.ts
+
+                  Example:
+                  youtubeUrl:
+                    "https://www.youtube.com/embed/VIDEO_ID"
+              ================================================= */}
 
               {selectedEvent.youtubeUrl && (
-                <div className="mt-10">
-                  <p className="mb-5 text-[11px] font-black uppercase tracking-[0.15em] text-white">
-                    THE MUSIC RUN
-                    MANILA
-                  </p>
-
+                <DetailAccordion
+                  id="event-video"
+                  title="VIDEO"
+                  isOpen={openDetailSections.includes(
+                    "event-video"
+                  )}
+                  onToggle={() =>
+                    toggleDetailSection(
+                      "event-video"
+                    )
+                  }
+                >
                   <div className="relative aspect-video overflow-hidden border border-white/15 bg-black">
                     <iframe
-                      src={
-                        selectedEvent.youtubeUrl
-                      }
-                      title="The Music Run Manila"
+                      src={selectedEvent.youtubeUrl}
+                      title={`${selectedEvent.title} video`}
                       className="absolute inset-0 h-full w-full"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                     />
                   </div>
-                </div>
+                </DetailAccordion>
               )}
 
-              {/* EVENT MATERIALS */}
+              {/* =================================================
+                  9. EVENT MATERIALS / GALLERY
+
+                  👇 EDIT `gallery` IN app/data/event.ts
+
+                  Example:
+                  gallery: [
+                    "/images/ICA1.png",
+                    "/images/ICA2.png",
+                  ]
+              ================================================= */}
 
               {selectedEvent.gallery &&
-                selectedEvent.gallery
-                  .length > 0 && (
-                  <div className="mt-10">
+                selectedEvent.gallery.length > 0 && (
+                  <DetailAccordion
+                    id="event-materials"
+                    title="EVENT MATERIALS"
+                    isOpen={openDetailSections.includes(
+                      "event-materials"
+                    )}
+                    onToggle={() =>
+                      toggleDetailSection(
+                        "event-materials"
+                      )
+                    }
+                  >
                     <div className="space-y-4">
                       {selectedEvent.gallery.map(
                         (
-                          image: string
+                          image: string,
+                          index: number
                         ) => (
                           <div
-                            key={image}
+                            key={`${image}-${index}`}
                             className="overflow-hidden border border-white/15 bg-[#111]"
                           >
                             <img
                               src={image}
-                              alt={
-                                selectedEvent.title
-                              }
+                              alt={`${selectedEvent.title} material ${index + 1}`}
                               className="h-auto w-full object-contain"
                             />
                           </div>
                         )
                       )}
                     </div>
+                  </DetailAccordion>
+                )}
+
+              {/* =================================================
+                  10. REGISTRATION
+
+                  👇 EDIT THESE IN app/data/event.ts:
+                  registerUrl
+                  websiteUrl
+              ================================================= */}
+
+              {(selectedEvent.registerUrl ||
+                selectedEvent.websiteUrl) && (
+                <DetailAccordion
+                  id="event-registration"
+                  title="REGISTRATION"
+                  isOpen={openDetailSections.includes(
+                    "event-registration"
+                  )}
+                  onToggle={() =>
+                    toggleDetailSection(
+                      "event-registration"
+                    )
+                  }
+                >
+                  <div className="space-y-3">
+                    {selectedEvent.registerUrl && (
+                      <a
+                        href={selectedEvent.registerUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex w-full items-center justify-center bg-[#FFD400] px-6 py-5 text-[11px] font-black uppercase text-black transition-all hover:bg-white"
+                      >
+                        REGISTER NOW
+
+                        <span className="ml-4">
+                          →
+                        </span>
+                      </a>
+                    )}
+
+                    {selectedEvent.websiteUrl && (
+                      <a
+                        href={selectedEvent.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex w-full items-center justify-center border border-white/40 bg-transparent px-6 py-5 text-[11px] font-black uppercase text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
+                      >
+                        VISIT OFFICIAL WEBSITE
+
+                        <span className="ml-4 text-[#FFD400]">
+                          →
+                        </span>
+                      </a>
+                    )}
                   </div>
-                )}
+                </DetailAccordion>
+              )}
 
-              {/* ACTION BUTTONS */}
-
-              <div className="mt-10 space-y-3">
-                {selectedEvent.registerUrl && (
-                  <a
-                    href={
-                      selectedEvent.registerUrl
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center bg-[#FFD400] px-6 py-5 text-[11px] font-black uppercase text-black transition-all hover:bg-white"
-                  >
-                    REGISTER NOW
-
-                    <span className="ml-4">
-                      →
-                    </span>
-                  </a>
-                )}
-
-                {selectedEvent.websiteUrl && (
-                  <a
-                    href={
-                      selectedEvent.websiteUrl
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center border border-white/40 bg-transparent px-6 py-5 text-[11px] font-black uppercase text-white transition-all hover:border-[#FFD400] hover:bg-[#FFD400] hover:text-black"
-                  >
-                    VISIT OFFICIAL
-                    WEBSITE
-
-                    <span className="ml-4 text-[#FFD400]">
-                      →
-                    </span>
-                  </a>
-                )}
-              </div>
-
-              {/* BACK */}
+              {/* BACK BUTTON */}
 
               <button
                 type="button"
                 onClick={closeEvent}
-                className="mt-4 w-full border border-white/30 px-6 py-4 text-[11px] font-black uppercase text-white transition-all hover:border-white hover:bg-white hover:text-black"
+                className="mt-6 w-full border border-white/30 px-6 py-4 text-[11px] font-black uppercase text-white transition-all hover:border-white hover:bg-white hover:text-black"
               >
                 ← BACK TO ALL EVENTS
               </button>

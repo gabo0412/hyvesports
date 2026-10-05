@@ -304,8 +304,6 @@ export default function HomePage() {
               <span className="block whitespace-nowrap text-[#FFD400]">
                 SPORTING EXPERIENCES.
               </span>
-
-              
             </h1>
 
             <p
@@ -321,7 +319,6 @@ export default function HomePage() {
               "
             >
               HyveSports PH creates, manages, and delivers premium sporting experiences—from mass-participation events to emerging sports across the Philippines and Asia.
-
             </p>
 
             <div
@@ -920,9 +917,6 @@ export default function HomePage() {
 
       {/* =====================================================
           OUR PARTNERS
-
-          IMPORTANT:
-          This is AFTER the event cards.
       ===================================================== */}
 
       <PartnersSection />
@@ -932,8 +926,6 @@ export default function HomePage() {
 
 /* =========================================================
    PRIORITY PARTNER LOGOS
-
-   These 10 appear FIRST and are larger.
 ========================================================= */
 
 const priorityPartnerLogos = [
@@ -951,8 +943,6 @@ const priorityPartnerLogos = [
 
 /* =========================================================
    ALL OTHER PARTNER LOGOS
-
-   All existing partner logos remain here.
 ========================================================= */
 
 const otherPartnerLogos = [
@@ -1027,9 +1017,6 @@ function PartnersSection() {
 
         {/* =================================================
             PRIORITY PARTNERS
-
-            Staggered arrangement.
-            These are larger than the other logos.
         ================================================= */}
 
         <div
@@ -1596,17 +1583,46 @@ function CountdownTimer({
 }: {
   targetDate: string;
 }) {
+  /*
+    IMPORTANT:
+    Do NOT calculate Date.now() during the initial render.
+
+    The server and browser can render at slightly different
+    times, which causes a hydration mismatch such as:
+
+      Server: 02
+      Client: 01
+
+    Start with deterministic values instead, then calculate
+    the real countdown after the component mounts.
+  */
+
   const [timeLeft, setTimeLeft] =
-    useState<TimeLeft>(() =>
-      calculateTimeLeft(targetDate)
-    );
+    useState<TimeLeft>({
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+    });
 
   useEffect(() => {
+    const updateCountdown = () => {
+      setTimeLeft(
+        calculateTimeLeft(targetDate)
+      );
+    };
+
+    /*
+      Calculate immediately after mounting.
+    */
+    updateCountdown();
+
+    /*
+      Continue updating every second.
+    */
     const interval =
       window.setInterval(() => {
-        setTimeLeft(
-          calculateTimeLeft(targetDate)
-        );
+        updateCountdown();
       }, 1000);
 
     return () => {
