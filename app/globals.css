@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -28,6 +29,7 @@ html {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -37,40 +39,19 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-
   background: var(--background);
   color: var(--foreground);
-
   font-family: Arial, Helvetica, sans-serif;
 }
 
-body > * {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-/* Next.js root */
-#__next {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-/* =========================================================
-   MOBILE WIDTH FIX
-========================================================= */
-
+body > *,
+#__next,
 main {
   width: 100%;
   max-width: 100%;
   min-width: 0;
 }
 
-/*
-  Prevent containers, grids and flex elements from
-  accidentally forcing the mobile page wider/narrower.
-*/
 section,
 header,
 footer,
@@ -84,55 +65,37 @@ div {
 ========================================================= */
 
 @keyframes eventsNext {
-  0% {
-    opacity: 1;
-    transform: translateX(0);
+  from {
+    opacity: 0.35;
+    transform: translateX(35px);
   }
 
-  35% {
-    opacity: 0;
-    transform: translateX(-45px);
-  }
-
-  36% {
-    opacity: 0;
-    transform: translateX(45px);
-  }
-
-  100% {
+  to {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
 @keyframes eventsPrevious {
-  0% {
-    opacity: 1;
-    transform: translateX(0);
+  from {
+    opacity: 0.35;
+    transform: translateX(-35px);
   }
 
-  35% {
-    opacity: 0;
-    transform: translateX(45px);
-  }
-
-  36% {
-    opacity: 0;
-    transform: translateX(-45px);
-  }
-
-  100% {
+  to {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
 .animate-events-next {
-  animation: eventsNext 350ms ease-in-out;
+  animation: eventsNext 350ms
+    cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .animate-events-previous {
-  animation: eventsPrevious 350ms ease-in-out;
+  animation: eventsPrevious 350ms
+    cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* =========================================================
@@ -157,7 +120,8 @@ div {
 }
 
 .event-float-in {
-  animation: eventFloatIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: eventFloatIn 0.55s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .event-float-in:nth-child(1) {
@@ -185,22 +149,496 @@ div {
 }
 
 /* =========================================================
-   REDUCED MOTION
+   HOMEPAGE SCROLL REVEAL
 ========================================================= */
 
-@media (prefers-reduced-motion: reduce) {
-  .event-float-in {
-    animation: none;
+.home-reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-reveal-large {
+  opacity: 0;
+  transform: translateY(60px) scale(0.98);
+  transition:
+    opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-reveal-large.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.home-teaser {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-teaser.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-teaser:nth-child(1) {
+  transition-delay: 0ms;
+}
+
+.home-teaser:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.home-teaser:nth-child(3) {
+  transition-delay: 200ms;
+}
+
+.home-teaser:nth-child(4) {
+  transition-delay: 300ms;
+}
+
+/* =========================================================
+   PARTNER LOGO CAROUSEL
+========================================================= */
+
+.partner-carousel-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.partner-carousel {
+  width: 100%;
+  overflow: hidden;
+}
+
+.partner-carousel-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  will-change: transform;
+}
+
+.partner-carousel-item {
+  flex: 0 0 min(25vw, 400px);
+  width: min(25vw, 400px);
+  min-width: min(25vw, 400px);
+}
+
+.partner-logo {
+  transition:
+    transform 350ms ease,
+    opacity 350ms ease;
+}
+
+.partner-logo:hover {
+  transform: scale(1.05);
+}
+
+/* Soft edges */
+
+.partner-carousel-wrapper::before,
+.partner-carousel-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.partner-carousel-wrapper::before {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.partner-carousel-wrapper::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* =========================================================
+   HOME HERO ENTRANCE ANIMATION
+========================================================= */
+
+@keyframes homeHeroSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
   }
 
-  .animate-events-next,
-  .animate-events-previous {
-    animation: none;
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes homeHeroSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.home-hero-slide {
+  opacity: 0;
+  transform: translateX(-45px);
+  animation: homeHeroSlideIn 700ms
+    cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.home-hero-delay-1 {
+  animation-delay: 150ms;
+}
+
+.home-hero-delay-2 {
+  animation-delay: 250ms;
+}
+
+.home-hero-delay-3 {
+  animation-delay: 350ms;
+}
+
+.home-hero-delay-4 {
+  animation-delay: 500ms;
+}
+
+/* =========================================================
+   HYVESPORTS HOME ONE-PAGE SCROLL
+
+   IMPORTANT:
+   Scroll snapping is scoped to the homepage instead
+   of forcing every website page to snap.
+========================================================= */
+
+@media (min-width: 768px) {
+  html:has(.home-snap-section):not(:has(.hyve-events-page)) {
+    scroll-snap-type: y mandatory;
+  }
+
+  .home-snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-snap-section {
+    scroll-snap-align: none;
   }
 }
 
 /* =========================================================
-   MOBILE
+   HYVESPORTS HOMEPAGE FULL SCREEN SLIDE SYSTEM
+========================================================= */
+
+.home-slide-stage {
+  position: relative;
+  height: calc(100vh - 68px);
+  overflow: hidden;
+}
+
+.home-slide-track {
+  position: relative;
+  width: 100%;
+  height: 400%;
+  transition:
+    transform 850ms cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.home-slide-section {
+  position: relative;
+  width: 100%;
+  height: 25%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* =========================================================
+   EVENT CAROUSEL ANIMATION
+========================================================= */
+
+@keyframes events-next {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  45% {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  55% {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes events-previous {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  45% {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+
+  55% {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Keep the existing 350ms event transitions */
+
+.animate-events-next {
+  animation: events-next 350ms ease-in-out;
+}
+
+.animate-events-previous {
+  animation: events-previous 350ms ease-in-out;
+}
+
+/* =========================================================
+   PARTNER LOGO FADE ANIMATION
+========================================================= */
+
+@keyframes partnerPresentingFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.partner-presenting-logo,
+.hyve-partner-fade {
+  animation: partnerPresentingFade 650ms ease-out both;
+}
+
+/* =========================================================
+   PARTNER LOGO CONTINUOUS MOVEMENT
+========================================================= */
+
+@keyframes partnerTickerMove {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partner-ticker-track,
+.hyve-partner-marquee {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  flex-wrap: nowrap;
+  animation-name: partnerTickerMove;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.partner-ticker-track > *,
+.hyve-partner-marquee > * {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   NEW: HYVESPORTS EVENTS PAGE SCROLL ANIMATIONS
+========================================================= */
+
+/* Smooth scroll between hero and events */
+
+.hyve-events-page {
+  scroll-behavior: smooth;
+}
+
+.hyve-events-page #events {
+  scroll-margin-top: 68px;
+}
+
+/* Fade and slide content upward */
+
+.hyve-events-page .hyve-reveal {
+  opacity: 0;
+  transition:
+    opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.hyve-events-page .hyve-reveal-up {
+  transform: translateY(80px);
+}
+
+.hyve-events-page .hyve-reveal-left {
+  transform: translateX(-90px);
+}
+
+.hyve-events-page .hyve-reveal-right {
+  transform: translateX(90px);
+}
+
+.hyve-events-page .hyve-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hero image zooms out when entering */
+
+@keyframes hyveEventHeroZoom {
+  from {
+    opacity: 0.5;
+    transform: scale(1.12);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hyve-events-page .hyve-hero-image {
+  animation: hyveEventHeroZoom 1400ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Events cards appear smoothly */
+
+@keyframes hyveEventCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hyve-events-page .event-float-in {
+  animation: hyveEventCardEntrance 750ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Event tabs have smooth underline transitions */
+
+.hyve-events-page #events button {
+  transition:
+    color 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    opacity 300ms ease;
+}
+
+/* =========================================================
+   NEW: COMPLETED EVENTS SLOW MOVING CAROUSEL
+========================================================= */
+
+@keyframes hyveCompletedMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hyve-completed-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: none;
+
+  animation: hyveCompletedMarquee
+    var(--completed-duration, 180s)
+    linear infinite;
+
+  will-change: transform;
+}
+
+.hyve-completed-track > * {
+  flex-shrink: 0;
+}
+
+.hyve-completed-track:hover {
+  animation-play-state: paused;
+}
+
+/* =========================================================
+   EVENT DETAILS PANEL
+========================================================= */
+
+@keyframes eventDetailEnter {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.event-detail-panel {
+  animation: eventDetailEnter 450ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================================
+   MOBILE / TABLET
 ========================================================= */
 
 @media (max-width: 1023px) {
@@ -221,5 +659,107 @@ div {
     width: 100%;
     min-width: 0;
     max-width: 100%;
+  }
+
+  .partner-carousel-wrapper::before,
+  .partner-carousel-wrapper::after {
+    width: 30px;
+  }
+
+  .partner-carousel-item {
+    flex-basis: 50%;
+    width: 50vw;
+    min-width: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .home-slide-stage {
+    height: auto;
+    overflow: visible;
+  }
+
+  .home-slide-track {
+    height: auto;
+    transform: none !important;
+    transition: none;
+  }
+
+  .home-slide-section {
+    height: auto;
+    min-height: calc(100vh - 68px);
+    overflow: hidden;
+  }
+
+  .hyve-events-page .hyve-reveal-up {
+    transform: translateY(40px);
+  }
+
+  .hyve-events-page .hyve-reveal-left {
+    transform: translateX(-35px);
+  }
+
+  .hyve-events-page .hyve-reveal-right {
+    transform: translateX(35px);
+  }
+
+  .hyve-events-page .hyve-reveal-visible {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* =========================================================
+   HIDE HORIZONTAL SCROLLBARS
+========================================================= */
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .event-float-in,
+  .animate-events-next,
+  .animate-events-previous,
+  .home-hero-slide,
+  .partner-presenting-logo,
+  .hyve-partner-fade,
+  .event-detail-panel,
+  .hyve-events-page .hyve-hero-image {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .home-reveal,
+  .home-reveal-large,
+  .home-teaser,
+  .hyve-events-page .hyve-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .home-slide-track,
+  .partner-logo {
+    transition: none;
+  }
+
+  .partner-ticker-track,
+  .hyve-partner-marquee,
+  .hyve-completed-track {
+    animation-play-state: paused;
   }
 }
