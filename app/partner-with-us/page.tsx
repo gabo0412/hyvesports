@@ -59,21 +59,21 @@ const sponsorshipPackages = [
 
 const presentingPartnerLogos = [
   "GARMIN.png",
-  "YAKULT.png",
+  "Yakult.png",
   "JCI.png",
 ];
 
 const officialPartnerLogos = [
   "ACER.png",
   "Herbalife - Colored.png",
-  "LEGARDE.png",
-  "SPORTS CENTRAL INC.png",
+  "Legarde.png",
+  "Sports Central inc.png",
   "IMODIUM.png",
   "LISTERINE.png",
 ];
 
 const supportingPartnerLogos = [
-  "UNDER ARMOUR.png",
+  "Under Armour.png",
   "WILKINS.png",
   "VELORIAN.png",
   "TMR.png",
