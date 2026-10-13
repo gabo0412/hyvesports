@@ -22,7 +22,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black">
+    <header className="fixed left-0 right-0 top-0 z-[100] border-b border-white/10 bg-black">
       <div className="mx-auto flex h-[68px] max-w-[1440px] items-center px-5 sm:px-8 lg:px-10">
 
         {/* =====================================================

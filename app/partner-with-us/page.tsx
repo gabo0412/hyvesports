@@ -178,20 +178,20 @@ function PartnerLogoSection({
               ${cardHeight}
             `}
           >
-            <img
-              src={`/images/partners/${encodeURIComponent(logo)}`}
-              alt={`${logo.replace(/\.[^.]+$/, "")} logo`}
-              loading="lazy"
-              className={`
-                h-auto
-                w-auto
-                object-contain
-                transition-transform
-                duration-300
-                group-hover:scale-105
-                ${imageHeight}
-              `}
-            />
+           <img
+  src={`/images/partners/${encodeURIComponent(logo)}`}
+  alt={`${logo.replace(/\.[^.]+$/, "")} logo`}
+  loading="lazy"
+  className={`
+    h-auto
+    w-auto
+    object-contain
+    transition-transform
+    duration-300
+    group-hover:scale-105
+    ${imageHeight}
+  `}
+/>
           </div>
         ))}
       </div>
