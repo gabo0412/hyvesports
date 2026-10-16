@@ -51,7 +51,7 @@ const SERVICES = [
     number: "03",
     title: "EMERGING SPORTS",
     subtitle: "DISCOVER. DEVELOP. GROW.",
-    image: "/images/hyve33.jpg",
+    image: "/images/hyve33.JPG",
     description:
       "Building opportunities and platforms for the next generation of sport.",
   },
@@ -667,7 +667,7 @@ export default function AboutUsPage() {
             eyebrow="EMERGING SPORTS DEVELOPMENT"
             heading="GROWING THE"
             highlight="SPORTS LANDSCAPE."
-            image="/images/hyve33.jpg"
+            image="/images/hyve33.JPG"
             imageAlt="Emerging sports development"
             paragraphs={[
               "HyveSports creates opportunities for emerging sports to grow through competition, community, and development.",
