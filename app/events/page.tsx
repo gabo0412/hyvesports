@@ -27,13 +27,56 @@ const SLIDE_DURATION = 900;
 const SECTION_COUNT = 3;
 const COMPLETED_CAROUSEL_SECONDS = 180;
 
+/* =========================================================
+   COMPLETED EVENT POSTERS
+   ORDER: HIGHEST NUMBER TO LOWEST NUMBER
+   C41 -> C1
+========================================================= */
+
 const COMPLETED_POSTERS = [
-  "/images/Completed 1.jpg",
-  ...Array.from(
-    { length: 49 },
-    (_, index) => `/images/Completed ${index + 2}.jpeg`
-  ),
+  "/images/C41 Garmin2026.png",
+  "/images/C40 34thYakult.jpeg",
+  "/images/C38 Electric 2026.jpeg",
+  "/images/C36 MFL2026.jpeg",
+  "/images/C35 JCI 2026.jpg",
+  "/images/C34 Arcovia.jpeg",
+  "/images/C33 AWR-Shine.jpeg",
+  "/images/C32 TMR.jpeg",
+  "/images/C31 Watsons.jpeg",
+  "/images/C30 ChristmasCup.jpeg",
+  "/images/C29 BackToThe80s.jpeg",
+  "/images/C27 ChowFunRun.jpeg",
+  "/images/C26 Aviation.jpeg",
+  "/images/C25 RaceForLife.jpeg",
+  "/images/C24 ElectricRev.jpeg",
+  "/images/C23 ColorfestClark.jpeg",
+  "/images/C22 CarnivalCup.jpeg",
+  "/images/C21 Supernova.jpeg",
+  "/images/C20 AWR-Year3.jpeg",
+  "/images/C19 Carnival2025.jpeg",
+  "/images/C18 Garmin2024.jpeg",
+  "/images/C17 32ndYakult.jpeg",
+  "/images/C16 Dunkin.jpeg",
+  "/images/C15 ElectricFlagFestival.jpeg",
+  "/images/C14 ElectricNightRunRecharged.jpeg",
+  "/images/C13 WomenIntech.jpeg",
+  "/images/C12 Legends3x3.jpeg",
+  "/images/C11 MFL-MultiSport.jpeg",
+  "/images/C10 JCI-Electric.jpeg",
+  "/images/C9 AWR-2024.jpeg",
+  "/images/C8 IhawTastic.jpeg",
+  "/images/C7 ElectricNightRun2023.jpeg",
+  "/images/C6 Santa Bowl.jpeg",
+  "/images/C5 31stYakult.jpeg",
+  "/images/C4PhilippineFlagFootBall.jpeg",
+  "/images/C3IWantToBeHere.jpeg",
+  "/images/C2MFLQuali.jpeg",
+  "/images/C1 ColorRun.jpeg",
 ];
+
+/* =========================================================
+   TYPES
+========================================================= */
 
 type CountdownValue = {
   days: number;
@@ -50,7 +93,7 @@ type CompletedPoster = {
 };
 
 /* =========================================================
-   COUNTDOWN
+   COUNTDOWN CALCULATOR
 ========================================================= */
 
 function calculateCountdown(
@@ -75,6 +118,10 @@ function calculateCountdown(
     seconds: Math.floor((difference / 1000) % 60),
   };
 }
+
+/* =========================================================
+   COUNTDOWN COMPONENT
+========================================================= */
 
 function CountdownTimer({
   targetDate,
@@ -142,8 +189,7 @@ function CountdownTimer({
 }
 
 /* =========================================================
-   EVENT CARD
-   SAME IMAGE RATIO AS HOMEPAGE
+   UPCOMING EVENT CARD
 ========================================================= */
 
 function EventCard({
@@ -155,7 +201,8 @@ function EventCard({
 }) {
   return (
     <article className="events-event-card group flex min-h-0 min-w-0 flex-col overflow-hidden border border-black/10 bg-white">
-      {/* EVENT IMAGE HOLDER */}
+
+      {/* EVENT IMAGE */}
 
       <div className="events-card-image relative aspect-[1080/1120] w-full shrink-0 overflow-hidden bg-black">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -177,15 +224,15 @@ function EventCard({
       {/* COUNTDOWN */}
 
       {event.targetDate && (
-        <CountdownTimer
-          targetDate={event.targetDate}
-        />
+        <CountdownTimer targetDate={event.targetDate} />
       )}
 
       {/* EVENT INFORMATION */}
 
       <div className="flex min-h-0 shrink-0 flex-col bg-white px-3 py-2">
+
         <div className="flex min-h-[49px] gap-3 border-b border-black/10 pb-2">
+
           <div className="flex w-[44px] shrink-0 flex-col items-center justify-center border border-black/20 px-1">
             <span className="text-[8px] font-black uppercase">
               {event.month}
@@ -229,6 +276,12 @@ function EventCard({
 
 /* =========================================================
    COMPLETED EVENTS CAROUSEL
+
+   - DISPLAYS C41 FIRST
+   - DISPLAYS C1 LAST
+   - AUTOMATIC CONTINUOUS MOVEMENT
+   - PAUSES WHEN HOVERED
+   - PRESERVES IMAGE ASPECT RATIO
 ========================================================= */
 
 function CompletedCarousel({
@@ -261,6 +314,7 @@ function CompletedCarousel({
           (poster, index) => {
             const posterContent = (
               <div className="group relative flex h-[300px] items-center justify-center overflow-hidden bg-[#e8e8e8] lg:h-[min(50dvh,440px)]">
+
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={poster.image}
@@ -282,17 +336,13 @@ function CompletedCarousel({
               <div
                 key={`${poster.id}-${index}`}
                 className="w-[260px] shrink-0 px-2 sm:w-[310px] lg:w-[clamp(260px,25vw,370px)]"
-                aria-hidden={
-                  index >= posters.length
-                }
+                aria-hidden={index >= posters.length}
               >
                 {poster.event ? (
                   <button
                     type="button"
                     tabIndex={
-                      index >= posters.length
-                        ? -1
-                        : 0
+                      index >= posters.length ? -1 : 0
                     }
                     onClick={() => {
                       if (poster.event) {
@@ -328,17 +378,14 @@ function DetailAccordion({
   children: ReactNode;
   defaultOpen?: boolean;
 }) {
-  const [open, setOpen] =
-    useState(defaultOpen);
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <div className="border-b border-white/15">
       <button
         type="button"
         aria-expanded={open}
-        onClick={() =>
-          setOpen((value) => !value)
-        }
+        onClick={() => setOpen((value) => !value)}
         className="flex w-full items-center justify-between gap-4 py-5 text-left"
       >
         <span className="text-[12px] font-black uppercase">
@@ -380,8 +427,7 @@ function EventGallery({
     useState<number | null>(null);
 
   const gallery =
-    event.gallery &&
-    event.gallery.length > 0
+    event.gallery && event.gallery.length > 0
       ? event.gallery
       : [event.image];
 
@@ -391,33 +437,24 @@ function EventGallery({
     const handleKeyDown = (
       keyboardEvent: KeyboardEvent
     ) => {
-      if (
-        keyboardEvent.key === "Escape"
-      ) {
+      if (keyboardEvent.key === "Escape") {
         keyboardEvent.stopImmediatePropagation();
         setPreviewIndex(null);
       }
 
-      if (
-        keyboardEvent.key === "ArrowRight"
-      ) {
+      if (keyboardEvent.key === "ArrowRight") {
         setPreviewIndex((current) =>
           current === null
             ? null
-            : (current + 1) %
-              gallery.length
+            : (current + 1) % gallery.length
         );
       }
 
-      if (
-        keyboardEvent.key === "ArrowLeft"
-      ) {
+      if (keyboardEvent.key === "ArrowLeft") {
         setPreviewIndex((current) =>
           current === null
             ? null
-            : (current -
-                1 +
-                gallery.length) %
+            : (current - 1 + gallery.length) %
               gallery.length
         );
       }
@@ -436,36 +473,27 @@ function EventGallery({
         true
       );
     };
-  }, [
-    previewIndex,
-    gallery.length,
-  ]);
+  }, [previewIndex, gallery.length]);
 
   return (
     <>
       <div className="grid grid-cols-2 gap-3">
-        {gallery.map(
-          (image, index) => (
-            <button
-              key={`${image}-${index}`}
-              type="button"
-              onClick={() =>
-                setPreviewIndex(index)
-              }
-              className="aspect-square overflow-hidden border border-white/15 bg-[#151515]"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={image}
-                alt={`${event.title} gallery ${
-                  index + 1
-                }`}
-                loading="lazy"
-                className="h-full w-full object-contain"
-              />
-            </button>
-          )
-        )}
+        {gallery.map((image, index) => (
+          <button
+            key={`${image}-${index}`}
+            type="button"
+            onClick={() => setPreviewIndex(index)}
+            className="aspect-square overflow-hidden border border-white/15 bg-[#151515]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={image}
+              alt={`${event.title} gallery ${index + 1}`}
+              loading="lazy"
+              className="h-full w-full object-contain"
+            />
+          </button>
+        ))}
       </div>
 
       {previewIndex !== null && (
@@ -477,9 +505,7 @@ function EventGallery({
         >
           <button
             type="button"
-            onClick={() =>
-              setPreviewIndex(null)
-            }
+            onClick={() => setPreviewIndex(null)}
             aria-label="Close preview"
             className="absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center border border-white/30 text-2xl"
           >
@@ -498,9 +524,7 @@ function EventGallery({
               type="button"
               onClick={() =>
                 setPreviewIndex(
-                  (previewIndex -
-                    1 +
-                    gallery.length) %
+                  (previewIndex - 1 + gallery.length) %
                     gallery.length
                 )
               }
@@ -510,16 +534,14 @@ function EventGallery({
             </button>
 
             <span className="text-[11px] font-black">
-              {previewIndex + 1} /{" "}
-              {gallery.length}
+              {previewIndex + 1} / {gallery.length}
             </span>
 
             <button
               type="button"
               onClick={() =>
                 setPreviewIndex(
-                  (previewIndex + 1) %
-                    gallery.length
+                  (previewIndex + 1) % gallery.length
                 )
               }
               className="border border-white/30 px-4 py-2 text-[11px] font-black"
@@ -546,22 +568,18 @@ function EventDetails({
   onClose: () => void;
   isCompleted: boolean;
 }) {
-  const panelRef =
-    useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const previousOverflow =
       document.body.style.overflow;
 
-    document.body.style.overflow =
-      "hidden";
+    document.body.style.overflow = "hidden";
 
     const handleKeyDown = (
       keyboardEvent: KeyboardEvent
     ) => {
-      if (
-        keyboardEvent.key === "Escape"
-      ) {
+      if (keyboardEvent.key === "Escape") {
         onClose();
       }
     };
@@ -584,12 +602,10 @@ function EventDetails({
     };
   }, [onClose]);
 
-  const isAlagaRun =
-    event.id === 12;
+  const isAlagaRun = event.id === 12;
 
   const canRegister =
-    !isCompleted &&
-    Boolean(event.registerUrl);
+    !isCompleted && Boolean(event.registerUrl);
 
   return (
     <div className="fixed inset-0 z-[200]">
@@ -608,6 +624,8 @@ function EventDetails({
         aria-label={`${event.title} details`}
         className="events-detail-panel absolute right-0 top-0 flex h-full w-full flex-col overflow-hidden bg-[#0b0b0b] text-white shadow-2xl sm:w-[90%] lg:w-[min(760px,56vw)]"
       >
+        {/* PANEL HEADER */}
+
         <div className="flex shrink-0 items-center justify-between border-b border-white/15 bg-black px-5 py-4 lg:px-8">
           <button
             type="button"
@@ -628,6 +646,9 @@ function EventDetails({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto">
+
+          {/* EVENT BANNER */}
+
           <div className="relative h-[280px] overflow-hidden bg-black sm:h-[350px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -640,9 +661,7 @@ function EventDetails({
 
             <div className="absolute left-5 top-5 flex gap-2">
               <span className="bg-[#FFD400] px-3 py-2 text-[9px] font-black text-black">
-                {isCompleted
-                  ? "COMPLETED"
-                  : "UPCOMING"}
+                {isCompleted ? "COMPLETED" : "UPCOMING"}
               </span>
 
               <span className="border border-white/30 bg-black/70 px-3 py-2 text-[9px] font-black">
@@ -655,14 +674,11 @@ function EventDetails({
             </h2>
           </div>
 
-          {!isCompleted &&
-            event.targetDate && (
-              <CountdownTimer
-                targetDate={
-                  event.targetDate
-                }
-              />
-            )}
+          {!isCompleted && event.targetDate && (
+            <CountdownTimer targetDate={event.targetDate} />
+          )}
+
+          {/* EVENT OVERVIEW */}
 
           <div className="px-5 pb-10 pt-7 lg:px-8">
             <p className="text-[10px] font-black uppercase tracking-[0.15em] text-[#FFD400]">
@@ -715,34 +731,29 @@ function EventDetails({
               ))}
             </div>
 
-            {isAlagaRun &&
-              !isCompleted && (
-                <div className="mt-5 border border-[#FFD400]/50 bg-[#FFD400]/10 p-4">
-                  <p className="text-[12px] font-black text-[#FFD400]">
-                    ACCESS CODE REQUIRED
-                  </p>
+            {/* ALAGA RUN ACCESS CODE */}
 
-                  <p className="mt-2 text-[12px] leading-6 text-white/80">
-                    Registration requires
-                    a Unique Redemption
-                    Code (URC).
-                    Complete a qualifying
-                    purchase of
-                    participating Unilab
-                    products through
-                    Watsons Click &amp;
-                    Collect and wait for
-                    your access code
-                    before registering.
-                  </p>
-                </div>
-              )}
+            {isAlagaRun && !isCompleted && (
+              <div className="mt-5 border border-[#FFD400]/50 bg-[#FFD400]/10 p-4">
+                <p className="text-[12px] font-black text-[#FFD400]">
+                  ACCESS CODE REQUIRED
+                </p>
+
+                <p className="mt-2 text-[12px] leading-6 text-white/80">
+                  Registration requires a Unique Redemption
+                  Code (URC). Complete a qualifying purchase
+                  of participating Unilab products through
+                  Watsons Click &amp; Collect and wait for
+                  your access code before registering.
+                </p>
+              </div>
+            )}
+
+            {/* REGISTRATION */}
 
             {canRegister && (
               <a
-                href={
-                  event.registerUrl
-                }
+                href={event.registerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 flex w-full items-center justify-center bg-[#FFD400] px-5 py-4 text-[12px] font-black uppercase text-black hover:bg-white"
@@ -752,6 +763,8 @@ function EventDetails({
                   : "REGISTER FOR THIS EVENT"}
               </a>
             )}
+
+            {/* ABOUT EVENT */}
 
             <div className="mt-8">
               <p className="mb-3 text-[10px] font-black uppercase tracking-[0.15em] text-[#FFD400]">
@@ -763,10 +776,14 @@ function EventDetails({
               </p>
             </div>
 
+            {/* DETAILS ACCORDIONS */}
+
             <div className="mt-8 border-t border-white/15">
+
+              {/* RACE CATEGORIES */}
+
               {event.raceDetails &&
-                event.raceDetails
-                  .length > 0 && (
+                event.raceDetails.length > 0 && (
                   <DetailAccordion
                     title={
                       isAlagaRun
@@ -777,41 +794,29 @@ function EventDetails({
                   >
                     <div className="space-y-3">
                       {event.raceDetails.map(
-                        (
-                          race,
-                          index
-                        ) => (
+                        (race, index) => (
                           <div
                             key={`${race.distance}-${index}`}
                             className="border border-white/15 bg-[#151515] p-4"
                           >
                             <div className="flex justify-between gap-3">
                               <span className="text-[15px] font-black">
-                                {
-                                  race.distance
-                                }
+                                {race.distance}
                               </span>
 
-                              {!isAlagaRun &&
-                                race.fee && (
-                                  <span className="text-[15px] font-black">
-                                    {
-                                      race.fee
-                                    }
-                                  </span>
-                                )}
+                              {!isAlagaRun && race.fee && (
+                                <span className="text-[15px] font-black">
+                                  {race.fee}
+                                </span>
+                              )}
                             </div>
 
                             <p className="mt-3 text-[13px] text-white/80">
-                              {
-                                race.description
-                              }
+                              {race.description}
                             </p>
 
                             <p className="mt-2 text-[12px] leading-6 text-white/60">
-                              {
-                                race.inclusions
-                              }
+                              {race.inclusions}
                             </p>
                           </div>
                         )
@@ -820,16 +825,14 @@ function EventDetails({
                   </DetailAccordion>
                 )}
 
+              {/* HIGHLIGHTS */}
+
               {event.highlights &&
-                event.highlights
-                  .length > 0 && (
+                event.highlights.length > 0 && (
                   <DetailAccordion title="EVENT HIGHLIGHTS">
                     <div className="grid gap-2 sm:grid-cols-2">
                       {event.highlights.map(
-                        (
-                          item,
-                          index
-                        ) => (
+                        (item, index) => (
                           <div
                             key={`${item}-${index}`}
                             className="border border-white/10 bg-[#151515] p-4 text-[12px] font-black uppercase"
@@ -842,34 +845,30 @@ function EventDetails({
                   </DetailAccordion>
                 )}
 
+              {/* EXTRA INFORMATION */}
+
               {event.extraTitle &&
                 event.extraText && (
-                  <DetailAccordion
-                    title={
-                      event.extraTitle
-                    }
-                  >
+                  <DetailAccordion title={event.extraTitle}>
                     <p className="text-[14px] leading-7 text-white/75">
-                      {
-                        event.extraText
-                      }
+                      {event.extraText}
                     </p>
                   </DetailAccordion>
                 )}
 
+              {/* GALLERY */}
+
               <DetailAccordion title="RACE KITS & EVENT GALLERY">
-                <EventGallery
-                  event={event}
-                />
+                <EventGallery event={event} />
               </DetailAccordion>
+
+              {/* EVENT VIDEO */}
 
               {event.youtubeUrl && (
                 <DetailAccordion title="EVENT VIDEO">
                   <div className="aspect-video overflow-hidden">
                     <iframe
-                      src={
-                        event.youtubeUrl
-                      }
+                      src={event.youtubeUrl}
                       title={`${event.title} video`}
                       className="h-full w-full"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -879,15 +878,15 @@ function EventDetails({
                 </DetailAccordion>
               )}
 
-              {(event.websiteUrl ||
-                event.appUrl) && (
+              {/* OFFICIAL LINKS */}
+
+              {(event.websiteUrl || event.appUrl) && (
                 <DetailAccordion title="OFFICIAL EVENT LINKS">
                   <div className="space-y-3">
+
                     {event.websiteUrl && (
                       <a
-                        href={
-                          event.websiteUrl
-                        }
+                        href={event.websiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block border border-white/30 px-5 py-4 text-center text-[11px] font-black uppercase hover:bg-white hover:text-black"
@@ -898,9 +897,7 @@ function EventDetails({
 
                     {event.appUrl && (
                       <a
-                        href={
-                          event.appUrl
-                        }
+                        href={event.appUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block border border-white/30 px-5 py-4 text-center text-[11px] font-black uppercase hover:bg-white hover:text-black"
@@ -915,6 +912,8 @@ function EventDetails({
           </div>
         </div>
 
+        {/* PANEL FOOTER */}
+
         <div className="flex shrink-0 gap-3 border-t border-white/15 bg-black px-5 py-4 lg:px-8">
           <button
             type="button"
@@ -926,9 +925,7 @@ function EventDetails({
 
           {canRegister && (
             <a
-              href={
-                event.registerUrl
-              }
+              href={event.registerUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex h-12 flex-1 items-center justify-center bg-[#FFD400] px-3 text-center text-[11px] font-black text-black"
@@ -949,60 +946,33 @@ function EventDetails({
 ========================================================= */
 
 export default function EventsPage() {
-  const [
-    activeSection,
-    setActiveSection,
-  ] = useState(0);
+  const [activeSection, setActiveSection] =
+    useState(0);
 
-  const activeSectionRef =
-    useRef(0);
-
-  const scrollLockRef =
-    useRef(false);
-
-  const wheelAccumulationRef =
-    useRef(0);
+  const activeSectionRef = useRef(0);
+  const scrollLockRef = useRef(false);
+  const wheelAccumulationRef = useRef(0);
 
   const wheelResetRef =
-    useRef<number | null>(
-      null
-    );
+    useRef<number | null>(null);
 
   const unlockRef =
-    useRef<number | null>(
-      null
-    );
+    useRef<number | null>(null);
 
-  const [
-    selectedEvent,
-    setSelectedEvent,
-  ] = useState<EventItem | null>(
-    null
-  );
+  const [selectedEvent, setSelectedEvent] =
+    useState<EventItem | null>(null);
 
   const selectedEventRef =
-    useRef<EventItem | null>(
-      null
-    );
+    useRef<EventItem | null>(null);
 
-  const [
-    visibleStart,
-    setVisibleStart,
-  ] = useState(0);
+  const [visibleStart, setVisibleStart] =
+    useState(0);
 
-  const [
-    slideDirection,
-    setSlideDirection,
-  ] = useState<
-    "left" | "right"
-  >("left");
+  const [slideDirection, setSlideDirection] =
+    useState<"left" | "right">("left");
 
-  const [
-    currentTime,
-    setCurrentTime,
-  ] = useState<number | null>(
-    null
-  );
+  const [currentTime, setCurrentTime] =
+    useState<number | null>(null);
 
   const [
     availableCompletedPosters,
@@ -1014,27 +984,25 @@ export default function EventsPage() {
   ======================================================= */
 
   useEffect(() => {
-    const update = () =>
-      setCurrentTime(
-        Date.now()
-      );
+    const update = () => setCurrentTime(Date.now());
 
     update();
 
-    const interval =
-      window.setInterval(
-        update,
-        30000
-      );
+    const interval = window.setInterval(
+      update,
+      30000
+    );
 
-    return () =>
-      window.clearInterval(
-        interval
-      );
+    return () => window.clearInterval(interval);
   }, []);
 
   /* =======================================================
      LOAD COMPLETED POSTERS
+
+     LOAD ORDER IS PRESERVED:
+     C41, C40, C38 ... C1
+
+     MISSING IMAGES ARE SKIPPED.
   ======================================================= */
 
   useEffect(() => {
@@ -1044,33 +1012,23 @@ export default function EventsPage() {
       src: string
     ): Promise<string | null> =>
       new Promise((resolve) => {
-        const image =
-          new window.Image();
+        const image = new window.Image();
 
-        image.onload = () =>
-          resolve(src);
-
-        image.onerror = () =>
-          resolve(null);
+        image.onload = () => resolve(src);
+        image.onerror = () => resolve(null);
 
         image.src = src;
       });
 
     const load = async () => {
-      const results =
-        await Promise.all(
-          COMPLETED_POSTERS.map(
-            preload
-          )
-        );
+      const results = await Promise.all(
+        COMPLETED_POSTERS.map(preload)
+      );
 
       if (!cancelled) {
         setAvailableCompletedPosters(
           results.filter(
-            (
-              src
-            ): src is string =>
-              src !== null
+            (src): src is string => src !== null
           )
         );
       }
@@ -1084,114 +1042,88 @@ export default function EventsPage() {
   }, []);
 
   /* =======================================================
-     EVENTS DATA
+     UPCOMING / COMPLETED EVENTS DATA
   ======================================================= */
 
-  const upcomingEvents =
-    useMemo(
-      () =>
-        currentTime === null
-          ? []
-          : getUpcomingEvents(
-              currentTime
-            ),
-      [currentTime]
-    );
+  const upcomingEvents = useMemo(
+    () =>
+      currentTime === null
+        ? []
+        : getUpcomingEvents(currentTime),
+    [currentTime]
+  );
 
-  const completedEvents =
-    useMemo(
-      () =>
-        currentTime === null
-          ? []
-          : getCompletedEvents(
-              currentTime
-            ),
-      [currentTime]
-    );
-
-  const completedPosters =
-    useMemo<
-      CompletedPoster[]
-    >(
-      () => [
-        ...completedEvents.map(
-          (event) => ({
-            id: `event-${event.id}`,
-            image:
-              event.image,
-            title:
-              event.title,
-            event,
-          })
-        ),
-
-        ...availableCompletedPosters.map(
-          (
-            image,
-            index
-          ) => ({
-            id: `poster-${index}`,
-            image,
-            title: `Completed event ${
-              index + 1
-            }`,
-          })
-        ),
-      ],
-      [
-        completedEvents,
-        availableCompletedPosters,
-      ]
-    );
+  const completedEvents = useMemo(
+    () =>
+      currentTime === null
+        ? []
+        : getCompletedEvents(currentTime),
+    [currentTime]
+  );
 
   /* =======================================================
-     UPCOMING CAROUSEL
+     COMPLETED POSTERS DATA
+
+     USE ONLY SUPPLIED POSTER FILENAMES.
+     DO NOT ADD DUPLICATE EVENTS FROM EVENT DATA.
   ======================================================= */
 
-  const maxVisibleStart =
-    Math.max(
-      0,
-      upcomingEvents.length -
-        4
-    );
+  const completedPosters = useMemo<
+    CompletedPoster[]
+  >(
+    () =>
+      availableCompletedPosters.map(
+        (image, index) => {
+          const filename =
+            image.split("/").pop() || "";
 
-  const safeVisibleStart =
-    Math.min(
-      visibleStart,
-      maxVisibleStart
-    );
+          const title = filename
+            .replace(/\.[^.]+$/, "")
+            .replace(/^C\d+\s*/, "")
+            .replace(/([a-z])([A-Z])/g, "$1 $2");
 
-  const visibleEvents =
-    upcomingEvents.slice(
-      safeVisibleStart,
-      safeVisibleStart + 4
-    );
+          return {
+            id: `poster-${index}`,
+            image,
+            title,
+          };
+        }
+      ),
+    [availableCompletedPosters]
+  );
+
+  /* =======================================================
+     UPCOMING EVENTS CAROUSEL
+  ======================================================= */
+
+  const maxVisibleStart = Math.max(
+    0,
+    upcomingEvents.length - 4
+  );
+
+  const safeVisibleStart = Math.min(
+    visibleStart,
+    maxVisibleStart
+  );
+
+  const visibleEvents = upcomingEvents.slice(
+    safeVisibleStart,
+    safeVisibleStart + 4
+  );
 
   const goNext = () => {
-    setSlideDirection(
-      "left"
-    );
+    setSlideDirection("left");
 
-    setVisibleStart(
-      (current) =>
-        Math.min(
-          current + 1,
-          maxVisibleStart
-        )
+    setVisibleStart((current) =>
+      Math.min(current + 1, maxVisibleStart)
     );
   };
 
   const goPrevious = () => {
-    setSlideDirection(
-      "right"
-    );
+    setSlideDirection("right");
 
-    setVisibleStart(
-      (current) =>
-        Math.max(
-          current - 1,
-          0
-        )
+    setVisibleStart((current) =>
+      Math.max(current - 1, 0)
     );
   };
 
@@ -1199,176 +1131,109 @@ export default function EventsPage() {
      ANIMATED SECTION NAVIGATION
   ======================================================= */
 
-  const goToSection =
-    useCallback(
-      (index: number) => {
-        const next =
-          Math.max(
-            0,
-            Math.min(
-              SECTION_COUNT -
-                1,
-              index
-            )
-          );
+  const goToSection = useCallback(
+    (index: number) => {
+      const next = Math.max(
+        0,
+        Math.min(SECTION_COUNT - 1, index)
+      );
 
-        activeSectionRef.current =
-          next;
+      activeSectionRef.current = next;
+      setActiveSection(next);
+    },
+    []
+  );
 
-        setActiveSection(
-          next
-        );
-      },
-      []
-    );
+  const moveSection = useCallback(
+    (direction: number) => {
+      if (scrollLockRef.current) return;
 
-  const moveSection =
-    useCallback(
-      (
-        direction: number
-      ) => {
-        if (
-          scrollLockRef.current
-        ) {
-          return;
-        }
+      const next = Math.max(
+        0,
+        Math.min(
+          SECTION_COUNT - 1,
+          activeSectionRef.current + direction
+        )
+      );
 
-        const next =
-          Math.max(
-            0,
-            Math.min(
-              SECTION_COUNT -
-                1,
-              activeSectionRef.current +
-                direction
-            )
-          );
+      if (next === activeSectionRef.current) {
+        return;
+      }
 
-        if (
-          next ===
-          activeSectionRef.current
-        ) {
-          return;
-        }
+      scrollLockRef.current = true;
 
-        scrollLockRef.current =
-          true;
+      goToSection(next);
 
-        goToSection(next);
+      if (unlockRef.current !== null) {
+        window.clearTimeout(unlockRef.current);
+      }
 
-        if (
-          unlockRef.current !==
-          null
-        ) {
-          window.clearTimeout(
-            unlockRef.current
-          );
-        }
-
-        unlockRef.current =
-          window.setTimeout(
-            () => {
-              scrollLockRef.current =
-                false;
-
-              unlockRef.current =
-                null;
-            },
-            SLIDE_DURATION
-          );
-      },
-      [goToSection]
-    );
+      unlockRef.current = window.setTimeout(
+        () => {
+          scrollLockRef.current = false;
+          unlockRef.current = null;
+        },
+        SLIDE_DURATION
+      );
+    },
+    [goToSection]
+  );
 
   useEffect(() => {
-    selectedEventRef.current =
-      selectedEvent;
+    selectedEventRef.current = selectedEvent;
   }, [selectedEvent]);
 
   /* =======================================================
-     DESKTOP WHEEL
+     DESKTOP MOUSE WHEEL NAVIGATION
   ======================================================= */
 
   useEffect(() => {
-    const onWheel = (
-      event: WheelEvent
-    ) => {
-      if (
-        window.innerWidth <
-        1024
-      ) {
-        return;
-      }
-
-      if (
-        selectedEventRef.current
-      ) {
-        return;
-      }
-
-      if (
-        event.ctrlKey
-      ) {
-        return;
-      }
+    const onWheel = (event: WheelEvent) => {
+      if (window.innerWidth < 1024) return;
+      if (selectedEventRef.current) return;
+      if (event.ctrlKey) return;
 
       event.preventDefault();
 
-      if (
-        scrollLockRef.current
-      ) {
-        return;
-      }
+      if (scrollLockRef.current) return;
 
       wheelAccumulationRef.current +=
         event.deltaY;
 
-      if (
-        wheelResetRef.current !==
-        null
-      ) {
+      if (wheelResetRef.current !== null) {
         window.clearTimeout(
           wheelResetRef.current
         );
       }
 
-      wheelResetRef.current =
-        window.setTimeout(
-          () => {
-            wheelAccumulationRef.current =
-              0;
-          },
-          160
-        );
+      wheelResetRef.current = window.setTimeout(
+        () => {
+          wheelAccumulationRef.current = 0;
+        },
+        160
+      );
 
       if (
-        Math.abs(
-          wheelAccumulationRef.current
-        ) < 25
+        Math.abs(wheelAccumulationRef.current) <
+        25
       ) {
         return;
       }
 
       const direction =
-        wheelAccumulationRef.current >
-        0
+        wheelAccumulationRef.current > 0
           ? 1
           : -1;
 
-      wheelAccumulationRef.current =
-        0;
+      wheelAccumulationRef.current = 0;
 
-      moveSection(
-        direction
-      );
+      moveSection(direction);
     };
 
     window.addEventListener(
       "wheel",
       onWheel,
-      {
-        passive: false,
-      }
+      { passive: false }
     );
 
     return () => {
@@ -1377,10 +1242,7 @@ export default function EventsPage() {
         onWheel
       );
 
-      if (
-        wheelResetRef.current !==
-        null
-      ) {
+      if (wheelResetRef.current !== null) {
         window.clearTimeout(
           wheelResetRef.current
         );
@@ -1396,69 +1258,47 @@ export default function EventsPage() {
     const onKeyDown = (
       event: KeyboardEvent
     ) => {
-      if (
-        window.innerWidth <
-        1024
-      ) {
-        return;
-      }
+      if (window.innerWidth < 1024) return;
+      if (selectedEventRef.current) return;
+
+      const target = event.target;
 
       if (
-        selectedEventRef.current
-      ) {
-        return;
-      }
-
-      const target =
-        event.target;
-
-      if (
-        target instanceof
-          HTMLElement &&
-        (target.isContentEditable ||
+        target instanceof HTMLElement &&
+        (
+          target.isContentEditable ||
           [
             "INPUT",
             "TEXTAREA",
             "SELECT",
-          ].includes(
-            target.tagName
-          ))
+          ].includes(target.tagName)
+        )
       ) {
         return;
       }
 
       if (
-        event.key ===
-          "ArrowDown" ||
-        event.key ===
-          "PageDown"
+        event.key === "ArrowDown" ||
+        event.key === "PageDown"
       ) {
         event.preventDefault();
         moveSection(1);
       }
 
       if (
-        event.key ===
-          "ArrowUp" ||
-        event.key ===
-          "PageUp"
+        event.key === "ArrowUp" ||
+        event.key === "PageUp"
       ) {
         event.preventDefault();
         moveSection(-1);
       }
 
-      if (
-        event.key ===
-        "Home"
-      ) {
+      if (event.key === "Home") {
         event.preventDefault();
         goToSection(0);
       }
 
-      if (
-        event.key ===
-        "End"
-      ) {
+      if (event.key === "End") {
         event.preventDefault();
         goToSection(2);
       }
@@ -1475,21 +1315,15 @@ export default function EventsPage() {
         onKeyDown
       );
     };
-  }, [
-    moveSection,
-    goToSection,
-  ]);
+  }, [moveSection, goToSection]);
 
   /* =======================================================
      DESKTOP SCROLL LOCK
   ======================================================= */
 
   useEffect(() => {
-    const html =
-      document.documentElement;
-
-    const body =
-      document.body;
+    const html = document.documentElement;
+    const body = document.body;
 
     const oldHtmlOverflow =
       html.style.overflow;
@@ -1498,20 +1332,11 @@ export default function EventsPage() {
       body.style.overflow;
 
     const apply = () => {
-      if (
-        window.innerWidth >=
-        1024
-      ) {
-        html.style.overflow =
-          "hidden";
+      if (window.innerWidth >= 1024) {
+        html.style.overflow = "hidden";
+        body.style.overflow = "hidden";
 
-        body.style.overflow =
-          "hidden";
-
-        window.scrollTo(
-          0,
-          0
-        );
+        window.scrollTo(0, 0);
       } else {
         html.style.overflow =
           oldHtmlOverflow;
@@ -1544,10 +1369,7 @@ export default function EventsPage() {
 
   useEffect(() => {
     return () => {
-      if (
-        unlockRef.current !==
-        null
-      ) {
+      if (unlockRef.current !== null) {
         window.clearTimeout(
           unlockRef.current
         );
@@ -1555,19 +1377,17 @@ export default function EventsPage() {
     };
   }, []);
 
-  const closeEvent =
-    useCallback(() => {
-      setSelectedEvent(
-        null
-      );
-    }, []);
+  const closeEvent = useCallback(() => {
+    setSelectedEvent(null);
+  }, []);
 
   /* =======================================================
-     RENDER
+     PAGE RENDER
   ======================================================= */
 
   return (
     <main className="hyve-events-page w-full bg-white text-black">
+
       <Header />
 
       <div className="events-slide-stage">
@@ -1580,11 +1400,13 @@ export default function EventsPage() {
             } as CSSProperties
           }
         >
-          {/* =================================================
+
+          {/* =============================================
               SECTION 1 — HERO
-          ================================================= */}
+          ============================================= */}
 
           <section className="events-screen events-hero-section relative flex items-center overflow-hidden bg-black text-white">
+
             <div className="absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -1597,7 +1419,9 @@ export default function EventsPage() {
             </div>
 
             <div className="relative z-10 mx-auto w-full max-w-[1500px] px-6 sm:px-10 lg:px-12">
+
               <div className="max-w-[650px]">
+
                 <p className="events-hero-text text-[11px] font-black uppercase tracking-[0.16em]">
                   WE ARE HYVESPORTS
                 </p>
@@ -1610,54 +1434,46 @@ export default function EventsPage() {
                 </h1>
 
                 <p className="events-hero-text mt-6 max-w-[570px] text-[15px] leading-7">
-                  From
-                  mass-participation
-                  races to multisport
-                  competitions and
-                  emerging sports,
-                  we create sporting
-                  experiences that
-                  bring people
+                  From mass-participation races to multisport
+                  competitions and emerging sports, we create
+                  sporting experiences that bring people
                   together.
                 </p>
 
                 <button
                   type="button"
-                  onClick={() =>
-                    goToSection(
-                      1
-                    )
-                  }
+                  onClick={() => goToSection(1)}
                   className="events-hero-text mt-7 bg-white px-7 py-4 text-[11px] font-black uppercase text-black hover:bg-[#FFD400]"
                 >
                   EXPLORE EVENTS
                 </button>
+
               </div>
             </div>
 
             <button
               type="button"
-              onClick={() =>
-                goToSection(
-                  1
-                )
-              }
+              onClick={() => goToSection(1)}
               className="absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 text-[9px] font-black uppercase tracking-[0.2em] lg:block"
             >
               SCROLL TO EXPLORE
             </button>
+
           </section>
 
-          {/* =================================================
-              SECTION 2 — UPCOMING
-          ================================================= */}
+          {/* =============================================
+              SECTION 2 — UPCOMING EVENTS
+          ============================================= */}
 
           <section
             id="upcoming-events"
             className="events-screen events-upcoming-section relative bg-[#F1F1EF]"
           >
+
             <div className="events-upcoming-container mx-auto flex h-full w-full max-w-[1450px] flex-col px-5 py-3 lg:px-8">
+
               <div className="events-section-heading mb-3 flex shrink-0 items-end justify-between gap-4 border-b border-black/10 pb-3">
+
                 <div>
                   <p className="mb-2 text-[10px] font-black uppercase tracking-[0.16em] text-black/60">
                     DISCOVER OUR RACES
@@ -1673,152 +1489,128 @@ export default function EventsPage() {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    goToSection(
-                      2
-                    )
-                  }
+                  onClick={() => goToSection(2)}
                   className="shrink-0 text-[10px] font-black uppercase hover:text-[#D4AF00]"
                 >
                   COMPLETED EVENTS
                 </button>
+
               </div>
 
-              {upcomingEvents.length >
-              0 ? (
+              {upcomingEvents.length > 0 ? (
+
                 <div className="events-upcoming-carousel relative min-h-0 flex-1">
-                  {/* MOBILE */}
+
+                  {/* MOBILE CAROUSEL */}
 
                   <div className="events-mobile-carousel flex gap-4 overflow-x-auto pb-3 lg:hidden">
-                    {upcomingEvents.map(
-                      (
-                        event
-                      ) => (
-                        <div
-                          key={`mobile-${event.id}`}
-                          className="w-[82%] max-w-[350px] shrink-0"
-                        >
-                          <EventCard
-                            event={
-                              event
-                            }
-                            onOpen={
-                              setSelectedEvent
-                            }
-                          />
-                        </div>
-                      )
-                    )}
+
+                    {upcomingEvents.map((event) => (
+                      <div
+                        key={`mobile-${event.id}`}
+                        className="w-[82%] max-w-[350px] shrink-0"
+                      >
+                        <EventCard
+                          event={event}
+                          onOpen={setSelectedEvent}
+                        />
+                      </div>
+                    ))}
+
                   </div>
 
                   {/* DESKTOP — FOUR CARDS */}
 
                   <div className="hidden h-full overflow-hidden lg:block">
+
                     <div
                       key={`${safeVisibleStart}-${upcomingEvents
-                        .map(
-                          (
-                            event
-                          ) =>
-                            event.id
-                        )
-                        .join(
-                          "-"
-                        )}`}
+                        .map((event) => event.id)
+                        .join("-")}`}
                       className={`h-full ${
-                        slideDirection ===
-                        "left"
+                        slideDirection === "left"
                           ? "events-cards-next"
                           : "events-cards-previous"
                       }`}
                     >
+
                       <div className="events-desktop-cards grid h-full min-h-0 grid-cols-4 gap-5">
-                        {visibleEvents.map(
-                          (
-                            event
-                          ) => (
-                            <EventCard
-                              key={
-                                event.id
-                              }
-                              event={
-                                event
-                              }
-                              onOpen={
-                                setSelectedEvent
-                              }
-                            />
-                          )
-                        )}
+
+                        {visibleEvents.map((event) => (
+                          <EventCard
+                            key={event.id}
+                            event={event}
+                            onOpen={setSelectedEvent}
+                          />
+                        ))}
+
                       </div>
+
                     </div>
                   </div>
 
-                  {/* ARROWS */}
+                  {/* PREVIOUS ARROW */}
 
                   <button
                     type="button"
-                    onClick={
-                      goPrevious
-                    }
-                    disabled={
-                      safeVisibleStart ===
-                      0
-                    }
+                    onClick={goPrevious}
+                    disabled={safeVisibleStart === 0}
                     aria-label="Previous events"
                     className="absolute -left-5 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-black bg-white text-[10px] font-black shadow-lg hover:bg-[#FFD400] disabled:opacity-20 lg:flex"
                   >
                     PREV
                   </button>
 
+                  {/* NEXT ARROW */}
+
                   <button
                     type="button"
-                    onClick={
-                      goNext
-                    }
+                    onClick={goNext}
                     disabled={
-                      safeVisibleStart >=
-                      maxVisibleStart
+                      safeVisibleStart >= maxVisibleStart
                     }
                     aria-label="Next events"
                     className="absolute -right-5 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-black bg-white text-[10px] font-black shadow-lg hover:bg-[#FFD400] disabled:opacity-20 lg:flex"
                   >
                     NEXT
                   </button>
+
                 </div>
+
               ) : (
+
                 <div className="flex flex-1 items-center justify-center text-sm text-black/60">
-                  {currentTime ===
-                  null
+                  {currentTime === null
                     ? "Loading upcoming events..."
                     : "No upcoming events at the moment."}
                 </div>
+
               )}
 
               <button
                 type="button"
-                onClick={() =>
-                  goToSection(
-                    2
-                  )
-                }
+                onClick={() => goToSection(2)}
                 className="mt-2 hidden shrink-0 self-center text-[10px] font-black uppercase tracking-[0.1em] text-black/60 hover:text-black lg:block"
               >
                 SCROLL FOR COMPLETED EVENTS
               </button>
+
             </div>
           </section>
 
-          {/* =================================================
-              SECTION 3 — COMPLETED
-          ================================================= */}
+          {/* =============================================
+              SECTION 3 — COMPLETED EVENTS
+          ============================================= */}
 
           <section
             id="completed-events"
             className="events-screen events-completed-section relative flex flex-col justify-center overflow-hidden bg-[#F1F1EF]"
           >
+
             <div className="mx-auto w-full max-w-[1450px] px-5 lg:px-8">
+
               <div className="mb-6 border-b border-black/10 pb-4">
+
                 <p className="mb-2 text-[10px] font-black uppercase tracking-[0.16em] text-black/60">
                   OUR JOURNEY
                 </p>
@@ -1829,105 +1621,92 @@ export default function EventsPage() {
                     EVENTS
                   </span>
                 </h2>
+
               </div>
             </div>
 
+            {/* COMPLETED POSTERS — C41 TO C1 */}
+
             <CompletedCarousel
-              posters={
-                completedPosters
-              }
-              onOpen={
-                setSelectedEvent
-              }
+              posters={completedPosters}
+              onOpen={setSelectedEvent}
             />
 
             <div className="mx-auto mt-5 flex w-full max-w-[1450px] items-center justify-between px-5 lg:px-8">
+
               <p className="text-[10px] font-black uppercase tracking-[0.12em] text-black/50">
-                A LEGACY OF SPORTING
-                EXPERIENCES
+                A LEGACY OF SPORTING EXPERIENCES
               </p>
 
               <button
                 type="button"
-                onClick={() =>
-                  goToSection(
-                    0
-                  )
-                }
+                onClick={() => goToSection(0)}
                 className="text-[10px] font-black uppercase hover:text-[#D4AF00]"
               >
                 BACK TO TOP
               </button>
+
             </div>
           </section>
+
         </div>
       </div>
 
-      {/* SECTION DOTS */}
+      {/* =============================================
+          SECTION NAVIGATION DOTS
+      ============================================= */}
 
       <div className="pointer-events-none fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 lg:flex">
+
         {[
           "OUR EVENTS",
           "UPCOMING",
           "COMPLETED",
-        ].map(
-          (
-            label,
-            index
-          ) => (
-            <button
-              key={
-                label
-              }
-              type="button"
-              aria-label={`Go to ${label}`}
-              onClick={() =>
-                goToSection(
-                  index
-                )
-              }
-              className={`pointer-events-auto h-2.5 w-2.5 rounded-full border transition-all duration-300 ${
-                activeSection ===
-                index
-                  ? "scale-125 border-[#FFD400] bg-[#FFD400]"
-                  : "border-black/40 bg-white/70 hover:bg-[#FFD400]"
-              }`}
-            />
-          )
-        )}
+        ].map((label, index) => (
+
+          <button
+            key={label}
+            type="button"
+            aria-label={`Go to ${label}`}
+            onClick={() => goToSection(index)}
+            className={`pointer-events-auto h-2.5 w-2.5 rounded-full border transition-all duration-300 ${
+              activeSection === index
+                ? "scale-125 border-[#FFD400] bg-[#FFD400]"
+                : "border-black/40 bg-white/70 hover:bg-[#FFD400]"
+            }`}
+          />
+
+        ))}
       </div>
 
-      {/* EVENT DETAILS */}
+      {/* =============================================
+          EVENT DETAILS
+      ============================================= */}
 
       {selectedEvent && (
         <EventDetails
-          key={
-            selectedEvent.id
-          }
-          event={
-            selectedEvent
-          }
-          onClose={
-            closeEvent
-          }
-          isCompleted={
-            completedEvents.some(
-              (
-                event
-              ) =>
-                event.id ===
-                selectedEvent.id
-            )
-          }
+          key={selectedEvent.id}
+          event={selectedEvent}
+          onClose={closeEvent}
+          isCompleted={completedEvents.some(
+            (event) =>
+              event.id === selectedEvent.id
+          )}
         />
       )}
 
-      {/* =====================================================
-          PAGE-SPECIFIC CSS
-      ===================================================== */}
+      {/* =============================================
+          PAGE-SPECIFIC STYLES
+      ============================================= */}
 
       <style jsx global>{`
+
+        /* ===============================================
+           DESKTOP FULL SCREEN LAYOUT
+        =============================================== */
+
         @media (min-width: 1024px) {
+
           html:has(.hyve-events-page),
           body:has(.hyve-events-page) {
             height: 100dvh !important;
@@ -1968,20 +1747,19 @@ export default function EventsPage() {
             flex-direction: column !important;
             width: 100%;
             height: 300% !important;
+
             transform: translate3d(
               0,
               calc(
-                var(--events-active-section) * -33.3333333333%
+                var(--events-active-section) *
+                -33.3333333333%
               ),
               0
             ) !important;
+
             transition: transform 900ms
-              cubic-bezier(
-                0.77,
-                0,
-                0.175,
-                1
-              );
+              cubic-bezier(0.77, 0, 0.175, 1);
+
             will-change: transform;
           }
 
@@ -2005,8 +1783,6 @@ export default function EventsPage() {
             padding-bottom: 8px !important;
           }
 
-          /* DESKTOP EVENT CARD */
-
           .events-desktop-cards {
             height: 100%;
             min-height: 0;
@@ -2022,8 +1798,8 @@ export default function EventsPage() {
         }
 
         /* ===============================================
-           EVENT IMAGE — SAME AS HOMEPAGE
-           1080:1120 ASPECT RATIO
+           EVENT CARD IMAGE
+           1080 X 1120 ASPECT RATIO
         =============================================== */
 
         .events-card-image {
@@ -2046,16 +1822,14 @@ export default function EventsPage() {
         }
 
         /* ===============================================
-           COMPLETED CAROUSEL
+           COMPLETED EVENTS CAROUSEL
         =============================================== */
 
         .events-completed-track {
           animation: eventsCompletedMove
-            var(
-              --completed-duration,
-              180s
-            )
+            var(--completed-duration, 180s)
             linear infinite;
+
           will-change: transform;
         }
 
@@ -2064,10 +1838,11 @@ export default function EventsPage() {
         }
 
         /* ===============================================
-           MOBILE
+           MOBILE LAYOUT
         =============================================== */
 
         @media (max-width: 1023px) {
+
           html:has(.hyve-events-page),
           body:has(.hyve-events-page) {
             height: auto !important;
@@ -2100,9 +1875,7 @@ export default function EventsPage() {
           .events-screen {
             position: relative;
             height: auto !important;
-            min-height: calc(
-              100dvh - 68px
-            );
+            min-height: calc(100dvh - 68px);
             overflow: hidden;
           }
 
@@ -2140,7 +1913,7 @@ export default function EventsPage() {
         }
 
         /* ===============================================
-           ANIMATIONS
+           COMPLETED CAROUSEL ANIMATION
         =============================================== */
 
         @keyframes eventsCompletedMove {
@@ -2153,6 +1926,10 @@ export default function EventsPage() {
           }
         }
 
+        /* ===============================================
+           UPCOMING CARDS NEXT ANIMATION
+        =============================================== */
+
         @keyframes eventsCardsNext {
           from {
             opacity: 0;
@@ -2164,6 +1941,10 @@ export default function EventsPage() {
             transform: translateX(0);
           }
         }
+
+        /* ===============================================
+           UPCOMING CARDS PREVIOUS ANIMATION
+        =============================================== */
 
         @keyframes eventsCardsPrevious {
           from {
@@ -2178,14 +1959,16 @@ export default function EventsPage() {
         }
 
         .events-cards-next {
-          animation: eventsCardsNext
-            450ms ease both;
+          animation: eventsCardsNext 450ms ease both;
         }
 
         .events-cards-previous {
-          animation: eventsCardsPrevious
-            450ms ease both;
+          animation: eventsCardsPrevious 450ms ease both;
         }
+
+        /* ===============================================
+           EVENT DETAIL PANEL ANIMATION
+        =============================================== */
 
         @keyframes eventsDetailEnter {
           from {
@@ -2202,16 +1985,16 @@ export default function EventsPage() {
         .events-detail-panel {
           animation: eventsDetailEnter
             480ms
-            cubic-bezier(
-              0.22,
-              1,
-              0.36,
-              1
-            )
+            cubic-bezier(0.22, 1, 0.36, 1)
             both;
         }
 
+        /* ===============================================
+           ACCESSIBILITY
+        =============================================== */
+
         @media (prefers-reduced-motion: reduce) {
+
           .events-slide-track {
             transition: none !important;
           }
@@ -2226,7 +2009,9 @@ export default function EventsPage() {
             animation-play-state: paused;
           }
         }
+
       `}</style>
+
     </main>
   );
 }

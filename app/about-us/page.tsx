@@ -518,7 +518,7 @@ export default function AboutUsPage() {
             eyebrow="OUR MISSION"
             heading="INSPIRING"
             highlight="THROUGH SPORT."
-            image="/images/hyve1.2.jpg"
+            image="/images/16 years.png"
             imageAlt="HyveSports mission"
             reverse
             gray

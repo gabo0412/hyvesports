@@ -13,6 +13,7 @@ import {
 } from "react";
 
 import Header from "@/components/Header";
+
 import {
   getUpcomingEvents,
   type EventItem,
@@ -32,13 +33,21 @@ const SECTION_NAMES = [
 const TRANSITION_MS = 950;
 const EVENT_REFRESH_MS = 30_000;
 
-// Change these values to adjust logo speed.
-// Lower number = faster movement.
-const OFFICIAL_TICKER_SECONDS = 35;
-const SUPPORTING_TICKER_SECONDS = 90;
+/* =========================================================
+   PARTNER CAROUSEL SETTINGS
 
-// Time each presenting partner is displayed.
+   3000 = 3 seconds
+   2000 = 2 seconds
+========================================================= */
+
+const PARTNER_GROUP_INTERVAL_MS = 3000;
 const PRESENTING_INTERVAL_MS = 3500;
+const PARTNER_TRANSITION_MS = 550;
+const LOGOS_PER_GROUP = 4;
+
+/* =========================================================
+   TYPES
+========================================================= */
 
 type TimeLeft = {
   days: number;
@@ -50,8 +59,8 @@ type TimeLeft = {
 type PartnerTierProps = {
   title: string;
   logos: string[];
-  mode: "single" | "ticker";
-  duration: number;
+  mode: "single" | "grouped";
+  interval?: number;
 };
 
 /* =========================================================
@@ -114,7 +123,32 @@ const supportingPartnerLogos = [
 ========================================================= */
 
 function partnerImagePath(filename: string) {
-  return `/images/partners/${encodeURIComponent(filename)}`;
+  return `/images/partners/${encodeURIComponent(
+    filename
+  )}`;
+}
+
+function partnerAlt(filename: string) {
+  return filename.replace(/\.[^.]+$/, "");
+}
+
+function groupItems<T>(
+  items: T[],
+  size: number
+): T[][] {
+  const groups: T[][] = [];
+
+  for (
+    let index = 0;
+    index < items.length;
+    index += size
+  ) {
+    groups.push(
+      items.slice(index, index + size)
+    );
+  }
+
+  return groups;
 }
 
 function calculateTimeLeft(
@@ -151,25 +185,6 @@ function calculateTimeLeft(
   };
 }
 
-function groupEvents(
-  events: EventItem[],
-  size: number
-): EventItem[][] {
-  const groups: EventItem[][] = [];
-
-  for (
-    let index = 0;
-    index < events.length;
-    index += size
-  ) {
-    groups.push(
-      events.slice(index, index + size)
-    );
-  }
-
-  return groups;
-}
-
 /* =========================================================
    COUNTDOWN
 ========================================================= */
@@ -194,8 +209,7 @@ function CountdownTimer({
       );
     };
 
-    const frame =
-      window.requestAnimationFrame(update);
+    update();
 
     const interval = window.setInterval(
       update,
@@ -203,7 +217,6 @@ function CountdownTimer({
     );
 
     return () => {
-      window.cancelAnimationFrame(frame);
       window.clearInterval(interval);
     };
   }, [targetDate]);
@@ -215,43 +228,26 @@ function CountdownTimer({
       </p>
 
       <div className="grid grid-cols-4 gap-1.5">
-        <CountdownUnit
-          value={timeLeft.days}
-          label="DAYS"
-        />
-        <CountdownUnit
-          value={timeLeft.hours}
-          label="HRS"
-        />
-        <CountdownUnit
-          value={timeLeft.minutes}
-          label="MIN"
-        />
-        <CountdownUnit
-          value={timeLeft.seconds}
-          label="SEC"
-        />
+        {[
+          { label: "DAYS", value: timeLeft.days },
+          { label: "HRS", value: timeLeft.hours },
+          { label: "MIN", value: timeLeft.minutes },
+          { label: "SEC", value: timeLeft.seconds },
+        ].map((item) => (
+          <div
+            key={item.label}
+            className="flex min-h-[52px] flex-col items-center justify-center border border-white/20 bg-[#111]"
+          >
+            <span className="text-[18px] font-black leading-none text-white">
+              {String(item.value).padStart(2, "0")}
+            </span>
+
+            <span className="mt-1.5 text-[7px] font-black uppercase text-white/60">
+              {item.label}
+            </span>
+          </div>
+        ))}
       </div>
-    </div>
-  );
-}
-
-function CountdownUnit({
-  value,
-  label,
-}: {
-  value: number;
-  label: string;
-}) {
-  return (
-    <div className="flex min-h-[52px] flex-col items-center justify-center border border-white/20 bg-[#111]">
-      <span className="text-[18px] font-black leading-none text-white">
-        {String(value).padStart(2, "0")}
-      </span>
-
-      <span className="mt-1.5 text-[7px] font-black uppercase text-white/60">
-        {label}
-      </span>
     </div>
   );
 }
@@ -302,8 +298,6 @@ function EventCard({
       href="/events"
       className="hyve-event-card group block h-full overflow-hidden border border-black/10 bg-white transition-all duration-300 hover:border-[#FFD400] hover:shadow-xl"
     >
-      {/* IMAGE */}
-
       <div className="relative aspect-[1080/1120] w-full overflow-hidden bg-black">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -326,8 +320,6 @@ function EventCard({
         </div>
       </div>
 
-      {/* COUNTDOWN */}
-
       {event.targetDate ? (
         <CountdownTimer
           targetDate={event.targetDate}
@@ -339,8 +331,6 @@ function EventCard({
           </span>
         </div>
       )}
-
-      {/* DATE AND LOCATION */}
 
       <div className="bg-white px-4 py-4">
         <div className="flex gap-3">
@@ -378,7 +368,7 @@ function EventCard({
 }
 
 /* =========================================================
-   CAROUSEL CONTROLS
+   EVENT CAROUSEL CONTROLS
 ========================================================= */
 
 function CarouselControls({
@@ -399,201 +389,367 @@ function CarouselControls({
       </span>
 
       <div className="flex gap-2">
-        <CarouselArrow
-          direction="previous"
+        <button
+          type="button"
           disabled={current === 0}
           onClick={onPrevious}
-        />
+          aria-label="Previous events"
+          className="flex h-10 w-10 items-center justify-center border border-black bg-black text-lg font-black text-white hover:bg-[#FFD400] hover:text-black disabled:cursor-not-allowed disabled:bg-white disabled:text-black/20"
+        >
+          ←
+        </button>
 
-        <CarouselArrow
-          direction="next"
+        <button
+          type="button"
           disabled={current >= total - 1}
           onClick={onNext}
-        />
+          aria-label="Next events"
+          className="flex h-10 w-10 items-center justify-center border border-black bg-black text-lg font-black text-white hover:bg-[#FFD400] hover:text-black disabled:cursor-not-allowed disabled:bg-white disabled:text-black/20"
+        >
+          →
+        </button>
       </div>
     </div>
   );
 }
 
-function CarouselArrow({
-  direction,
-  disabled,
-  onClick,
+/* =========================================================
+   PARTNER LOGO
+
+   CONSISTENT HEIGHT AND WIDTH
+   LARGER LOGOS
+   LEGARDE REDUCED
+
+   Individual adjustment:
+   Legarde scale-[0.72]
+========================================================= */
+
+function PartnerLogo({
+  filename,
+  isPresenting = false,
+  isOfficial = false,
 }: {
-  direction: "previous" | "next";
-  disabled: boolean;
-  onClick: () => void;
+  filename: string;
+  isPresenting?: boolean;
+  isOfficial?: boolean;
 }) {
+  const normalized = filename.toLowerCase();
+
+  const isGarmin = normalized.includes("garmin");
+  const isJCI = normalized.includes("jci");
+  const isLegarde = normalized.includes("legarde");
+
+  const logoScale = isLegarde
+    ? "scale-[0.72]"
+    : isPresenting && isJCI
+      ? "scale-[1.15]"
+      : isPresenting && isGarmin
+        ? "scale-[1.08]"
+        : "scale-100";
+
   return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      aria-label={
-        direction === "previous"
-          ? "Previous events"
-          : "Next events"
-      }
-      className={`flex h-10 w-10 items-center justify-center border border-black text-lg font-black transition-colors ${
-        disabled
-          ? "cursor-not-allowed bg-white text-black/20"
-          : "bg-black text-white hover:bg-[#FFD400] hover:text-black"
-      }`}
-    >
-      {direction === "previous" ? "←" : "→"}
-    </button>
+    <div className="flex h-full w-full min-w-0 items-center justify-center overflow-hidden bg-transparent px-2 sm:px-3">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={partnerImagePath(filename)}
+        alt={partnerAlt(filename)}
+        loading={isPresenting ? "eager" : "lazy"}
+        draggable={false}
+        className={`block h-auto w-full object-contain object-center ${logoScale} ${
+          isPresenting
+            ? "max-h-[125px] max-w-[680px] sm:max-h-[145px]"
+            : isOfficial
+              ? "max-h-[88px] max-w-[260px] sm:max-h-[105px]"
+              : "max-h-[78px] max-w-[240px] sm:max-h-[90px]"
+        }`}
+      />
+    </div>
   );
 }
 
 /* =========================================================
    PARTNER TIER
 
-   SINGLE = Presenting partners
-   TICKER = Official / Supporting
+   PRESENTING:
+   1 LOGO AT A TIME
+
+   OFFICIAL:
+   4 LOGOS AT A TIME
+
+   SUPPORTING:
+   4 LOGOS AT A TIME
+
+   AUTO CHANGE EVERY 3 SECONDS
 ========================================================= */
 
 function PartnerTier({
   title,
   logos,
   mode,
-  duration,
+  interval = PARTNER_GROUP_INTERVAL_MS,
 }: PartnerTierProps) {
-  const [activeLogoIndex, setActiveLogoIndex] =
+  const [activeIndex, setActiveIndex] =
     useState(0);
 
-  useEffect(() => {
-    if (mode !== "single" || logos.length <= 1) {
-      return;
-    }
+  const [isVisible, setIsVisible] =
+    useState(true);
 
-    const interval = window.setInterval(
-      () => {
-        setActiveLogoIndex(
-          (current) =>
-            (current + 1) % logos.length
-        );
-      },
-      PRESENTING_INTERVAL_MS
-    );
+  const transitionTimer = useRef<
+    ReturnType<typeof setTimeout> | null
+  >(null);
 
-    return () => {
-      window.clearInterval(interval);
-    };
-  }, [mode, logos.length]);
-
-  if (logos.length === 0) {
-    return null;
-  }
-
-  if (mode === "single") {
-    const logo =
-      logos[activeLogoIndex % logos.length];
-
-    const isGarmin =
-      logo.toLowerCase().includes("garmin");
-
-    const isJCI =
-      logo.toLowerCase().includes("jci");
-
-    return (
-      <div className="w-full min-w-0">
-        <div className="mb-2 flex items-center justify-between">
-          <h3 className="text-[9px] font-black uppercase tracking-[0.16em] text-black">
-            {title}
-          </h3>
-
-          <span className="text-[9px] font-black text-black/35">
-            {activeLogoIndex + 1} /{" "}
-            {logos.length}
-          </span>
-        </div>
-
-        <div className="relative flex h-[140px] w-full items-center justify-center overflow-hidden border-y border-black/10 sm:h-[155px]">
-          <div
-            key={logo}
-            className="hyve-presenting-fade absolute inset-0 flex items-center justify-center"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={partnerImagePath(logo)}
-              alt={logo.replace(/\.[^/.]+$/, "")}
-              className={`block h-[115px] w-[85%] max-w-[650px] object-contain sm:h-[135px] ${
-                isJCI
-                  ? "scale-[1.35]"
-                  : isGarmin
-                    ? "scale-[1.2]"
-                    : "scale-100"
-              }`}
-            />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const isPresenting = mode === "single";
 
   const isOfficial =
     title === "OFFICIAL PARTNERS";
 
-  const tickerStyle = {
-    "--ticker-duration": `${duration}s`,
-  } as CSSProperties;
+  const groups = useMemo(
+    () =>
+      isPresenting
+        ? logos.map((logo) => [logo])
+        : groupItems(logos, LOGOS_PER_GROUP),
+    [logos, isPresenting]
+  );
+
+  const totalGroups = groups.length;
+
+  const safeIndex =
+    totalGroups > 0
+      ? activeIndex % totalGroups
+      : 0;
+
+  const currentGroup =
+    groups[safeIndex] ?? [];
+
+  /* =======================================================
+     NEXT GROUP
+  ======================================================= */
+
+  const nextGroup = useCallback(() => {
+    if (totalGroups <= 1) return;
+
+    setIsVisible(false);
+
+    if (transitionTimer.current) {
+      clearTimeout(transitionTimer.current);
+    }
+
+    transitionTimer.current = setTimeout(() => {
+      setActiveIndex(
+        (current) =>
+          (current + 1) % totalGroups
+      );
+
+      setIsVisible(true);
+    }, 180);
+  }, [totalGroups]);
+
+  /* =======================================================
+     AUTOMATIC ROTATION
+  ======================================================= */
+
+  useEffect(() => {
+    if (totalGroups <= 1) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (reducedMotion.matches) return;
+
+    const timer = window.setInterval(
+      nextGroup,
+      isPresenting
+        ? PRESENTING_INTERVAL_MS
+        : interval
+    );
+
+    return () => {
+      window.clearInterval(timer);
+
+      if (transitionTimer.current) {
+        clearTimeout(transitionTimer.current);
+      }
+    };
+  }, [
+    totalGroups,
+    nextGroup,
+    isPresenting,
+    interval,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimer.current) {
+        clearTimeout(transitionTimer.current);
+      }
+    };
+  }, []);
+
+  if (logos.length === 0) return null;
+
+  /* =======================================================
+     MANUAL GROUP NAVIGATION
+  ======================================================= */
+
+  const goToGroup = (index: number) => {
+    if (totalGroups <= 1) return;
+
+    if (transitionTimer.current) {
+      clearTimeout(transitionTimer.current);
+    }
+
+    setActiveIndex(
+      (index + totalGroups) % totalGroups
+    );
+
+    setIsVisible(true);
+  };
 
   return (
     <div className="w-full min-w-0">
-      <div className="mb-2 flex items-center justify-between">
+
+      {/* TIER HEADER */}
+
+      <div className="mb-2 flex items-center justify-between gap-3">
         <h3 className="text-[9px] font-black uppercase tracking-[0.16em] text-black">
           {title}
         </h3>
 
-        <span className="text-[8px] font-black text-black/35">
-          {logos.length} PARTNERS
-        </span>
-      </div>
+        <div className="flex items-center gap-3">
+          <span className="text-[8px] font-black uppercase text-black/35">
+            {isPresenting
+              ? `${safeIndex + 1} / ${logos.length}`
+              : `${logos.length} PARTNERS`}
+          </span>
 
-      <div className="relative w-full overflow-hidden border-y border-black/10">
-        <div
-          className="hyve-partner-ticker"
-          style={tickerStyle}
-        >
-          {[0, 1].map((copy) => (
-            <div
-              key={copy}
-              className="flex shrink-0"
-              aria-hidden={copy === 1}
-            >
-              {logos.map((logo, index) => (
-                <div
-                  key={`${copy}-${index}-${logo}`}
-                  className={`flex w-[25vw] shrink-0 items-center justify-center px-3 ${
-                    isOfficial
-                      ? "h-[110px] sm:h-[125px]"
-                      : "h-[85px] sm:h-[105px]"
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={partnerImagePath(logo)}
-                    alt={
-                      copy === 0
-                        ? logo.replace(
-                            /\.[^/.]+$/,
-                            ""
-                          )
-                        : ""
-                    }
-                    loading="lazy"
-                    className={
-                      isOfficial
-                        ? "block h-[100px] w-[95%] object-contain sm:h-[115px]"
-                        : "block max-h-[65px] max-w-[85%] object-contain sm:max-h-[85px]"
-                    }
-                  />
-                </div>
-              ))}
-            </div>
-          ))}
+          {!isPresenting &&
+            totalGroups > 1 && (
+              <span className="text-[8px] font-black tabular-nums text-black/45">
+                {safeIndex + 1}/{totalGroups}
+              </span>
+            )}
         </div>
       </div>
+
+      {/* LOGO CONTAINER */}
+
+      <div
+        className={`relative w-full overflow-hidden border-y border-black/10 ${
+          isPresenting
+            ? "h-[150px] sm:h-[165px]"
+            : isOfficial
+              ? "h-[120px] sm:h-[140px]"
+              : "h-[110px] sm:h-[125px]"
+        }`}
+      >
+        <div
+          key={`${title}-${safeIndex}`}
+          className={`hyve-partner-group flex h-full w-full items-center justify-center ${
+            isVisible
+              ? "hyve-partner-group-visible"
+              : "hyve-partner-group-hidden"
+          }`}
+          style={
+            {
+              "--partner-transition":
+                `${PARTNER_TRANSITION_MS}ms`,
+            } as CSSProperties
+          }
+        >
+          {isPresenting ? (
+            <div className="flex h-full w-full items-center justify-center">
+              <PartnerLogo
+                filename={currentGroup[0]}
+                isPresenting
+              />
+            </div>
+          ) : (
+            <div className="grid h-full w-full grid-cols-4 items-center">
+              {Array.from(
+                {
+                  length: LOGOS_PER_GROUP,
+                },
+                (_, index) => {
+                  const filename =
+                    currentGroup[index];
+
+                  return (
+                    <div
+                      key={
+                        filename ??
+                        `empty-${index}`
+                      }
+                      className="flex h-full min-w-0 items-center justify-center"
+                    >
+                      {filename ? (
+                        <PartnerLogo
+                          filename={filename}
+                          isOfficial={isOfficial}
+                        />
+                      ) : null}
+                    </div>
+                  );
+                }
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* GROUP INDICATORS */}
+
+      {!isPresenting &&
+        totalGroups > 1 && (
+          <div className="mt-2 flex items-center justify-center gap-2">
+            {groups.map((_, index) => (
+              <button
+                key={`${title}-group-${index}`}
+                type="button"
+                aria-label={`Show ${title.toLowerCase()} group ${
+                  index + 1
+                }`}
+                aria-current={
+                  safeIndex === index
+                    ? "true"
+                    : undefined
+                }
+                onClick={() =>
+                  goToGroup(index)
+                }
+                className={`h-[5px] rounded-full transition-all duration-300 ${
+                  safeIndex === index
+                    ? "w-5 bg-[#D4AF00]"
+                    : "w-[5px] bg-black/20 hover:bg-black/40"
+                }`}
+              />
+            ))}
+          </div>
+        )}
+    </div>
+  );
+}
+
+/* =========================================================
+   HERO STATS
+========================================================= */
+
+function HeroStat({
+  number,
+  label,
+}: {
+  number: string;
+  label: string;
+}) {
+  return (
+    <div className="flex flex-col items-start">
+      <span className="text-[26px] font-black leading-none text-white sm:text-[34px]">
+        {number}
+      </span>
+
+      <span className="mt-2 text-[9px] font-black uppercase tracking-[0.08em] text-white/75">
+        {label}
+      </span>
     </div>
   );
 }
@@ -605,9 +761,6 @@ function PartnerTier({
 export default function HomePage() {
   /* =======================================================
      LIVE EVENT DATE CHECK
-
-     Start with null to prevent hydration mismatch.
-     Refresh every 30 seconds.
   ======================================================= */
 
   const [currentTime, setCurrentTime] =
@@ -691,12 +844,12 @@ export default function HomePage() {
     useRef<number | null>(null);
 
   const desktopPages = useMemo(
-    () => groupEvents(upcomingEvents, 4),
+    () => groupItems(upcomingEvents, 4),
     [upcomingEvents]
   );
 
   const tabletPages = useMemo(
-    () => groupEvents(upcomingEvents, 2),
+    () => groupItems(upcomingEvents, 2),
     [upcomingEvents]
   );
 
@@ -733,10 +886,7 @@ export default function HomePage() {
       setReducedMotion(motionQuery.matches);
     };
 
-    const frame =
-      window.requestAnimationFrame(
-        updateSettings
-      );
+    updateSettings();
 
     desktopQuery.addEventListener(
       "change",
@@ -749,8 +899,6 @@ export default function HomePage() {
     );
 
     return () => {
-      window.cancelAnimationFrame(frame);
-
       desktopQuery.removeEventListener(
         "change",
         updateSettings
@@ -820,9 +968,7 @@ export default function HomePage() {
 
       setActiveSection(next);
 
-      if (
-        unlockTimerRef.current !== null
-      ) {
+      if (unlockTimerRef.current !== null) {
         window.clearTimeout(
           unlockTimerRef.current
         );
@@ -903,17 +1049,18 @@ export default function HomePage() {
     ) => {
       const target = event.target;
 
-      if (target instanceof HTMLElement) {
-        if (
+      if (
+        target instanceof HTMLElement &&
+        (
           target.isContentEditable ||
           [
             "INPUT",
             "TEXTAREA",
             "SELECT",
           ].includes(target.tagName)
-        ) {
-          return;
-        }
+        )
+      ) {
+        return;
       }
 
       let next: number | null = null;
@@ -979,9 +1126,7 @@ export default function HomePage() {
 
   useEffect(() => {
     return () => {
-      if (
-        unlockTimerRef.current !== null
-      ) {
+      if (unlockTimerRef.current !== null) {
         window.clearTimeout(
           unlockTimerRef.current
         );
@@ -1049,11 +1194,10 @@ export default function HomePage() {
 
   return (
     <main className="hyve-home-page min-h-screen w-full overflow-x-hidden bg-white text-black">
+
       <Header />
 
-      {/* =====================================================
-          DESKTOP SLIDE INDICATORS
-      ===================================================== */}
+      {/* DESKTOP SLIDE INDICATORS */}
 
       <div className="fixed right-5 top-1/2 z-[60] hidden -translate-y-1/2 flex-col gap-3 lg:flex">
         {SECTION_NAMES.map(
@@ -1080,9 +1224,7 @@ export default function HomePage() {
         )}
       </div>
 
-      {/* =====================================================
-          DESKTOP SLIDE STAGE
-      ===================================================== */}
+      {/* DESKTOP SLIDE STAGE */}
 
       <div className="hyve-home-stage">
         <div
@@ -1099,12 +1241,14 @@ export default function HomePage() {
             } as CSSProperties
           }
         >
+
           {/* =================================================
               SECTION 1 — HERO
           ================================================= */}
 
           <section className="hyve-home-section hyve-home-hero relative flex min-h-[600px] items-center overflow-hidden bg-black">
-            {/* BACKGROUND */}
+
+            {/* HERO BACKGROUND */}
 
             <div className="absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1121,6 +1265,7 @@ export default function HomePage() {
 
             <div className="relative z-10 mx-auto flex w-full max-w-[1500px] items-center px-6 py-20 sm:px-10 lg:px-14">
               <div className="max-w-[800px]">
+
                 <p className="hyve-hero-enter text-[11px] font-black uppercase tracking-[0.2em] text-[#FFD400]">
                   WE ARE HYVESPORTS
                 </p>
@@ -1128,22 +1273,23 @@ export default function HomePage() {
                 <h1 className="hyve-hero-enter hyve-hero-delay-1 mt-5 text-[clamp(50px,7vw,112px)] font-black uppercase leading-[0.85] tracking-[-0.055em] text-white">
                   WE MAKE
                   <br />
+
                   <span className="text-[#FFD400]">
                     SPORTS
                   </span>
+
                   <br />
                   HAPPEN.
                 </h1>
 
                 <p className="hyve-hero-enter hyve-hero-delay-2 mt-7 max-w-[590px] text-[14px] leading-7 text-white sm:text-[16px]">
-                  Creating unforgettable
-                  sporting experiences,
-                  building communities, and
-                  inspiring people through
-                  the power of sports.
+                  Creating unforgettable sporting experiences,
+                  building communities, and inspiring people
+                  through the power of sports.
                 </p>
 
                 <div className="hyve-hero-enter hyve-hero-delay-3 mt-8 flex flex-wrap gap-3">
+
                   <button
                     type="button"
                     onClick={() =>
@@ -1152,6 +1298,7 @@ export default function HomePage() {
                     className="inline-flex items-center bg-[#FFD400] px-7 py-4 text-[11px] font-black uppercase text-black transition-colors hover:bg-white"
                   >
                     EXPLORE OUR EVENTS
+
                     <span className="ml-4">
                       →
                     </span>
@@ -1165,7 +1312,7 @@ export default function HomePage() {
                   </Link>
                 </div>
 
-                {/* STATS */}
+                {/* HERO STATS */}
 
                 <div className="hyve-hero-enter hyve-hero-delay-4 mt-10 grid max-w-[560px] grid-cols-3 border-t border-white/30 pt-6">
                   <HeroStat
@@ -1208,7 +1355,9 @@ export default function HomePage() {
           ================================================= */}
 
           <section className="hyve-home-section flex flex-col justify-center bg-[#f1f1ef] px-5 py-12 sm:px-8 lg:px-12">
+
             <div className="mx-auto w-full max-w-[1400px]">
+
               <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-4">
                 <div>
                   <p className="mb-2 text-[10px] font-black uppercase tracking-[0.16em] text-black/60">
@@ -1233,6 +1382,7 @@ export default function HomePage() {
 
               {upcomingEvents.length > 0 ? (
                 <>
+
                   {/* DESKTOP — FOUR EVENTS */}
 
                   <div className="hidden lg:block">
@@ -1257,9 +1407,7 @@ export default function HomePage() {
                     {desktopPages.length > 1 && (
                       <CarouselControls
                         current={safeDesktopPage}
-                        total={
-                          desktopPages.length
-                        }
+                        total={desktopPages.length}
                         onPrevious={() =>
                           setDesktopPage(
                             Math.max(
@@ -1271,8 +1419,7 @@ export default function HomePage() {
                         onNext={() =>
                           setDesktopPage(
                             Math.min(
-                              desktopPages.length -
-                                1,
+                              desktopPages.length - 1,
                               safeDesktopPage + 1
                             )
                           )
@@ -1305,9 +1452,7 @@ export default function HomePage() {
                     {tabletPages.length > 1 && (
                       <CarouselControls
                         current={safeTabletPage}
-                        total={
-                          tabletPages.length
-                        }
+                        total={tabletPages.length}
                         onPrevious={() =>
                           setTabletPage(
                             Math.max(
@@ -1319,8 +1464,7 @@ export default function HomePage() {
                         onNext={() =>
                           setTabletPage(
                             Math.min(
-                              tabletPages.length -
-                                1,
+                              tabletPages.length - 1,
                               safeTabletPage + 1
                             )
                           )
@@ -1333,12 +1477,8 @@ export default function HomePage() {
 
                   <div
                     className="sm:hidden"
-                    onTouchStart={
-                      handleTouchStart
-                    }
-                    onTouchEnd={
-                      handleTouchEnd
-                    }
+                    onTouchStart={handleTouchStart}
+                    onTouchEnd={handleTouchEnd}
                   >
                     <div
                       key={`mobile-${safeMobileIndex}`}
@@ -1353,16 +1493,11 @@ export default function HomePage() {
                       />
                     </div>
 
-                    {upcomingEvents.length >
-                      1 && (
+                    {upcomingEvents.length > 1 && (
                       <>
                         <CarouselControls
-                          current={
-                            safeMobileIndex
-                          }
-                          total={
-                            upcomingEvents.length
-                          }
+                          current={safeMobileIndex}
+                          total={upcomingEvents.length}
                           onPrevious={() =>
                             setMobileIndex(
                               Math.max(
@@ -1374,8 +1509,7 @@ export default function HomePage() {
                           onNext={() =>
                             setMobileIndex(
                               Math.min(
-                                upcomingEvents.length -
-                                  1,
+                                upcomingEvents.length - 1,
                                 safeMobileIndex + 1
                               )
                             )
@@ -1392,13 +1526,10 @@ export default function HomePage() {
                                   index + 1
                                 }`}
                                 onClick={() =>
-                                  setMobileIndex(
-                                    index
-                                  )
+                                  setMobileIndex(index)
                                 }
                                 className={`h-2 rounded-full transition-all ${
-                                  index ===
-                                  safeMobileIndex
+                                  index === safeMobileIndex
                                     ? "w-6 bg-[#FFD400]"
                                     : "w-2 bg-black/20"
                                 }`}
@@ -1425,7 +1556,9 @@ export default function HomePage() {
           ================================================= */}
 
           <section className="hyve-home-section flex flex-col justify-center bg-white px-6 py-14 sm:px-10 lg:px-14">
+
             <div className="mx-auto w-full max-w-[1400px]">
+
               <div className="mb-8">
                 <p className="mb-3 text-[10px] font-black uppercase tracking-[0.18em] text-[#D4AF00]">
                   DISCOVER HYVESPORTS
@@ -1440,6 +1573,7 @@ export default function HomePage() {
               </div>
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8">
+
                 {/* ABOUT US */}
 
                 <Link
@@ -1466,14 +1600,14 @@ export default function HomePage() {
                     </h3>
 
                     <p className="mt-3 max-w-[420px] text-[13px] leading-6 text-white/90">
-                      Learn more about our
-                      journey, our passion for
-                      sports, and the experiences
-                      we create.
+                      Learn more about our journey,
+                      our passion for sports, and
+                      the experiences we create.
                     </p>
 
                     <span className="mt-5 inline-flex items-center border-b border-[#FFD400] pb-2 text-[11px] font-black uppercase text-white">
                       LEARN MORE
+
                       <span className="ml-4 text-[#FFD400]">
                         →
                       </span>
@@ -1508,13 +1642,13 @@ export default function HomePage() {
 
                     <p className="mt-3 max-w-[420px] text-[13px] leading-6 text-white/90">
                       Connect your brand with
-                      passionate sporting
-                      communities and
-                      unforgettable events.
+                      passionate sporting communities
+                      and unforgettable events.
                     </p>
 
                     <span className="mt-5 inline-flex items-center border-b border-[#FFD400] pb-2 text-[11px] font-black uppercase text-white">
                       LET&apos;S PARTNER
+
                       <span className="ml-4 text-[#FFD400]">
                         →
                       </span>
@@ -1526,19 +1660,20 @@ export default function HomePage() {
           </section>
 
           {/* =================================================
-              SECTION 4 — PARTNERS
+              SECTION 4 — OUR PARTNERS
           ================================================= */}
 
           <section className="hyve-home-section flex flex-col justify-center bg-[#f1f1ef] px-5 py-8 sm:px-8 lg:px-12">
+
             <div
               data-slide-scrollable
               className="hyve-partners-content mx-auto w-full max-w-[1400px]"
             >
               <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-black/10 pb-4">
+
                 <div>
                   <p className="mb-2 text-[10px] font-black uppercase tracking-[0.16em] text-black/60">
-                    THE BRANDS BEHIND THE
-                    EXPERIENCE
+                    THE BRANDS BEHIND THE EXPERIENCE
                   </p>
 
                   <h2 className="text-[35px] font-black uppercase leading-none tracking-[-0.04em] text-black sm:text-[46px]">
@@ -1558,61 +1693,53 @@ export default function HomePage() {
               </div>
 
               <div className="space-y-5">
-                {/* TIER 1 */}
+
+                {/* TIER 1 — PRESENTING */}
 
                 <PartnerTier
                   title="PRESENTING PARTNERS"
-                  logos={
-                    presentingPartnerLogos
-                  }
+                  logos={presentingPartnerLogos}
                   mode="single"
-                  duration={0}
                 />
 
-                {/* TIER 2 */}
+                {/* TIER 2 — OFFICIAL */}
 
                 <PartnerTier
                   title="OFFICIAL PARTNERS"
-                  logos={
-                    officialPartnerLogos
-                  }
-                  mode="ticker"
-                  duration={
-                    OFFICIAL_TICKER_SECONDS
-                  }
+                  logos={officialPartnerLogos}
+                  mode="grouped"
+                  interval={PARTNER_GROUP_INTERVAL_MS}
                 />
 
-                {/* TIER 3 */}
+                {/* TIER 3 — SUPPORTING */}
 
                 <PartnerTier
                   title="SUPPORTING PARTNERS"
-                  logos={
-                    supportingPartnerLogos
-                  }
-                  mode="ticker"
-                  duration={
-                    SUPPORTING_TICKER_SECONDS
-                  }
+                  logos={supportingPartnerLogos}
+                  mode="grouped"
+                  interval={PARTNER_GROUP_INTERVAL_MS}
                 />
               </div>
             </div>
           </section>
+
         </div>
       </div>
 
       {/* =====================================================
-          STYLES
+          PAGE STYLES
       ===================================================== */}
 
       <style jsx global>{`
+
         .hyve-home-page {
           width: 100%;
           overflow-x: hidden;
         }
 
-        /* =================================================
+        /* ===============================================
            DESKTOP FULL-SCREEN SLIDES
-        ================================================= */
+        =============================================== */
 
         @media (min-width: 1024px) {
           .hyve-home-page {
@@ -1630,25 +1757,18 @@ export default function HomePage() {
             flex-direction: column;
             width: 100%;
             height: 400%;
+
             transform: translate3d(
               0,
-              calc(
-                var(--active-section) *
-                  -25%
-              ),
+              calc(var(--active-section) * -25%),
               0
             );
-            transition: transform
-              var(
-                --transition-ms,
-                950ms
-              )
-              cubic-bezier(
-                0.76,
-                0,
-                0.24,
-                1
-              );
+
+            transition:
+              transform
+              var(--transition-ms, 950ms)
+              cubic-bezier(0.76, 0, 0.24, 1);
+
             will-change: transform;
           }
 
@@ -1662,9 +1782,7 @@ export default function HomePage() {
           }
 
           .hyve-partners-content {
-            max-height: calc(
-              100dvh - 100px
-            );
+            max-height: calc(100dvh - 100px);
             overflow-y: auto;
             scrollbar-width: none;
           }
@@ -1674,9 +1792,9 @@ export default function HomePage() {
           }
         }
 
-        /* =================================================
+        /* ===============================================
            TABLET / MOBILE NORMAL SCROLL
-        ================================================= */
+        =============================================== */
 
         @media (max-width: 1023px) {
           .hyve-home-stage {
@@ -1702,15 +1820,13 @@ export default function HomePage() {
           }
 
           .hyve-home-hero {
-            min-height: calc(
-              100dvh - 68px
-            );
+            min-height: calc(100dvh - 68px);
           }
         }
 
-        /* =================================================
+        /* ===============================================
            HERO IMAGE ANIMATION
-        ================================================= */
+        =============================================== */
 
         @keyframes hyveHeroZoom {
           from {
@@ -1726,26 +1842,17 @@ export default function HomePage() {
 
         .hyve-hero-image {
           animation: hyveHeroZoom
-            1.4s
-            cubic-bezier(
-              0.22,
-              1,
-              0.36,
-              1
-            )
-            both;
+            1.4s ease-out both;
         }
 
-        /* =================================================
-           HERO TEXT SLIDE RIGHT
-        ================================================= */
+        /* ===============================================
+           HERO TEXT ENTER ANIMATION
+        =============================================== */
 
-        @keyframes hyveHeroTextEnter {
+        @keyframes hyveHeroEnter {
           from {
             opacity: 0;
-            transform: translateX(
-              -80px
-            );
+            transform: translateX(-55px);
           }
 
           to {
@@ -1755,85 +1862,53 @@ export default function HomePage() {
         }
 
         .hyve-hero-enter {
-          opacity: 0;
-          animation: hyveHeroTextEnter
-            950ms
-            cubic-bezier(
-              0.22,
-              1,
-              0.36,
-              1
-            )
-            forwards;
+          animation: hyveHeroEnter
+            850ms ease-out both;
         }
 
         .hyve-hero-delay-1 {
-          animation-delay: 150ms;
+          animation-delay: 120ms;
         }
 
         .hyve-hero-delay-2 {
-          animation-delay: 300ms;
+          animation-delay: 240ms;
         }
 
         .hyve-hero-delay-3 {
-          animation-delay: 450ms;
+          animation-delay: 360ms;
         }
 
         .hyve-hero-delay-4 {
-          animation-delay: 600ms;
+          animation-delay: 480ms;
         }
 
-        /* =================================================
+        /* ===============================================
            SCROLL ARROW
-        ================================================= */
+        =============================================== */
 
-        @keyframes hyveArrowBounce {
-          0%,
-          100% {
+        @keyframes hyveArrowFloat {
+          0%, 100% {
             transform: translateY(0);
           }
 
           50% {
-            transform: translateY(
-              8px
-            );
+            transform: translateY(7px);
           }
         }
 
         .hyve-scroll-arrow {
-          animation: hyveArrowBounce
-            1.8s
-            ease-in-out
-            infinite;
+          animation: hyveArrowFloat
+            1.6s ease-in-out infinite;
         }
 
-        /* =================================================
-           EVENT CARD
-        ================================================= */
+        /* ===============================================
+           EVENT CARD ANIMATION
+        =============================================== */
 
-        .hyve-event-card {
-          transition:
-            transform 350ms ease,
-            box-shadow 350ms ease,
-            border-color 350ms ease;
-        }
-
-        .hyve-event-card:hover {
-          transform: translateY(
-            -5px
-          );
-        }
-
-        /* =================================================
-           EVENT CAROUSEL
-        ================================================= */
-
-        @keyframes hyveEventSlide {
+        @keyframes hyveEventSlideIn {
           from {
             opacity: 0;
-            transform: translateX(
-              40px
-            );
+            transform: translateX(35px);
           }
 
           to {
@@ -1843,158 +1918,120 @@ export default function HomePage() {
         }
 
         .hyve-event-slide {
-          animation: hyveEventSlide
-            450ms
-            cubic-bezier(
-              0.22,
-              1,
-              0.36,
-              1
-            )
-            both;
+          animation: hyveEventSlideIn
+            450ms ease both;
         }
 
-        /* =================================================
+        .hyve-event-card {
+          transform: translateY(0);
+        }
+
+        .hyve-event-card:hover {
+          transform: translateY(-5px);
+        }
+
+        /* ===============================================
            FEATURE CARDS
-        ================================================= */
+        =============================================== */
 
         .hyve-feature-card {
+          isolation: isolate;
           transition:
-            transform 450ms ease,
-            box-shadow 450ms ease;
+            box-shadow 350ms ease,
+            transform 350ms ease;
         }
 
         .hyve-feature-card:hover {
           box-shadow:
-            0 20px 50px
-            rgba(0, 0, 0, 0.2);
+            0 20px 45px rgba(0, 0, 0, 0.16);
         }
 
-        /* =================================================
-           PRESENTING PARTNER FADE
-        ================================================= */
+        /* ===============================================
+           PARTNER LOGO PRESENTATION
+        =============================================== */
 
-        @keyframes hyvePresentingFade {
-          from {
-            opacity: 0;
-            transform: translateY(
-              15px
+        .hyve-partner-logo {
+          display: block;
+          height: auto;
+          object-fit: contain;
+          object-position: center;
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+        }
+
+        /* ===============================================
+           PARTNER GROUP TRANSITION
+        =============================================== */
+
+        .hyve-partner-group {
+          transition:
+            opacity var(
+              --partner-transition,
+              550ms
+            ) ease,
+            transform var(
+              --partner-transition,
+              550ms
+            ) cubic-bezier(
+              0.22, 1, 0.36, 1
             );
-          }
 
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+          will-change:
+            opacity, transform;
         }
 
-        .hyve-presenting-fade {
-          animation: hyvePresentingFade
-            650ms ease both;
+        .hyve-partner-group-visible {
+          opacity: 1;
+          transform: translateX(0);
         }
 
-        /* =================================================
-           CONTINUOUS PARTNER TICKER
-
-           Four logos visible at once.
-           Both copies move together.
-        ================================================= */
-
-        @keyframes hyvePartnerTickerMove {
-          from {
-            transform: translate3d(
-              0,
-              0,
-              0
-            );
-          }
-
-          to {
-            transform: translate3d(
-              -50%,
-              0,
-              0
-            );
-          }
+        .hyve-partner-group-hidden {
+          opacity: 0;
+          transform: translateX(-15px);
         }
 
-        .hyve-partner-ticker {
-          display: flex;
-          width: max-content;
-          animation:
-            hyvePartnerTickerMove
-            var(
-              --ticker-duration,
-              40s
-            )
-            linear infinite;
-          will-change: transform;
-        }
-
-        .hyve-partner-ticker:hover {
-          animation-play-state: paused;
-        }
-
-        /* =================================================
+        /* ===============================================
            MOBILE PARTNER LOGOS
-        ================================================= */
+        =============================================== */
 
         @media (max-width: 639px) {
-          .hyve-partner-ticker img {
+          .hyve-partner-logo {
             max-width: 100%;
+          }
+
+          .hyve-partners-content {
+            width: 100%;
           }
         }
 
-        /* =================================================
+        /* ===============================================
            REDUCED MOTION
-        ================================================= */
+        =============================================== */
 
         @media (
           prefers-reduced-motion: reduce
         ) {
           .hyve-home-track {
-            transition: none;
+            transition: none !important;
           }
 
           .hyve-hero-image,
           .hyve-hero-enter,
           .hyve-scroll-arrow,
-          .hyve-event-slide,
-          .hyve-presenting-fade {
-            animation: none;
-            opacity: 1;
-            transform: none;
+          .hyve-event-slide {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
           }
 
-          .hyve-partner-ticker {
-            animation-play-state: paused;
+          .hyve-partner-group {
+            transition: none !important;
           }
         }
+
       `}</style>
+
     </main>
-  );
-}
-
-/* =========================================================
-   HERO STAT
-========================================================= */
-
-function HeroStat({
-  number,
-  label,
-}: {
-  number: string;
-  label: string;
-}) {
-  return (
-    <div className="flex flex-col items-start">
-      <span className="text-[26px] font-black leading-none text-white sm:text-[34px]">
-        {number}
-      </span>
-
-      <span className="mt-2 text-[9px] font-black uppercase tracking-[0.08em] text-white/75">
-        {label}
-      </span>
-    </div>
   );
 }
