@@ -6,23 +6,33 @@ export type EventItem = {
   title: string;
   year: string;
   status: EventStatus;
+
   targetDate?: string;
+
   month: string;
   day: string;
+
   location: string;
   distance: string;
   category: string;
   description: string;
+
   image: string;
+
   gallery?: string[];
+
   registerUrl?: string;
   websiteUrl?: string;
   appUrl?: string;
   youtubeUrl?: string;
+
   time?: string;
+
   extraTitle?: string;
   extraText?: string;
+
   highlights?: string[];
+
   raceDetails?: {
     distance: string;
     fee: string;
@@ -213,7 +223,8 @@ export const events: EventItem[] = [
     targetDate: "2027-03-07T00:00:00+08:00",
     month: "MAR",
     day: "07",
-    location: "NEW CLARK CITY SPORTS HUB · CLARK PARADE GROUNDS",
+    location:
+      "NEW CLARK CITY SPORTS HUB · CLARK PARADE GROUNDS",
     distance: "SWIM · BIKE · RUN",
     category: "MULTISPORT",
     description:
@@ -226,16 +237,16 @@ export const events: EventItem[] = [
     extraText:
       "A multi-discipline endurance experience combining swimming, cycling, and running, bringing athletes from across the region together.",
     highlights: [
-  "March 7, 2027",
-  "New Clark City Sports Hub",
-  "Clark Parade Grounds",
-  "TriFactor Asia Series",
-  "Swimming",
-  "Cycling",
-  "Running",
-  "Multi-Discipline Endurance Race",
-  "Athletes from Across the Region",
-],
+      "March 7, 2027",
+      "New Clark City Sports Hub",
+      "Clark Parade Grounds",
+      "TriFactor Asia Series",
+      "Swimming",
+      "Cycling",
+      "Running",
+      "Multi-Discipline Endurance Race",
+      "Athletes from Across the Region",
+    ],
   },
 ];
 
@@ -250,9 +261,7 @@ function getValidEventTime(
     return null;
   }
 
-  const time = new Date(
-    event.targetDate
-  ).getTime();
+  const time = new Date(event.targetDate).getTime();
 
   return Number.isFinite(time)
     ? time
@@ -314,7 +323,12 @@ export function getCompletedEvents(
     );
 }
 
-// Backward compatibility for existing Homepage imports.
+/* =========================================================
+   HOMEPAGE BACKWARD COMPATIBILITY
+========================================================= */
+
+// Existing Homepage imports continue to work.
 // For live filtering, use getUpcomingEvents(now).
+
 export const upcomingEvents =
   getUpcomingEvents();

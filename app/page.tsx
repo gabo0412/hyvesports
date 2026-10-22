@@ -13,7 +13,6 @@ import {
 } from "react";
 
 import Header from "@/components/Header";
-
 import {
   getUpcomingEvents,
   type EventItem,
@@ -33,17 +32,17 @@ const SECTION_NAMES = [
 const TRANSITION_MS = 950;
 const EVENT_REFRESH_MS = 30_000;
 
-/* =========================================================
-   PARTNER CAROUSEL SETTINGS
-
-   3000 = 3 seconds
-   2000 = 2 seconds
-========================================================= */
-
 const PARTNER_GROUP_INTERVAL_MS = 3000;
 const PRESENTING_INTERVAL_MS = 3500;
 const PARTNER_TRANSITION_MS = 550;
 const LOGOS_PER_GROUP = 4;
+
+const PARTNERSHIP_EMAIL = "Partnership@hyvesports.com";
+
+const PARTNERSHIP_EMAIL_LINK =
+  `mailto:${PARTNERSHIP_EMAIL}?subject=${encodeURIComponent(
+    "HyveSports Partnership Inquiry"
+  )}`;
 
 /* =========================================================
    TYPES
@@ -123,9 +122,7 @@ const supportingPartnerLogos = [
 ========================================================= */
 
 function partnerImagePath(filename: string) {
-  return `/images/partners/${encodeURIComponent(
-    filename
-  )}`;
+  return `/images/partners/${encodeURIComponent(filename)}`;
 }
 
 function partnerAlt(filename: string) {
@@ -143,9 +140,7 @@ function groupItems<T>(
     index < items.length;
     index += size
   ) {
-    groups.push(
-      items.slice(index, index + size)
-    );
+    groups.push(items.slice(index, index + size));
   }
 
   return groups;
@@ -170,9 +165,7 @@ function calculateTimeLeft(
   }
 
   return {
-    days: Math.floor(
-      difference / 86_400_000
-    ),
+    days: Math.floor(difference / 86_400_000),
     hours: Math.floor(
       (difference / 3_600_000) % 24
     ),
@@ -204,9 +197,7 @@ function CountdownTimer({
 
   useEffect(() => {
     const update = () => {
-      setTimeLeft(
-        calculateTimeLeft(targetDate)
-      );
+      setTimeLeft(calculateTimeLeft(targetDate));
     };
 
     update();
@@ -321,9 +312,7 @@ function EventCard({
       </div>
 
       {event.targetDate ? (
-        <CountdownTimer
-          targetDate={event.targetDate}
-        />
+        <CountdownTimer targetDate={event.targetDate} />
       ) : (
         <div className="flex min-h-[80px] items-center justify-center bg-black px-3">
           <span className="text-[9px] font-black uppercase text-[#FFD400]">
@@ -415,13 +404,6 @@ function CarouselControls({
 
 /* =========================================================
    PARTNER LOGO
-
-   CONSISTENT HEIGHT AND WIDTH
-   LARGER LOGOS
-   LEGARDE REDUCED
-
-   Individual adjustment:
-   Legarde scale-[0.72]
 ========================================================= */
 
 function PartnerLogo({
@@ -469,17 +451,6 @@ function PartnerLogo({
 
 /* =========================================================
    PARTNER TIER
-
-   PRESENTING:
-   1 LOGO AT A TIME
-
-   OFFICIAL:
-   4 LOGOS AT A TIME
-
-   SUPPORTING:
-   4 LOGOS AT A TIME
-
-   AUTO CHANGE EVERY 3 SECONDS
 ========================================================= */
 
 function PartnerTier({
@@ -521,10 +492,6 @@ function PartnerTier({
   const currentGroup =
     groups[safeIndex] ?? [];
 
-  /* =======================================================
-     NEXT GROUP
-  ======================================================= */
-
   const nextGroup = useCallback(() => {
     if (totalGroups <= 1) return;
 
@@ -543,10 +510,6 @@ function PartnerTier({
       setIsVisible(true);
     }, 180);
   }, [totalGroups]);
-
-  /* =======================================================
-     AUTOMATIC ROTATION
-  ======================================================= */
 
   useEffect(() => {
     if (totalGroups <= 1) return;
@@ -588,10 +551,6 @@ function PartnerTier({
 
   if (logos.length === 0) return null;
 
-  /* =======================================================
-     MANUAL GROUP NAVIGATION
-  ======================================================= */
-
   const goToGroup = (index: number) => {
     if (totalGroups <= 1) return;
 
@@ -608,9 +567,6 @@ function PartnerTier({
 
   return (
     <div className="w-full min-w-0">
-
-      {/* TIER HEADER */}
-
       <div className="mb-2 flex items-center justify-between gap-3">
         <h3 className="text-[9px] font-black uppercase tracking-[0.16em] text-black">
           {title}
@@ -631,8 +587,6 @@ function PartnerTier({
             )}
         </div>
       </div>
-
-      {/* LOGO CONTAINER */}
 
       <div
         className={`relative w-full overflow-hidden border-y border-black/10 ${
@@ -667,9 +621,7 @@ function PartnerTier({
           ) : (
             <div className="grid h-full w-full grid-cols-4 items-center">
               {Array.from(
-                {
-                  length: LOGOS_PER_GROUP,
-                },
+                { length: LOGOS_PER_GROUP },
                 (_, index) => {
                   const filename =
                     currentGroup[index];
@@ -696,8 +648,6 @@ function PartnerTier({
           )}
         </div>
       </div>
-
-      {/* GROUP INDICATORS */}
 
       {!isPresenting &&
         totalGroups > 1 && (
@@ -759,9 +709,7 @@ function HeroStat({
 ========================================================= */
 
 export default function HomePage() {
-  /* =======================================================
-     LIVE EVENT DATE CHECK
-  ======================================================= */
+  /* LIVE EVENT DATE CHECK */
 
   const [currentTime, setCurrentTime] =
     useState<number | null>(null);
@@ -809,9 +757,7 @@ export default function HomePage() {
     return getUpcomingEvents(currentTime);
   }, [currentTime]);
 
-  /* =======================================================
-     PAGE STATE
-  ======================================================= */
+  /* PAGE STATE */
 
   const [activeSection, setActiveSection] =
     useState(0);
@@ -868,9 +814,7 @@ export default function HomePage() {
     Math.max(0, upcomingEvents.length - 1)
   );
 
-  /* =======================================================
-     RESPONSIVE SETTINGS
-  ======================================================= */
+  /* RESPONSIVE SETTINGS */
 
   useEffect(() => {
     const desktopQuery = window.matchMedia(
@@ -911,9 +855,7 @@ export default function HomePage() {
     };
   }, []);
 
-  /* =======================================================
-     DESKTOP SCROLL LOCK
-  ======================================================= */
+  /* DESKTOP SCROLL LOCK */
 
   useEffect(() => {
     if (!isDesktop) return;
@@ -939,9 +881,7 @@ export default function HomePage() {
     };
   }, [isDesktop]);
 
-  /* =======================================================
-     SECTION NAVIGATION
-  ======================================================= */
+  /* SECTION NAVIGATION */
 
   const goToSection = useCallback(
     (requestedIndex: number) => {
@@ -988,9 +928,7 @@ export default function HomePage() {
     [reducedMotion]
   );
 
-  /* =======================================================
-     MOUSE WHEEL / KEYBOARD
-  ======================================================= */
+  /* MOUSE WHEEL / KEYBOARD */
 
   useEffect(() => {
     if (!isDesktop) return;
@@ -1134,9 +1072,7 @@ export default function HomePage() {
     };
   }, []);
 
-  /* =======================================================
-     MOBILE EVENT SWIPE
-  ======================================================= */
+  /* MOBILE EVENT SWIPE */
 
   const handleTouchStart = (
     event: TouchEvent<HTMLDivElement>
@@ -1188,13 +1124,12 @@ export default function HomePage() {
     touchStartY.current = null;
   };
 
-  /* =======================================================
+  /* =========================================================
      RENDER
-  ======================================================= */
+  ========================================================= */
 
   return (
     <main className="hyve-home-page min-h-screen w-full overflow-x-hidden bg-white text-black">
-
       <Header />
 
       {/* DESKTOP SLIDE INDICATORS */}
@@ -1247,9 +1182,6 @@ export default function HomePage() {
           ================================================= */}
 
           <section className="hyve-home-section hyve-home-hero relative flex min-h-[600px] items-center overflow-hidden bg-black">
-
-            {/* HERO BACKGROUND */}
-
             <div className="absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -1261,11 +1193,8 @@ export default function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/65 to-black/10" />
             </div>
 
-            {/* HERO CONTENT */}
-
             <div className="relative z-10 mx-auto flex w-full max-w-[1500px] items-center px-6 py-20 sm:px-10 lg:px-14">
               <div className="max-w-[800px]">
-
                 <p className="hyve-hero-enter text-[11px] font-black uppercase tracking-[0.2em] text-[#FFD400]">
                   WE ARE HYVESPORTS
                 </p>
@@ -1289,7 +1218,6 @@ export default function HomePage() {
                 </p>
 
                 <div className="hyve-hero-enter hyve-hero-delay-3 mt-8 flex flex-wrap gap-3">
-
                   <button
                     type="button"
                     onClick={() =>
@@ -1298,10 +1226,7 @@ export default function HomePage() {
                     className="inline-flex items-center bg-[#FFD400] px-7 py-4 text-[11px] font-black uppercase text-black transition-colors hover:bg-white"
                   >
                     EXPLORE OUR EVENTS
-
-                    <span className="ml-4">
-                      →
-                    </span>
+                    <span className="ml-4">→</span>
                   </button>
 
                   <Link
@@ -1311,8 +1236,6 @@ export default function HomePage() {
                     ABOUT US →
                   </Link>
                 </div>
-
-                {/* HERO STATS */}
 
                 <div className="hyve-hero-enter hyve-hero-delay-4 mt-10 grid max-w-[560px] grid-cols-3 border-t border-white/30 pt-6">
                   <HeroStat
@@ -1355,9 +1278,7 @@ export default function HomePage() {
           ================================================= */}
 
           <section className="hyve-home-section flex flex-col justify-center bg-[#f1f1ef] px-5 py-12 sm:px-8 lg:px-12">
-
             <div className="mx-auto w-full max-w-[1400px]">
-
               <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-4">
                 <div>
                   <p className="mb-2 text-[10px] font-black uppercase tracking-[0.16em] text-black/60">
@@ -1382,7 +1303,6 @@ export default function HomePage() {
 
               {upcomingEvents.length > 0 ? (
                 <>
-
                   {/* DESKTOP — FOUR EVENTS */}
 
                   <div className="hidden lg:block">
@@ -1555,11 +1475,12 @@ export default function HomePage() {
               SECTION 3 — MORE FROM HYVESPORTS
           ================================================= */}
 
-          <section className="hyve-home-section flex flex-col justify-center bg-white px-6 py-14 sm:px-10 lg:px-14">
-
+          <section className="hyve-home-section flex flex-col justify-center bg-white px-6 py-10 sm:px-10 lg:px-14">
             <div className="mx-auto w-full max-w-[1400px]">
 
-              <div className="mb-8">
+              {/* SECTION HEADING */}
+
+              <div className="mb-5">
                 <p className="mb-3 text-[10px] font-black uppercase tracking-[0.18em] text-[#D4AF00]">
                   DISCOVER HYVESPORTS
                 </p>
@@ -1572,13 +1493,15 @@ export default function HomePage() {
                 </h2>
               </div>
 
+              {/* FEATURE CARDS */}
+
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8">
 
                 {/* ABOUT US */}
 
                 <Link
                   href="/about-us"
-                  className="hyve-feature-card group relative flex min-h-[260px] flex-col justify-end overflow-hidden bg-black p-7 sm:min-h-[330px] lg:min-h-[min(50vh,430px)]"
+                  className="hyve-feature-card group relative flex min-h-[240px] flex-col justify-end overflow-hidden bg-black p-7 sm:min-h-[300px] lg:min-h-[min(40vh,350px)]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -1607,7 +1530,6 @@ export default function HomePage() {
 
                     <span className="mt-5 inline-flex items-center border-b border-[#FFD400] pb-2 text-[11px] font-black uppercase text-white">
                       LEARN MORE
-
                       <span className="ml-4 text-[#FFD400]">
                         →
                       </span>
@@ -1615,11 +1537,11 @@ export default function HomePage() {
                   </div>
                 </Link>
 
-                {/* PARTNER WITH US */}
+                {/* PARTNER WITH US CARD */}
 
                 <Link
                   href="/partner-with-us"
-                  className="hyve-feature-card group relative flex min-h-[260px] flex-col justify-end overflow-hidden bg-[#151515] p-7 sm:min-h-[330px] lg:min-h-[min(50vh,430px)]"
+                  className="hyve-feature-card group relative flex min-h-[240px] flex-col justify-end overflow-hidden bg-[#151515] p-7 sm:min-h-[300px] lg:min-h-[min(40vh,350px)]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -1648,7 +1570,6 @@ export default function HomePage() {
 
                     <span className="mt-5 inline-flex items-center border-b border-[#FFD400] pb-2 text-[11px] font-black uppercase text-white">
                       LET&apos;S PARTNER
-
                       <span className="ml-4 text-[#FFD400]">
                         →
                       </span>
@@ -1656,6 +1577,63 @@ export default function HomePage() {
                   </div>
                 </Link>
               </div>
+
+              {/* =================================================
+                  NEW — PARTNER WITH US CTA
+              ================================================= */}
+
+              <div className="mt-5 flex flex-col gap-4 border border-[#FFD400]/30 bg-black px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-7">
+
+                {/* CTA TEXT */}
+
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#FFD400]">
+                    PARTNER WITH HYVESPORTS
+                  </p>
+
+                  <h3 className="mt-1 text-[21px] font-black uppercase leading-tight tracking-tight text-white sm:text-[26px]">
+                    LET&apos;S CREATE SOMETHING{" "}
+                    <span className="text-[#FFD400]">
+                      EXTRAORDINARY.
+                    </span>
+                  </h3>
+
+                  <p className="mt-2 max-w-[650px] text-[12px] leading-5 text-white/70">
+                    Connect your brand with passionate
+                    sporting communities. From event
+                    sponsorships to brand activations,
+                    let&apos;s create experiences that
+                    make an impact.
+                  </p>
+                </div>
+
+                {/* CTA BUTTONS */}
+
+                <div className="flex shrink-0 flex-wrap gap-2">
+
+                  <Link
+                    href="/partner-with-us"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#FFD400] px-5 py-3 text-[10px] font-black uppercase tracking-[0.05em] text-black transition-colors hover:bg-white"
+                  >
+                    BECOME A PARTNER
+                    <span aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+
+                  <a
+                    href={PARTNERSHIP_EMAIL_LINK}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/60 px-5 py-3 text-[10px] font-black uppercase tracking-[0.05em] text-white transition-colors hover:bg-white hover:text-black"
+                  >
+                    EMAIL OUR TEAM
+                    <span aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+
+                </div>
+              </div>
+
             </div>
           </section>
 
@@ -1664,13 +1642,11 @@ export default function HomePage() {
           ================================================= */}
 
           <section className="hyve-home-section flex flex-col justify-center bg-[#f1f1ef] px-5 py-8 sm:px-8 lg:px-12">
-
             <div
               data-slide-scrollable
               className="hyve-partners-content mx-auto w-full max-w-[1400px]"
             >
               <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-black/10 pb-4">
-
                 <div>
                   <p className="mb-2 text-[10px] font-black uppercase tracking-[0.16em] text-black/60">
                     THE BRANDS BEHIND THE EXPERIENCE
@@ -1693,16 +1669,11 @@ export default function HomePage() {
               </div>
 
               <div className="space-y-5">
-
-                {/* TIER 1 — PRESENTING */}
-
                 <PartnerTier
                   title="PRESENTING PARTNERS"
                   logos={presentingPartnerLogos}
                   mode="single"
                 />
-
-                {/* TIER 2 — OFFICIAL */}
 
                 <PartnerTier
                   title="OFFICIAL PARTNERS"
@@ -1710,8 +1681,6 @@ export default function HomePage() {
                   mode="grouped"
                   interval={PARTNER_GROUP_INTERVAL_MS}
                 />
-
-                {/* TIER 3 — SUPPORTING */}
 
                 <PartnerTier
                   title="SUPPORTING PARTNERS"
@@ -1737,9 +1706,7 @@ export default function HomePage() {
           overflow-x: hidden;
         }
 
-        /* ===============================================
-           DESKTOP FULL-SCREEN SLIDES
-        =============================================== */
+        /* DESKTOP FULL-SCREEN SLIDES */
 
         @media (min-width: 1024px) {
           .hyve-home-page {
@@ -1792,9 +1759,7 @@ export default function HomePage() {
           }
         }
 
-        /* ===============================================
-           TABLET / MOBILE NORMAL SCROLL
-        =============================================== */
+        /* TABLET / MOBILE NORMAL SCROLL */
 
         @media (max-width: 1023px) {
           .hyve-home-stage {
@@ -1824,9 +1789,7 @@ export default function HomePage() {
           }
         }
 
-        /* ===============================================
-           HERO IMAGE ANIMATION
-        =============================================== */
+        /* HERO IMAGE ANIMATION */
 
         @keyframes hyveHeroZoom {
           from {
@@ -1845,9 +1808,7 @@ export default function HomePage() {
             1.4s ease-out both;
         }
 
-        /* ===============================================
-           HERO TEXT ENTER ANIMATION
-        =============================================== */
+        /* HERO TEXT ANIMATION */
 
         @keyframes hyveHeroEnter {
           from {
@@ -1882,9 +1843,7 @@ export default function HomePage() {
           animation-delay: 480ms;
         }
 
-        /* ===============================================
-           SCROLL ARROW
-        =============================================== */
+        /* SCROLL ARROW */
 
         @keyframes hyveArrowFloat {
           0%, 100% {
@@ -1901,9 +1860,7 @@ export default function HomePage() {
             1.6s ease-in-out infinite;
         }
 
-        /* ===============================================
-           EVENT CARD ANIMATION
-        =============================================== */
+        /* EVENT CARD ANIMATION */
 
         @keyframes hyveEventSlideIn {
           from {
@@ -1930,9 +1887,7 @@ export default function HomePage() {
           transform: translateY(-5px);
         }
 
-        /* ===============================================
-           FEATURE CARDS
-        =============================================== */
+        /* FEATURE CARDS */
 
         .hyve-feature-card {
           isolation: isolate;
@@ -1946,9 +1901,7 @@ export default function HomePage() {
             0 20px 45px rgba(0, 0, 0, 0.16);
         }
 
-        /* ===============================================
-           PARTNER LOGO PRESENTATION
-        =============================================== */
+        /* PARTNER LOGO PRESENTATION */
 
         .hyve-partner-logo {
           display: block;
@@ -1960,9 +1913,7 @@ export default function HomePage() {
           box-shadow: none !important;
         }
 
-        /* ===============================================
-           PARTNER GROUP TRANSITION
-        =============================================== */
+        /* PARTNER GROUP TRANSITION */
 
         .hyve-partner-group {
           transition:
@@ -1991,9 +1942,7 @@ export default function HomePage() {
           transform: translateX(-15px);
         }
 
-        /* ===============================================
-           MOBILE PARTNER LOGOS
-        =============================================== */
+        /* MOBILE PARTNER LOGOS */
 
         @media (max-width: 639px) {
           .hyve-partner-logo {
@@ -2005,9 +1954,7 @@ export default function HomePage() {
           }
         }
 
-        /* ===============================================
-           REDUCED MOTION
-        =============================================== */
+        /* REDUCED MOTION */
 
         @media (
           prefers-reduced-motion: reduce
@@ -2031,7 +1978,6 @@ export default function HomePage() {
         }
 
       `}</style>
-
     </main>
   );
 }

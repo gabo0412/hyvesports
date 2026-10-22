@@ -1030,3 +1030,36 @@ body {
 body > footer a {
   pointer-events: auto;
 }
+
+
+/* =========================================================
+   HYVESPORTS PARTNERS — BLACK & WHITE LOGOS
+   Keeps white-background PNGs visible
+   Darkens gray logos without black rectangles
+========================================================= */
+
+.hyve-partners-content img[src*="/images/partners/"] {
+  filter: grayscale(100%) contrast(250%) !important;
+  opacity: 1 !important;
+}
+
+/* Preserve black-and-white logos on hover */
+
+.hyve-partners-content img[src*="/images/partners/"]:hover {
+  filter: grayscale(100%) contrast(250%) !important;
+  opacity: 1 !important;
+}
+
+/* =========================================================
+   HYVESPORTS — ACER LOGO FIX
+========================================================= */
+
+.hyve-partners-content img[src*="ACER.png"] {
+  filter: brightness(0) !important;
+  opacity: 1 !important;
+}
+
+.hyve-partners-content img[src*="ACER.png"]:hover {
+  filter: brightness(0) !important;
+}
+

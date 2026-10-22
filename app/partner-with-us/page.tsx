@@ -1,8 +1,17 @@
 
 "use client";
 
-import Link from "next/link";
 import Header from "@/components/Header";
+
+/* =========================================================
+   CONTACT EMAIL
+========================================================= */
+
+const CONTACT_EMAIL = "Partnership@hyvesports.com";
+
+function contactLink(subject: string) {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+}
 
 /* =========================================================
    SPONSORSHIP PACKAGES
@@ -178,20 +187,20 @@ function PartnerLogoSection({
               ${cardHeight}
             `}
           >
-           <img
-  src={`/images/partners/${encodeURIComponent(logo)}`}
-  alt={`${logo.replace(/\.[^.]+$/, "")} logo`}
-  loading="lazy"
-  className={`
-    h-auto
-    w-auto
-    object-contain
-    transition-transform
-    duration-300
-    group-hover:scale-105
-    ${imageHeight}
-  `}
-/>
+            <img
+              src={`/images/partners/${encodeURIComponent(logo)}`}
+              alt={`${logo.replace(/\.[^.]+$/, "")} logo`}
+              loading="lazy"
+              className={`
+                h-auto
+                w-auto
+                object-contain
+                transition-transform
+                duration-300
+                group-hover:scale-105
+                ${imageHeight}
+              `}
+            />
           </div>
         ))}
       </div>
@@ -309,8 +318,10 @@ export default function PartnerWithUsPage() {
                       people.
                     </p>
 
-                    <Link
-                      href="/contact"
+                    <a
+                      href={contactLink(
+                        "HyveSports Sponsorship Opportunities"
+                      )}
                       className="mt-4 inline-flex items-center gap-4 bg-white px-4 py-3 text-[9px] font-black uppercase text-black transition-all duration-300 hover:bg-[#FFD400]"
                     >
                       View Sponsorship Opportunities
@@ -318,7 +329,7 @@ export default function PartnerWithUsPage() {
                       <span className="transition-transform duration-300 group-hover:translate-x-1">
                         →
                       </span>
-                    </Link>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -344,12 +355,14 @@ export default function PartnerWithUsPage() {
 
                     <p className="mt-2 max-w-[390px] text-xs leading-5 text-white">
                       Bring your next sporting event to life
-                      with HyveSports’ production and event
+                      with HyveSports&apos; production and event
                       management expertise.
                     </p>
 
-                    <Link
-                      href="/contact"
+                    <a
+                      href={contactLink(
+                        "HyveSports Event Management Inquiry"
+                      )}
                       className="mt-4 inline-flex items-center gap-4 bg-white px-4 py-3 text-[9px] font-black uppercase text-black transition-all duration-300 hover:bg-[#FFD400]"
                     >
                       Explore Our Services
@@ -357,7 +370,7 @@ export default function PartnerWithUsPage() {
                       <span className="transition-transform duration-300 group-hover:translate-x-1">
                         →
                       </span>
-                    </Link>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -424,8 +437,10 @@ export default function PartnerWithUsPage() {
                       ))}
                     </ul>
 
-                    <Link
-                      href="/contact"
+                    <a
+                      href={contactLink(
+                        `HyveSports ${packageItem.level} Partnership Proposal`
+                      )}
                       className="mt-auto flex h-[38px] w-full shrink-0 items-center justify-center gap-3 bg-black px-4 text-[9px] font-black uppercase text-white transition-all duration-300 hover:bg-[#FFD400] hover:text-black"
                     >
                       Get Proposal
@@ -433,7 +448,7 @@ export default function PartnerWithUsPage() {
                       <span className="text-[#FFD400]">
                         →
                       </span>
-                    </Link>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -451,12 +466,14 @@ export default function PartnerWithUsPage() {
                 something that perfectly fits your goals.
               </p>
 
-              <Link
-                href="/contact"
+              <a
+                href={contactLink(
+                  "HyveSports Custom Partnership Inquiry"
+                )}
                 className="border border-[#FFD400] px-6 py-2 text-[9px] font-black uppercase text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFD400]"
               >
                 Contact Our Team
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -483,8 +500,6 @@ export default function PartnerWithUsPage() {
               </span>
             </h2>
 
-            
-
             <p className="mx-auto mt-5 max-w-[620px] text-sm leading-6 text-black/75">
               Together with our partners, we create
               meaningful sporting experiences and bring
@@ -508,10 +523,10 @@ export default function PartnerWithUsPage() {
             size="large"
           />
 
-          {/* TIER 3 — OFFICIAL PARTNERS */}
+          {/* TIER 3 — SUPPORTING PARTNERS */}
 
           <PartnerLogoSection
-            title="OFFICIAL PARTNERS"
+            title="SUPPORTING PARTNERS"
             logos={supportingPartnerLogos}
             size="medium"
           />
