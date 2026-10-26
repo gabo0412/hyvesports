@@ -45,6 +45,27 @@ const PARTNERSHIP_EMAIL_LINK =
   )}`;
 
 /* =========================================================
+   PARTNER LOGO SIZE SETTINGS
+
+   Adjust these values to change the sizes.
+========================================================= */
+
+const PARTNER_LOGO_SIZES = {
+  presenting: {
+    maxWidth: 760,
+    maxHeight: 170,
+  },
+  official: {
+    maxWidth: 310,
+    maxHeight: 130,
+  },
+  supporting: {
+    maxWidth: 290,
+    maxHeight: 115,
+  },
+};
+
+/* =========================================================
    TYPES
 ========================================================= */
 
@@ -404,8 +425,14 @@ function CarouselControls({
 
 /* =========================================================
    PARTNER LOGO
-========================================================= */
 
+   BIGGER LOGOS:
+   - Presenting: larger overall
+   - Official: larger
+   - Supporting: larger
+   - LeGARDE: reduced individually
+   - JCI: increased individually
+========================================================= */
 function PartnerLogo({
   filename,
   isPresenting = false,
@@ -419,38 +446,100 @@ function PartnerLogo({
 
   const isGarmin = normalized.includes("garmin");
   const isJCI = normalized.includes("jci");
+  const isYakult = normalized.includes("yakult");
   const isLegarde = normalized.includes("legarde");
+  const isHerbalife = normalized.includes("herbalife");
+  const isSportsCentral =
+    normalized.includes("sports central");
 
-  const logoScale = isLegarde
-    ? "scale-[0.72]"
-    : isPresenting && isJCI
-      ? "scale-[1.15]"
-      : isPresenting && isGarmin
-        ? "scale-[1.08]"
-        : "scale-100";
+  /* =====================================================
+     GENERAL LOGO SIZES
+
+     These affect all logos in each partner tier.
+  ===================================================== */
+
+  // Supporting Partners
+  let logoScale = 1.15;
+
+  // Presenting Partners
+  if (isPresenting) {
+    logoScale = 1.20;
+  }
+
+  // Official Partners
+  if (isOfficial) {
+    logoScale = 1.20;
+  }
+
+  /* =====================================================
+     INDIVIDUAL LOGO SIZES
+
+     Change these values to adjust specific logos.
+  ===================================================== */
+
+  // LeGARDE — slightly smaller
+  if (isLegarde) {
+    logoScale = 0.85;
+  }
+
+  // JCI
+  if (isPresenting && isJCI) {
+    logoScale = 1.40;
+  }
+
+  // Garmin
+  if (isPresenting && isGarmin) {
+    logoScale = 1.20;
+  }
+
+  // Yakult — smaller to avoid oversized logo
+  if (isPresenting && isYakult) {
+    logoScale = 0.55;
+  }
+
+  // Herbalife
+  if (isOfficial && isHerbalife) {
+    logoScale = 1.30;
+  }
+
+  // Sports Central
+  if (isOfficial && isSportsCentral) {
+    logoScale = 1.30;
+  }
+
+  /* =====================================================
+     LOGO CONTAINER SIZES
+
+     These are already defined near the top of page.tsx.
+  ===================================================== */
+
+  const size = isPresenting
+    ? PARTNER_LOGO_SIZES.presenting
+    : isOfficial
+      ? PARTNER_LOGO_SIZES.official
+      : PARTNER_LOGO_SIZES.supporting;
 
   return (
-    <div className="flex h-full w-full min-w-0 items-center justify-center overflow-hidden bg-transparent px-2 sm:px-3">
+    <div className="flex h-full w-full min-w-0 items-center justify-center overflow-hidden bg-transparent px-1 sm:px-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={partnerImagePath(filename)}
         alt={partnerAlt(filename)}
         loading={isPresenting ? "eager" : "lazy"}
         draggable={false}
-        className={`block h-auto w-full object-contain object-center ${logoScale} ${
-          isPresenting
-            ? "max-h-[125px] max-w-[680px] sm:max-h-[145px]"
-            : isOfficial
-              ? "max-h-[88px] max-w-[260px] sm:max-h-[105px]"
-              : "max-h-[78px] max-w-[240px] sm:max-h-[90px]"
-        }`}
+        className="hyve-partner-logo block h-auto w-full object-contain object-center"
+        style={{
+          maxWidth: size.maxWidth,
+          maxHeight: size.maxHeight,
+          transform: `scale(${logoScale})`,
+          transformOrigin: "center center",
+        }}
       />
     </div>
   );
 }
-
 /* =========================================================
-   PARTNER TIER
+   PARTNER TIER CAROUSEL
 ========================================================= */
 
 function PartnerTier({
@@ -459,20 +548,15 @@ function PartnerTier({
   mode,
   interval = PARTNER_GROUP_INTERVAL_MS,
 }: PartnerTierProps) {
-  const [activeIndex, setActiveIndex] =
-    useState(0);
-
-  const [isVisible, setIsVisible] =
-    useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
 
   const transitionTimer = useRef<
     ReturnType<typeof setTimeout> | null
   >(null);
 
   const isPresenting = mode === "single";
-
-  const isOfficial =
-    title === "OFFICIAL PARTNERS";
+  const isOfficial = title === "OFFICIAL PARTNERS";
 
   const groups = useMemo(
     () =>
@@ -489,8 +573,7 @@ function PartnerTier({
       ? activeIndex % totalGroups
       : 0;
 
-  const currentGroup =
-    groups[safeIndex] ?? [];
+  const currentGroup = groups[safeIndex] ?? [];
 
   const nextGroup = useCallback(() => {
     if (totalGroups <= 1) return;
@@ -503,8 +586,7 @@ function PartnerTier({
 
     transitionTimer.current = setTimeout(() => {
       setActiveIndex(
-        (current) =>
-          (current + 1) % totalGroups
+        (current) => (current + 1) % totalGroups
       );
 
       setIsVisible(true);
@@ -579,22 +661,21 @@ function PartnerTier({
               : `${logos.length} PARTNERS`}
           </span>
 
-          {!isPresenting &&
-            totalGroups > 1 && (
-              <span className="text-[8px] font-black tabular-nums text-black/45">
-                {safeIndex + 1}/{totalGroups}
-              </span>
-            )}
+          {!isPresenting && totalGroups > 1 && (
+            <span className="text-[8px] font-black tabular-nums text-black/45">
+              {safeIndex + 1}/{totalGroups}
+            </span>
+          )}
         </div>
       </div>
 
       <div
         className={`relative w-full overflow-hidden border-y border-black/10 ${
           isPresenting
-            ? "h-[150px] sm:h-[165px]"
+            ? "h-[170px] sm:h-[185px]"
             : isOfficial
-              ? "h-[120px] sm:h-[140px]"
-              : "h-[110px] sm:h-[125px]"
+              ? "h-[140px] sm:h-[155px]"
+              : "h-[125px] sm:h-[140px]"
         }`}
       >
         <div
@@ -623,15 +704,11 @@ function PartnerTier({
               {Array.from(
                 { length: LOGOS_PER_GROUP },
                 (_, index) => {
-                  const filename =
-                    currentGroup[index];
+                  const filename = currentGroup[index];
 
                   return (
                     <div
-                      key={
-                        filename ??
-                        `empty-${index}`
-                      }
+                      key={filename ?? `empty-${index}`}
                       className="flex h-full min-w-0 items-center justify-center"
                     >
                       {filename ? (
@@ -649,33 +726,30 @@ function PartnerTier({
         </div>
       </div>
 
-      {!isPresenting &&
-        totalGroups > 1 && (
-          <div className="mt-2 flex items-center justify-center gap-2">
-            {groups.map((_, index) => (
-              <button
-                key={`${title}-group-${index}`}
-                type="button"
-                aria-label={`Show ${title.toLowerCase()} group ${
-                  index + 1
-                }`}
-                aria-current={
-                  safeIndex === index
-                    ? "true"
-                    : undefined
-                }
-                onClick={() =>
-                  goToGroup(index)
-                }
-                className={`h-[5px] rounded-full transition-all duration-300 ${
-                  safeIndex === index
-                    ? "w-5 bg-[#D4AF00]"
-                    : "w-[5px] bg-black/20 hover:bg-black/40"
-                }`}
-              />
-            ))}
-          </div>
-        )}
+      {!isPresenting && totalGroups > 1 && (
+        <div className="mt-2 flex items-center justify-center gap-2">
+          {groups.map((_, index) => (
+            <button
+              key={`${title}-group-${index}`}
+              type="button"
+              aria-label={`Show ${title.toLowerCase()} group ${
+                index + 1
+              }`}
+              aria-current={
+                safeIndex === index
+                  ? "true"
+                  : undefined
+              }
+              onClick={() => goToGroup(index)}
+              className={`h-[5px] rounded-full transition-all duration-300 ${
+                safeIndex === index
+                  ? "w-5 bg-[#D4AF00]"
+                  : "w-[5px] bg-black/20 hover:bg-black/40"
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -1477,9 +1551,6 @@ export default function HomePage() {
 
           <section className="hyve-home-section flex flex-col justify-center bg-white px-6 py-10 sm:px-10 lg:px-14">
             <div className="mx-auto w-full max-w-[1400px]">
-
-              {/* SECTION HEADING */}
-
               <div className="mb-5">
                 <p className="mb-3 text-[10px] font-black uppercase tracking-[0.18em] text-[#D4AF00]">
                   DISCOVER HYVESPORTS
@@ -1493,10 +1564,7 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              {/* FEATURE CARDS */}
-
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8">
-
                 {/* ABOUT US */}
 
                 <Link
@@ -1578,14 +1646,9 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* =================================================
-                  NEW — PARTNER WITH US CTA
-              ================================================= */}
+              {/* PARTNER WITH US CTA */}
 
               <div className="mt-5 flex flex-col gap-4 border border-[#FFD400]/30 bg-black px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-7">
-
-                {/* CTA TEXT */}
-
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#FFD400]">
                     PARTNER WITH HYVESPORTS
@@ -1607,10 +1670,7 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                {/* CTA BUTTONS */}
-
                 <div className="flex shrink-0 flex-wrap gap-2">
-
                   <Link
                     href="/partner-with-us"
                     className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#FFD400] px-5 py-3 text-[10px] font-black uppercase tracking-[0.05em] text-black transition-colors hover:bg-white"
@@ -1630,10 +1690,8 @@ export default function HomePage() {
                       ↗
                     </span>
                   </a>
-
                 </div>
               </div>
-
             </div>
           </section>
 

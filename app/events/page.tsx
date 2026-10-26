@@ -25,7 +25,7 @@ import {
 const SLIDE_DURATION = 900;
 const SECTION_COUNT = 3;
 
-// Lower number = faster completed carousel.
+// Lower number = faster completed events carousel.
 const COMPLETED_SECONDS_PER_POSTER = 4;
 
 /* =========================================================
@@ -62,14 +62,16 @@ const COMPLETED_EVENT_FILTERS: {
   },
 ];
 
-/*
-  Change completed-event categories here.
+/* =========================================================
+   COMPLETED POSTER CATEGORY MAPPING
 
-  The number corresponds to the C number
-  in each image filename.
-
-  These classifications are provisional.
-*/
+   Updated classifications:
+   C8  = Races
+   C13 = Races
+   C15 = League
+   C21 = League
+   C34 = League
+========================================================= */
 
 const COMPLETED_POSTER_GROUPS: Record<number, PosterGroup> = {
   1: "MASS_PARTICIPATION_RACES",
@@ -79,20 +81,20 @@ const COMPLETED_POSTER_GROUPS: Record<number, PosterGroup> = {
   5: "MASS_PARTICIPATION_RACES",
   6: "LEAGUES_TOURNAMENTS",
   7: "MASS_PARTICIPATION_RACES",
-  8: "COMMUNITY_SOCIALS",
+  8: "MASS_PARTICIPATION_RACES",
   9: "MASS_PARTICIPATION_RACES",
   10: "MASS_PARTICIPATION_RACES",
   11: "LEAGUES_TOURNAMENTS",
   12: "LEAGUES_TOURNAMENTS",
-  13: "COMMUNITY_SOCIALS",
+  13: "MASS_PARTICIPATION_RACES",
   14: "MASS_PARTICIPATION_RACES",
-  15: "COMMUNITY_SOCIALS",
+  15: "LEAGUES_TOURNAMENTS",
   16: "MASS_PARTICIPATION_RACES",
   17: "MASS_PARTICIPATION_RACES",
   18: "MASS_PARTICIPATION_RACES",
   19: "MASS_PARTICIPATION_RACES",
   20: "MASS_PARTICIPATION_RACES",
-  21: "MASS_PARTICIPATION_RACES",
+  21: "LEAGUES_TOURNAMENTS",
   22: "LEAGUES_TOURNAMENTS",
   23: "MASS_PARTICIPATION_RACES",
   24: "MASS_PARTICIPATION_RACES",
@@ -104,7 +106,7 @@ const COMPLETED_POSTER_GROUPS: Record<number, PosterGroup> = {
   31: "MASS_PARTICIPATION_RACES",
   32: "MASS_PARTICIPATION_RACES",
   33: "MASS_PARTICIPATION_RACES",
-  34: "MASS_PARTICIPATION_RACES",
+  34: "LEAGUES_TOURNAMENTS",
   35: "MASS_PARTICIPATION_RACES",
   36: "LEAGUES_TOURNAMENTS",
   38: "MASS_PARTICIPATION_RACES",
@@ -113,8 +115,35 @@ const COMPLETED_POSTER_GROUPS: Record<number, PosterGroup> = {
 };
 
 /* =========================================================
-   COMPLETED POSTERS
-   HIGHEST NUMBER TO LOWEST NUMBER
+   ADDITIONAL COMPLETED POSTER CATEGORIES
+========================================================= */
+
+const EXTRA_COMPLETED_POSTER_GROUPS: Record<
+  string,
+  PosterGroup
+> = {
+  "AWR ASIA LOTUS.png": "LEAGUES_TOURNAMENTS",
+  "CYCLING.png": "LEAGUES_TOURNAMENTS",
+  "DANCE.png": "LEAGUES_TOURNAMENTS",
+  "HYBRID GAMES.png": "LEAGUES_TOURNAMENTS",
+  "OCR.png": "LEAGUES_TOURNAMENTS",
+  "PADEL.jpg": "LEAGUES_TOURNAMENTS",
+  "PICKLEBALL.png": "LEAGUES_TOURNAMENTS",
+  "SWIM.png": "LEAGUES_TOURNAMENTS",
+  "TRACK AND FIELD.jpg": "LEAGUES_TOURNAMENTS",
+  "YOGA CEBU.png": "LEAGUES_TOURNAMENTS",
+  "YOGA.png": "LEAGUES_TOURNAMENTS",
+
+  "HyveSportsCafe.jpg": "COMMUNITY_SOCIALS",
+};
+
+/* =========================================================
+   COMPLETED EVENT POSTERS
+
+   Existing C-numbered posters:
+   Highest number to lowest number.
+
+   Additional posters are included below.
 ========================================================= */
 
 const COMPLETED_POSTERS = [
@@ -156,6 +185,24 @@ const COMPLETED_POSTERS = [
   "/images/C3IWantToBeHere.jpeg",
   "/images/C2MFLQuali.jpeg",
   "/images/C1 ColorRun.jpeg",
+
+  // ADDITIONAL LEAGUES & TOURNAMENTS
+
+  "/images/AWR ASIA LOTUS.png",
+  "/images/CYCLING.png",
+  "/images/DANCE.png",
+  "/images/HYBRID GAMES.png",
+  "/images/OCR.png",
+  "/images/PADEL.jpg",
+  "/images/PICKLEBALL.png",
+  "/images/SWIM.png",
+  "/images/TRACK AND FIELD.jpg",
+  "/images/YOGA CEBU.png",
+  "/images/YOGA.png",
+
+  // COMMUNITY & SOCIALS
+
+  "/images/HyveSportsCafe.jpg",
 ];
 
 /* =========================================================
@@ -209,12 +256,13 @@ function CountdownTimer({
 }: {
   targetDate?: string;
 }) {
-  const [timeLeft, setTimeLeft] = useState<CountdownValue>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  const [timeLeft, setTimeLeft] =
+    useState<CountdownValue>({
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+    });
 
   useEffect(() => {
     if (!targetDate) return;
@@ -344,6 +392,7 @@ function EventCard({
 
 /* =========================================================
    UPCOMING EVENTS
+
    STATIONARY — NO AUTOMATIC MOVEMENT
 ========================================================= */
 
@@ -476,7 +525,9 @@ function CompletedCarousel({
                   <button
                     type="button"
                     tabIndex={
-                      index >= basePosters.length ? -1 : 0
+                      index >= basePosters.length
+                        ? -1
+                        : 0
                     }
                     onClick={() => {
                       if (poster.event) {
@@ -569,7 +620,9 @@ function EventGallery({
   useEffect(() => {
     if (previewIndex === null) return;
 
-    const handleKeyDown = (keyboardEvent: KeyboardEvent) => {
+    const handleKeyDown = (
+      keyboardEvent: KeyboardEvent
+    ) => {
       if (keyboardEvent.key === "Escape") {
         keyboardEvent.stopImmediatePropagation();
         setPreviewIndex(null);
@@ -803,7 +856,9 @@ function EventDetails({
           </div>
 
           {!isCompleted && event.targetDate && (
-            <CountdownTimer targetDate={event.targetDate} />
+            <CountdownTimer
+              targetDate={event.targetDate}
+            />
           )}
 
           <div className="px-5 pb-10 pt-7 lg:px-8">
@@ -864,11 +919,12 @@ function EventDetails({
                 </p>
 
                 <p className="mt-2 text-[12px] leading-6 text-white/80">
-                  Registration requires a Unique Redemption
-                  Code (URC). Complete a qualifying purchase
-                  of participating Unilab products through
-                  Watsons Click &amp; Collect and wait for
-                  your access code before registering.
+                  Registration requires a Unique
+                  Redemption Code (URC). Complete a
+                  qualifying purchase of participating
+                  Unilab products through Watsons
+                  Click &amp; Collect and wait for your
+                  access code before registering.
                 </p>
               </div>
             )}
@@ -919,11 +975,12 @@ function EventDetails({
                                 {race.distance}
                               </span>
 
-                              {!isAlagaRun && race.fee && (
-                                <span className="text-[15px] font-black">
-                                  {race.fee}
-                                </span>
-                              )}
+                              {!isAlagaRun &&
+                                race.fee && (
+                                  <span className="text-[15px] font-black">
+                                    {race.fee}
+                                  </span>
+                                )}
                             </div>
 
                             <p className="mt-3 text-[13px] text-white/80">
@@ -958,13 +1015,16 @@ function EventDetails({
                   </DetailAccordion>
                 )}
 
-              {event.extraTitle && event.extraText && (
-                <DetailAccordion title={event.extraTitle}>
-                  <p className="text-[14px] leading-7 text-white/75">
-                    {event.extraText}
-                  </p>
-                </DetailAccordion>
-              )}
+              {event.extraTitle &&
+                event.extraText && (
+                  <DetailAccordion
+                    title={event.extraTitle}
+                  >
+                    <p className="text-[14px] leading-7 text-white/75">
+                      {event.extraText}
+                    </p>
+                  </DetailAccordion>
+                )}
 
               <DetailAccordion title="RACE KITS & EVENT GALLERY">
                 <EventGallery event={event} />
@@ -984,7 +1044,8 @@ function EventDetails({
                 </DetailAccordion>
               )}
 
-              {(event.websiteUrl || event.appUrl) && (
+              {(event.websiteUrl ||
+                event.appUrl) && (
                 <DetailAccordion title="OFFICIAL EVENT LINKS">
                   <div className="space-y-3">
                     {event.websiteUrl && (
@@ -1047,19 +1108,26 @@ function EventDetails({
 ========================================================= */
 
 export default function EventsPage() {
-  const [activeSection, setActiveSection] = useState(0);
+  const [activeSection, setActiveSection] =
+    useState(0);
 
   const activeSectionRef = useRef(0);
   const scrollLockRef = useRef(false);
   const wheelAccumulationRef = useRef(0);
 
-  const wheelResetRef = useRef<number | null>(null);
-  const unlockRef = useRef<number | null>(null);
+  const wheelResetRef = useRef<number | null>(
+    null
+  );
+
+  const unlockRef = useRef<number | null>(
+    null
+  );
 
   const [selectedEvent, setSelectedEvent] =
     useState<EventItem | null>(null);
 
-  const selectedEventRef = useRef<EventItem | null>(null);
+  const selectedEventRef =
+    useRef<EventItem | null>(null);
 
   const [currentTime, setCurrentTime] =
     useState<number | null>(null);
@@ -1081,7 +1149,10 @@ export default function EventsPage() {
 
     update();
 
-    const interval = window.setInterval(update, 30000);
+    const interval = window.setInterval(
+      update,
+      30000
+    );
 
     return () => window.clearInterval(interval);
   }, []);
@@ -1151,29 +1222,40 @@ export default function EventsPage() {
      COMPLETED POSTERS WITH CATEGORIES
   ======================================================= */
 
-  const completedPosters = useMemo<CompletedPoster[]>(
+  const completedPosters = useMemo<
+    CompletedPoster[]
+  >(
     () =>
-      availableCompletedPosters.map((image, index) => {
-        const filename = image.split("/").pop() || "";
+      availableCompletedPosters.map(
+        (image, index) => {
+          const filename =
+            image.split("/").pop() || "";
 
-        const title = filename
-          .replace(/\.[^.]+$/, "")
-          .replace(/^C\d+\s*/, "")
-          .replace(/([a-z])([A-Z])/g, "$1 $2");
+          const title = filename
+            .replace(/\.[^.]+$/, "")
+            .replace(/^C\d+\s*/, "")
+            .replace(/([a-z])([A-Z])/g, "$1 $2");
 
-        const posterNumber = Number(
-          filename.match(/^C(\d+)/)?.[1] ?? 0
-        );
+          const posterNumber = Number(
+            filename.match(/^C(\d+)/)?.[1] ?? 0
+          );
 
-        return {
-          id: `poster-${index}`,
-          image,
-          title,
-          group:
-            COMPLETED_POSTER_GROUPS[posterNumber] ??
-            "COMMUNITY_SOCIALS",
-        };
-      }),
+          return {
+            id: `poster-${index}`,
+            image,
+            title,
+
+            group:
+              EXTRA_COMPLETED_POSTER_GROUPS[
+                filename
+              ] ??
+              COMPLETED_POSTER_GROUPS[
+                posterNumber
+              ] ??
+              "COMMUNITY_SOCIALS",
+          };
+        }
+      ),
     [availableCompletedPosters]
   );
 
@@ -1192,15 +1274,37 @@ export default function EventsPage() {
      SECTION NAVIGATION
   ======================================================= */
 
-  const goToSection = useCallback((index: number) => {
-    const next = Math.max(
-      0,
-      Math.min(SECTION_COUNT - 1, index)
-    );
+  const goToSection = useCallback(
+    (index: number) => {
+      const next = Math.max(
+        0,
+        Math.min(SECTION_COUNT - 1, index)
+      );
 
-    activeSectionRef.current = next;
-    setActiveSection(next);
-  }, []);
+      activeSectionRef.current = next;
+      setActiveSection(next);
+
+      // On mobile, sections use normal page scrolling.
+      if (
+        typeof window !== "undefined" &&
+        window.innerWidth < 1024
+      ) {
+        const sectionIds = [
+          "events-hero",
+          "upcoming-events",
+          "completed-events",
+        ];
+
+        document
+          .getElementById(sectionIds[next])
+          ?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+      }
+    },
+    []
+  );
 
   const moveSection = useCallback(
     (direction: number) => {
@@ -1214,19 +1318,27 @@ export default function EventsPage() {
         )
       );
 
-      if (next === activeSectionRef.current) return;
+      if (
+        next === activeSectionRef.current
+      ) {
+        return;
+      }
 
       scrollLockRef.current = true;
+
       goToSection(next);
 
       if (unlockRef.current !== null) {
-        window.clearTimeout(unlockRef.current);
+        window.clearTimeout(
+          unlockRef.current
+        );
       }
 
-      unlockRef.current = window.setTimeout(() => {
-        scrollLockRef.current = false;
-        unlockRef.current = null;
-      }, SLIDE_DURATION);
+      unlockRef.current =
+        window.setTimeout(() => {
+          scrollLockRef.current = false;
+          unlockRef.current = null;
+        }, SLIDE_DURATION);
     },
     [goToSection]
   );
@@ -1249,24 +1361,35 @@ export default function EventsPage() {
 
       if (scrollLockRef.current) return;
 
-      wheelAccumulationRef.current += event.deltaY;
+      wheelAccumulationRef.current +=
+        event.deltaY;
 
       if (wheelResetRef.current !== null) {
-        window.clearTimeout(wheelResetRef.current);
+        window.clearTimeout(
+          wheelResetRef.current
+        );
       }
 
-      wheelResetRef.current = window.setTimeout(() => {
-        wheelAccumulationRef.current = 0;
-      }, 160);
+      wheelResetRef.current =
+        window.setTimeout(() => {
+          wheelAccumulationRef.current = 0;
+        }, 160);
 
-      if (Math.abs(wheelAccumulationRef.current) < 25) {
+      if (
+        Math.abs(
+          wheelAccumulationRef.current
+        ) < 25
+      ) {
         return;
       }
 
       const direction =
-        wheelAccumulationRef.current > 0 ? 1 : -1;
+        wheelAccumulationRef.current > 0
+          ? 1
+          : -1;
 
       wheelAccumulationRef.current = 0;
+
       moveSection(direction);
     };
 
@@ -1275,10 +1398,15 @@ export default function EventsPage() {
     });
 
     return () => {
-      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener(
+        "wheel",
+        onWheel
+      );
 
       if (wheelResetRef.current !== null) {
-        window.clearTimeout(wheelResetRef.current);
+        window.clearTimeout(
+          wheelResetRef.current
+        );
       }
     };
   }, [moveSection]);
@@ -1288,7 +1416,9 @@ export default function EventsPage() {
   ======================================================= */
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
+    const onKeyDown = (
+      event: KeyboardEvent
+    ) => {
       if (window.innerWidth < 1024) return;
       if (selectedEventRef.current) return;
 
@@ -1297,9 +1427,11 @@ export default function EventsPage() {
       if (
         target instanceof HTMLElement &&
         (target.isContentEditable ||
-          ["INPUT", "TEXTAREA", "SELECT"].includes(
-            target.tagName
-          ))
+          [
+            "INPUT",
+            "TEXTAREA",
+            "SELECT",
+          ].includes(target.tagName))
       ) {
         return;
       }
@@ -1331,10 +1463,16 @@ export default function EventsPage() {
       }
     };
 
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener(
+      "keydown",
+      onKeyDown
+    );
 
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener(
+        "keydown",
+        onKeyDown
+      );
     };
   }, [moveSection, goToSection]);
 
@@ -1346,8 +1484,11 @@ export default function EventsPage() {
     const html = document.documentElement;
     const body = document.body;
 
-    const oldHtmlOverflow = html.style.overflow;
-    const oldBodyOverflow = body.style.overflow;
+    const oldHtmlOverflow =
+      html.style.overflow;
+
+    const oldBodyOverflow =
+      body.style.overflow;
 
     const apply = () => {
       if (window.innerWidth >= 1024) {
@@ -1355,26 +1496,41 @@ export default function EventsPage() {
         body.style.overflow = "hidden";
         window.scrollTo(0, 0);
       } else {
-        html.style.overflow = oldHtmlOverflow;
-        body.style.overflow = oldBodyOverflow;
+        html.style.overflow =
+          oldHtmlOverflow;
+
+        body.style.overflow =
+          oldBodyOverflow;
       }
     };
 
     apply();
-    window.addEventListener("resize", apply);
+
+    window.addEventListener(
+      "resize",
+      apply
+    );
 
     return () => {
-      window.removeEventListener("resize", apply);
+      window.removeEventListener(
+        "resize",
+        apply
+      );
 
-      html.style.overflow = oldHtmlOverflow;
-      body.style.overflow = oldBodyOverflow;
+      html.style.overflow =
+        oldHtmlOverflow;
+
+      body.style.overflow =
+        oldBodyOverflow;
     };
   }, []);
 
   useEffect(() => {
     return () => {
       if (unlockRef.current !== null) {
-        window.clearTimeout(unlockRef.current);
+        window.clearTimeout(
+          unlockRef.current
+        );
       }
     };
   }, []);
@@ -1396,7 +1552,8 @@ export default function EventsPage() {
           className="events-slide-track"
           style={
             {
-              "--events-active-section": activeSection,
+              "--events-active-section":
+                activeSection,
             } as CSSProperties
           }
         >
@@ -1404,7 +1561,10 @@ export default function EventsPage() {
               SECTION 1 — HERO
           ============================================= */}
 
-          <section className="events-screen events-hero-section relative flex items-center overflow-hidden bg-black text-white">
+          <section
+            id="events-hero"
+            className="events-screen events-hero-section relative flex items-center overflow-hidden bg-black text-white"
+          >
             <div className="absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -1430,15 +1590,18 @@ export default function EventsPage() {
                 </h1>
 
                 <p className="events-hero-text mt-6 max-w-[570px] text-[15px] leading-7">
-                  From mass-participation races to multisport
-                  competitions and emerging sports, we create
-                  sporting experiences that bring people
-                  together.
+                  From mass-participation races to
+                  multisport competitions and
+                  emerging sports, we create
+                  sporting experiences that bring
+                  people together.
                 </p>
 
                 <button
                   type="button"
-                  onClick={() => goToSection(1)}
+                  onClick={() =>
+                    goToSection(1)
+                  }
                   className="events-hero-text mt-7 bg-white px-7 py-4 text-[11px] font-black uppercase text-black hover:bg-[#FFD400]"
                 >
                   EXPLORE EVENTS
@@ -1448,7 +1611,9 @@ export default function EventsPage() {
 
             <button
               type="button"
-              onClick={() => goToSection(1)}
+              onClick={() =>
+                goToSection(1)
+              }
               className="absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 text-[9px] font-black uppercase tracking-[0.2em] lg:block"
             >
               SCROLL TO EXPLORE
@@ -1480,7 +1645,9 @@ export default function EventsPage() {
 
                 <button
                   type="button"
-                  onClick={() => goToSection(2)}
+                  onClick={() =>
+                    goToSection(2)
+                  }
                   className="shrink-0 text-[10px] font-black uppercase hover:text-[#D4AF00]"
                 >
                   COMPLETED EVENTS
@@ -1504,7 +1671,9 @@ export default function EventsPage() {
 
               <button
                 type="button"
-                onClick={() => goToSection(2)}
+                onClick={() =>
+                  goToSection(2)
+                }
                 className="mt-2 hidden shrink-0 self-center text-[10px] font-black uppercase tracking-[0.1em] text-black/60 hover:text-black lg:block"
               >
                 SCROLL FOR COMPLETED EVENTS
@@ -1542,43 +1711,51 @@ export default function EventsPage() {
               role="group"
               aria-label="Filter completed events by category"
             >
-              {COMPLETED_EVENT_FILTERS.map((filter) => {
-                const count =
-                  filter.value === "ALL"
-                    ? completedPosters.length
-                    : completedPosters.filter(
-                        (poster) =>
-                          poster.group === filter.value
-                      ).length;
+              {COMPLETED_EVENT_FILTERS.map(
+                (filter) => {
+                  const count =
+                    filter.value === "ALL"
+                      ? completedPosters.length
+                      : completedPosters.filter(
+                          (poster) =>
+                            poster.group ===
+                            filter.value
+                        ).length;
 
-                const isActive =
-                  completedFilter === filter.value;
+                  const isActive =
+                    completedFilter ===
+                    filter.value;
 
-                return (
-                  <button
-                    key={filter.value}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() =>
-                      setCompletedFilter(filter.value)
-                    }
-                    className={`border px-3 py-2.5 text-[9px] font-black uppercase tracking-[0.04em] transition-colors sm:text-[10px] ${
-                      isActive
-                        ? "border-black bg-black text-[#FFD400]"
-                        : "border-black/25 bg-white text-black hover:border-black hover:bg-[#FFD400]"
-                    }`}
-                  >
-                    {filter.label} ({count})
-                  </button>
-                );
-              })}
+                  return (
+                    <button
+                      key={filter.value}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() =>
+                        setCompletedFilter(
+                          filter.value
+                        )
+                      }
+                      className={`border px-3 py-2.5 text-[9px] font-black uppercase tracking-[0.04em] transition-colors sm:text-[10px] ${
+                        isActive
+                          ? "border-black bg-black text-[#FFD400]"
+                          : "border-black/25 bg-white text-black hover:border-black hover:bg-[#FFD400]"
+                      }`}
+                    >
+                      {filter.label} ({count})
+                    </button>
+                  );
+                }
+              )}
             </div>
 
             {/* MOVING COMPLETED CAROUSEL */}
 
             <CompletedCarousel
               key={completedFilter}
-              posters={filteredCompletedPosters}
+              posters={
+                filteredCompletedPosters
+              }
               onOpen={setSelectedEvent}
             />
 
@@ -1589,7 +1766,9 @@ export default function EventsPage() {
 
               <button
                 type="button"
-                onClick={() => goToSection(0)}
+                onClick={() =>
+                  goToSection(0)
+                }
                 className="text-[10px] font-black uppercase hover:text-[#D4AF00]"
               >
                 BACK TO TOP
@@ -1613,7 +1792,9 @@ export default function EventsPage() {
             key={label}
             type="button"
             aria-label={`Go to ${label}`}
-            onClick={() => goToSection(index)}
+            onClick={() =>
+              goToSection(index)
+            }
             className={`pointer-events-auto h-2.5 w-2.5 rounded-full border transition-all duration-300 ${
               activeSection === index
                 ? "scale-125 border-[#FFD400] bg-[#FFD400]"
@@ -1633,7 +1814,8 @@ export default function EventsPage() {
           event={selectedEvent}
           onClose={closeEvent}
           isCompleted={completedEvents.some(
-            (event) => event.id === selectedEvent.id
+            (event) =>
+              event.id === selectedEvent.id
           )}
         />
       )}
@@ -1686,6 +1868,7 @@ export default function EventsPage() {
             flex-direction: column !important;
             width: 100%;
             height: 300% !important;
+
             transform: translate3d(
               0,
               calc(
@@ -1694,8 +1877,10 @@ export default function EventsPage() {
               ),
               0
             ) !important;
+
             transition: transform 900ms
               cubic-bezier(0.77, 0, 0.175, 1);
+
             will-change: transform;
           }
 
@@ -1753,6 +1938,7 @@ export default function EventsPage() {
           animation: eventsCompletedMove
             var(--completed-duration, 32s)
             linear infinite;
+
           will-change: transform;
         }
 

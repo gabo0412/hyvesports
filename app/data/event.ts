@@ -157,7 +157,7 @@ export const events: EventItem[] = [
     category: "RUNNING",
     description:
       "Share The Alaga Run returns for Year 2! Get ready for another exciting running experience at the SM MOA Complex in Pasay City, with race categories for every kind of runner.",
-    image: "/images/Watsons2.jpg",
+    image: "/images/Watsons22.jpg",
     gallery: [
       "/images/Watsons2.jpg",
       "/images/SizeWatsons.jpg",
