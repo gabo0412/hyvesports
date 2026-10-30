@@ -108,41 +108,43 @@ export const events: EventItem[] = [
     ],
   },
 
-  {
-    id: 8,
-    title: "GARMIN RUN MARATHON SERIES - PHILIPPINES",
-    year: "2026",
-    status: "UPCOMING",
-    targetDate: "2026-10-25T00:00:00+08:00",
-    month: "OCT",
-    day: "25",
-    location: "SM MOA COMPLEX, PASAY CITY",
-    distance: "5K · 10K · 21K",
-    category: "RUNNING",
-    description:
-      "Following the successful expansion of the Garmin Run Series into a global stage, the event makes its highly anticipated return to the Philippines in 2026 as part of the Garmin Run Marathon Series.",
-    image: "/images/garmin-1.jpg",
-    gallery: [
-      "/images/garmin-1.jpg",
-      "/images/price-garmin-1.jpg",
-      "/images/price-garmin-2.jpg",
-      "/images/price-garmin-3.jpg",
-      "/images/garmin-2.jpg",
-    ],
-    registerUrl:
-      "https://registration.hyvesport.com/register/2026-garmin-run-marathon-series-philippines",
-    extraTitle: "FROM ZERO TO HERO",
-    extraText:
-      "The Garmin Run Marathon Series Philippines is more than a race; it is a celebration of personal progress, global connection, and the relentless drive to push limits.",
-    highlights: [
-      "October 25, 2026",
-      "SM MOA Complex, Pasay City",
-      "5K",
-      "10K",
-      "21K",
-      "From Zero to Hero",
-    ],
-  },
+ 
+{
+  id: 8,
+  title: "GARMIN RUN MARATHON SERIES - PHILIPPINES",
+  year: "2026",
+  status: "UPCOMING",
+  targetDate: "2026-12-13T00:00:00+08:00",
+  month: "DEC",
+  day: "13",
+  location: "SM MOA COMPLEX, PASAY CITY",
+  distance: "5K · 10K · 21K",
+  category: "RUNNING",
+  description:
+    "Following the successful expansion of the Garmin Run Series into a global stage, the event makes its highly anticipated return to the Philippines in 2026 as part of the Garmin Run Marathon Series. Rescheduled to December 13, 2026.",
+  image: "/images/garmin-1.jpg",
+  gallery: [
+    "/images/garmin-1.jpg",
+    "/images/price-garmin-1.jpg",
+    "/images/price-garmin-2.jpg",
+    "/images/price-garmin-3.jpg",
+    "/images/garmin-2.jpg",
+  ],
+  registerUrl:
+    "https://registration.hyvesport.com/register/2026-garmin-run-marathon-series-philippines",
+  extraTitle: "FROM ZERO TO HERO",
+  extraText:
+    "The Garmin Run Marathon Series Philippines is more than a race; it is a celebration of personal progress, global connection, and the relentless drive to push limits.",
+  highlights: [
+    "December 13, 2026 — Rescheduled Date",
+    "SM MOA Complex, Pasay City",
+    "5K",
+    "10K",
+    "21K",
+    "From Zero to Hero",
+  ],
+},
+
 
   {
     id: 12,
