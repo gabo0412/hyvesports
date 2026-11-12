@@ -125,10 +125,9 @@ export const events: EventItem[] = [
   image: "/images/garmin-1.jpg",
   gallery: [
     "/images/garmin-1.jpg",
-    "/images/price-garmin-1.jpg",
-    "/images/price-garmin-2.jpg",
-    "/images/price-garmin-3.jpg",
-    "/images/garmin-2.jpg",
+    "/images/garmin-2.png",
+    "/images/garmin-3.png",
+    "/images/garmin-4.png",
   ],
   registerUrl:
     "https://registration.hyvesport.com/register/2026-garmin-run-marathon-series-philippines",
