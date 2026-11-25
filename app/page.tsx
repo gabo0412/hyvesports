@@ -37,7 +37,7 @@ const PRESENTING_INTERVAL_MS = 3500;
 const PARTNER_TRANSITION_MS = 550;
 const LOGOS_PER_GROUP = 4;
 
-const PARTNERSHIP_EMAIL = "Partnership@hyvesports.com";
+const PARTNERSHIP_EMAIL = "sponsorships@hyvesport.com";
 
 const PARTNERSHIP_EMAIL_LINK =
   `mailto:${PARTNERSHIP_EMAIL}?subject=${encodeURIComponent(
