@@ -7,7 +7,7 @@ import Header from "@/components/Header";
    CONTACT EMAIL
 ========================================================= */
 
-const CONTACT_EMAIL = "Partnership@hyvesports.com";
+const CONTACT_EMAIL = "sponsorships@hyvesport.com";
 
 function contactLink(subject: string) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;

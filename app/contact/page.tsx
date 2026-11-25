@@ -90,7 +90,7 @@ Whether you&apos;re looking to organize an event, explore a partnership, or work
                 </p>
 
                 <p className="mt-2 text-sm font-black uppercase text-black">
-                  HELLO@HYVESPORTS.COM
+                  sponsorships@hyvesport.com
                 </p>
               </div>
 
