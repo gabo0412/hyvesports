@@ -88,7 +88,9 @@ export default function Footer() {
 
             {/* Facebook */}
             <a
-              href="#"
+              href="https://www.facebook.com/hyvesportsph"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Facebook"
               className="
                 flex
@@ -117,7 +119,9 @@ export default function Footer() {
 
             {/* Instagram */}
             <a
-              href="#"
+              href="https://www.instagram.com/hyvesportsph?gwpx=ZHh0emFhNnpkZGRh"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Instagram"
               className="
                 flex
@@ -154,7 +158,9 @@ export default function Footer() {
 
             {/* YouTube */}
             <a
-              href="#"
+              href="https://www.youtube.com/@HYVESportsPh"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="YouTube"
               className="
                 flex
