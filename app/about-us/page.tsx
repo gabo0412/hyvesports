@@ -35,7 +35,7 @@ const SERVICES = [
     number: "01",
     title: "EVENT PRODUCTION",
     subtitle: "PLAN. PRODUCE. DELIVER.",
-    image: "/images/hyve11.jpg",
+    image: "/images/about/hyve11.jpg",
     description:
       "From concept to execution, we bring premium sporting events to life.",
   },
@@ -43,7 +43,7 @@ const SERVICES = [
     number: "02",
     title: "MASS PARTICIPATION",
     subtitle: "MOVE. COMPETE. CONNECT.",
-    image: "/images/hyve111.jpg",
+    image: "/images/about/hyve111.jpg",
     description:
       "Creating memorable experiences that unite athletes and communities.",
   },
@@ -51,7 +51,7 @@ const SERVICES = [
     number: "03",
     title: "EMERGING SPORTS",
     subtitle: "DISCOVER. DEVELOP. GROW.",
-    image: "/images/hyve33.JPG",
+    image: "/images/about/hyve33.JPG",
     description:
       "Building opportunities and platforms for the next generation of sport.",
   },
@@ -407,7 +407,7 @@ export default function AboutUsPage() {
 
             <div className="pointer-events-none absolute inset-0 -z-10">
               <img
-                src="/images/hyvesports-about-us-banner.png"
+                src="/images/about/hyvesports-about-us-banner.png"
                 alt=""
                 aria-hidden="true"
                 className="h-full w-full object-cover object-center"
@@ -502,7 +502,7 @@ export default function AboutUsPage() {
             eyebrow="WHO WE ARE"
             heading="BUILT ON"
             highlight="SPORT."
-            image="/images/hyve1.1.jpg"
+            image="/images/about/hyve1.1.jpg"
             imageAlt="HyveSports"
             paragraphs={[
               "HyveSports is a sports company creating and delivering experiences that bring people, communities, and brands together.",
@@ -518,7 +518,7 @@ export default function AboutUsPage() {
             eyebrow="OUR MISSION"
             heading="INSPIRING"
             highlight="THROUGH SPORT."
-            image="/images/16 years.png"
+            image="/images/about/16 years.png"
             imageAlt="HyveSports mission"
             reverse
             gray
@@ -632,7 +632,7 @@ export default function AboutUsPage() {
             eyebrow="EVENT PRODUCTION & MANAGEMENT"
             heading="BRINGING"
             highlight="IDEAS TO LIFE."
-            image="/images/hyve11.jpg"
+            image="/images/about/hyve11.jpg"
             imageAlt="Event Production and Management"
             paragraphs={[
               "From concept and venue selection to logistics, marketing, sponsorship, and on-ground execution, HyveSports manages the details that bring sporting experiences to life.",
@@ -648,7 +648,7 @@ export default function AboutUsPage() {
             eyebrow="MASS PARTICIPATION SPORTING EVENTS"
             heading="BRINGING"
             highlight="PEOPLE TOGETHER."
-            image="/images/hyve111.jpg"
+            image="/images/about/hyve111.jpg"
             imageAlt="Mass participation sporting events"
             reverse
             gray
@@ -667,7 +667,7 @@ export default function AboutUsPage() {
             eyebrow="EMERGING SPORTS DEVELOPMENT"
             heading="GROWING THE"
             highlight="SPORTS LANDSCAPE."
-            image="/images/hyve33.JPG"
+            image="/images/about/hyve33.JPG"
             imageAlt="Emerging sports development"
             paragraphs={[
               "HyveSports creates opportunities for emerging sports to grow through competition, community, and development.",
@@ -709,7 +709,7 @@ export default function AboutUsPage() {
             className="about-slide about-closing relative flex w-full items-center overflow-y-auto overscroll-contain bg-black px-6 py-20 text-white sm:px-10 lg:px-12"
           >
             <img
-              src="/images/hyve111.jpg"
+              src="/images/about/hyve111.jpg"
               alt=""
               aria-hidden="true"
               loading="lazy"

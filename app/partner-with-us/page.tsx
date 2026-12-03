@@ -115,6 +115,8 @@ const supportingPartnerLogos = [
   "DOOH.png",
   "CARMAN'S.png",
   "AVOLUTION.png",
+  "Greencross.png",
+  "Zonrox.png",
 ];
 
 /* =========================================================
@@ -259,7 +261,7 @@ export default function PartnerWithUsPage() {
 
           <div className="relative hidden min-h-[350px] overflow-hidden lg:block">
             <img
-              src="/images/partner-with-us.png"
+              src="/images/brand/partner-with-us.png"
               alt="HyveSports partnership and sporting experience"
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -342,7 +344,7 @@ export default function PartnerWithUsPage() {
                 <div className="flex items-start gap-5">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md border border-white transition-transform duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:-rotate-3">
                     <img
-                      src="/images/hyvee.png"
+                      src="/images/about/hyvee.png"
                       alt="HyveSports"
                       className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110"
                     />

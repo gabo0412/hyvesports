@@ -147,62 +147,62 @@ const EXTRA_COMPLETED_POSTER_GROUPS: Record<
 ========================================================= */
 
 const COMPLETED_POSTERS = [
-  "/images/C41 Garmin2026.png",
-  "/images/C40 34thYakult.jpeg",
-  "/images/C38 Electric 2026.jpeg",
-  "/images/C36 MFL2026.jpeg",
-  "/images/C35 JCI 2026.jpg",
-  "/images/C34 Arcovia.jpeg",
-  "/images/C33 AWR-Shine.jpeg",
-  "/images/C32 TMR.jpeg",
-  "/images/C31 Watsons.jpeg",
-  "/images/C30 ChristmasCup.jpeg",
-  "/images/C29 BackToThe80s.jpeg",
-  "/images/C27 ChowFunRun.jpeg",
-  "/images/C26 Aviation.jpeg",
-  "/images/C25 RaceForLife.jpeg",
-  "/images/C24 ElectricRev.jpeg",
-  "/images/C23 ColorfestClark.jpeg",
-  "/images/C22 CarnivalCup.jpeg",
-  "/images/C21 Supernova.jpeg",
-  "/images/C20 AWR-Year3.jpeg",
-  "/images/C19 Carnival2025.jpeg",
-  "/images/C18 Garmin2024.jpeg",
-  "/images/C17 32ndYakult.jpeg",
-  "/images/C16 Dunkin.jpeg",
-  "/images/C15 ElectricFlagFestival.jpeg",
-  "/images/C14 ElectricNightRunRecharged.jpeg",
-  "/images/C13 WomenIntech.jpeg",
-  "/images/C12 Legends3x3.jpeg",
-  "/images/C11 MFL-MultiSport.jpeg",
-  "/images/C10 JCI-Electric.jpeg",
-  "/images/C9 AWR-2024.jpeg",
-  "/images/C8 IhawTastic.jpeg",
-  "/images/C7 ElectricNightRun2023.jpeg",
-  "/images/C6 Santa Bowl.jpeg",
-  "/images/C5 31stYakult.jpeg",
-  "/images/C4PhilippineFlagFootBall.jpeg",
-  "/images/C3IWantToBeHere.jpeg",
-  "/images/C2MFLQuali.jpeg",
-  "/images/C1 ColorRun.jpeg",
+  "/images/events/C41 Garmin2026.png",
+  "/images/events/C40 34thYakult.jpeg",
+  "/images/events/C38 Electric 2026.jpeg",
+  "/images/events/C36 MFL2026.jpeg",
+  "/images/events/C35 JCI 2026.jpg",
+  "/images/events/C34 Arcovia.jpeg",
+  "/images/events/C33 AWR-Shine.jpeg",
+  "/images/events/C32 TMR.jpeg",
+  "/images/events/C31 Watsons.jpeg",
+  "/images/events/C30 ChristmasCup.jpeg",
+  "/images/events/C29 BackToThe80s.jpeg",
+  "/images/events/C27 ChowFunRun.jpeg",
+  "/images/events/C26 Aviation.jpeg",
+  "/images/events/C25 RaceForLife.jpeg",
+  "/images/events/C24 ElectricRev.jpeg",
+  "/images/events/C23 ColorfestClark.jpeg",
+  "/images/events/C22 CarnivalCup.jpeg",
+  "/images/events/C21 Supernova.jpeg",
+  "/images/events/C20 AWR-Year3.jpeg",
+  "/images/events/C19 Carnival2025.jpeg",
+  "/images/events/C18 Garmin2024.jpeg",
+  "/images/events/C17 32ndYakult.jpeg",
+  "/images/events/C16 Dunkin.jpeg",
+  "/images/events/C15 ElectricFlagFestival.jpeg",
+  "/images/events/C14 ElectricNightRunRecharged.jpeg",
+  "/images/events/C13 WomenIntech.jpeg",
+  "/images/events/C12 Legends3x3.jpeg",
+  "/images/events/C11 MFL-MultiSport.jpeg",
+  "/images/events/C10 JCI-Electric.jpeg",
+  "/images/events/C9 AWR-2024.jpeg",
+  "/images/events/C8 IhawTastic.jpeg",
+  "/images/events/C7 ElectricNightRun2023.jpeg",
+  "/images/events/C6 Santa Bowl.jpeg",
+  "/images/events/C5 31stYakult.jpeg",
+  "/images/events/C4PhilippineFlagFootBall.jpeg",
+  "/images/events/C3 IWantToBeHere.jpeg",
+  "/images/events/C2MFLQuali.jpeg",
+  "/images/events/C1 ColorRun.jpeg",
 
   // ADDITIONAL LEAGUES & TOURNAMENTS
 
-  "/images/AWR ASIA LOTUS.png",
-  "/images/CYCLING.png",
-  "/images/DANCE.png",
-  "/images/HYBRID GAMES.png",
-  "/images/OCR.png",
-  "/images/PADEL.jpg",
-  "/images/PICKLEBALL.png",
-  "/images/SWIM.png",
-  "/images/TRACK AND FIELD.jpg",
-  "/images/YOGA CEBU.png",
-  "/images/YOGA.png",
+  "/images/events/AWR ASIA LOTUS.png",
+  "/images/sports/CYCLING.png",
+  "/images/sports/DANCE.png",
+  "/images/sports/HYBRID GAMES.png",
+  "/images/sports/OCR.png",
+  "/images/sports/PADEL.jpg",
+  "/images/sports/PICKLEBALL.png",
+  "/images/sports/SWIM.png",
+  "/images/sports/TRACK AND FIELD.jpg",
+  "/images/sports/YOGA CEBU.png",
+  "/images/sports/YOGA.png",
 
   // COMMUNITY & SOCIALS
 
-  "/images/HyveSportsCafe.jpg",
+  "/images/events/HyveSportsCafe.jpg",
 ];
 
 /* =========================================================
@@ -557,13 +557,13 @@ function CompletedCarousel({
 function DetailAccordion({
   title,
   children,
-  defaultOpen = false,
+  flush = false,
 }: {
   title: string;
   children: ReactNode;
-  defaultOpen?: boolean;
+  flush?: boolean;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const [open, setOpen] = useState(false);
 
   return (
     <div className="border-b border-white/15">
@@ -589,7 +589,13 @@ function DetailAccordion({
             : "grid-rows-[0fr] opacity-0"
         }`}
       >
-        <div className="overflow-hidden">
+        <div
+          className={`min-h-0 ${
+            open && flush
+              ? "detail-accordion-content"
+              : "overflow-hidden"
+          }`}
+        >
           <div className="pb-6">{children}</div>
         </div>
       </div>
@@ -663,20 +669,20 @@ function EventGallery({
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="events-gallery-grid -mb-6 grid grid-cols-1 gap-0">
         {gallery.map((image, index) => (
           <button
             key={`${image}-${index}`}
             type="button"
             onClick={() => setPreviewIndex(index)}
-            className="aspect-square overflow-hidden border border-white/15 bg-[#151515]"
+            className="block w-full overflow-hidden border-0 bg-transparent p-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={image}
               alt={`${event.title} gallery ${index + 1}`}
               loading="lazy"
-              className="h-full w-full object-contain"
+              className="block h-auto w-full object-contain"
             />
           </button>
         ))}
@@ -687,7 +693,7 @@ function EventGallery({
           role="dialog"
           aria-modal="true"
           aria-label="Event image preview"
-          className="fixed inset-0 z-[400] flex items-center justify-center bg-black/95 p-5"
+          className="fixed inset-0 z-[400] flex items-center justify-center bg-black/95 p-0"
         >
           <button
             type="button"
@@ -702,7 +708,7 @@ function EventGallery({
           <img
             src={gallery[previewIndex]}
             alt={`${event.title} preview`}
-            className="max-h-[78vh] max-w-full object-contain"
+            className="max-h-[82vh] max-w-full object-contain"
           />
 
           <div className="absolute bottom-6 flex items-center gap-5">
@@ -897,7 +903,7 @@ function EventDetails({
                     ]
                   : []),
               ].map((item) => (
-                <div
+        <div
                   key={item.label}
                   className="border border-white/10 bg-[#171717] p-4"
                 >
@@ -961,7 +967,6 @@ function EventDetails({
                         ? "RACE CATEGORIES"
                         : "RACE CATEGORIES & FEES"
                     }
-                    defaultOpen
                   >
                     <div className="space-y-3">
                       {event.raceDetails.map(
@@ -1026,7 +1031,7 @@ function EventDetails({
                   </DetailAccordion>
                 )}
 
-              <DetailAccordion title="RACE KITS & EVENT GALLERY">
+              <DetailAccordion title="RACE KITS & EVENT GALLERY" flush>
                 <EventGallery event={event} />
               </DetailAccordion>
 
@@ -1568,7 +1573,7 @@ export default function EventsPage() {
             <div className="absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/running-banner.png"
+                src="/images/brand/running-banner.png"
                 alt="HyveSports running event"
                 className="events-hero-image h-full w-full object-cover"
               />
@@ -2042,7 +2047,6 @@ export default function EventsPage() {
             transform: translateX(0);
           }
         }
-
         .events-detail-panel {
           animation: eventsDetailEnter 480ms
             cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -2054,8 +2058,7 @@ export default function EventsPage() {
           .events-slide-track {
             transition: none !important;
           }
-
-          .events-detail-panel {
+        .events-detail-panel {
             animation: none !important;
           }
 

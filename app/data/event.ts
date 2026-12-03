@@ -60,8 +60,8 @@ export const events: EventItem[] = [
     category: "RUNNING",
     description:
       "The Legacy Runs Again! Lace up and be part of a meaningful celebration as ICA marks its 90th year with a fun-filled morning of running, movement, wellness, and family fun.",
-    image: "/images/ICA1.png",
-    gallery: ["/images/ICA1.png"],
+    image: "/images/events/ICA1.png",
+    gallery: ["/images/events/ICA1.png"],
     registerUrl:
       "https://raceonic.com/events/ica-legacy-run-2026/register",
     extraTitle: "REGISTRATION",
@@ -91,8 +91,8 @@ export const events: EventItem[] = [
     category: "RUNNING",
     description:
       "Experience the Ultimate 34th Yakult 10-Miler Adventure! Run iconic distances, push your limits, and be part of the legacy.",
-    image: "/images/yakult-1.png",
-    gallery: ["/images/yakult-1.png"],
+    image: "/images/events/yakult-1.png",
+    gallery: ["/images/events/yakult-1.png"],
     registerUrl:
       "https://registration.yakult10miler.com/events",
     websiteUrl: "https://yakult10miler.com/",
@@ -122,12 +122,12 @@ export const events: EventItem[] = [
   category: "RUNNING",
   description:
     "Following the successful expansion of the Garmin Run Series into a global stage, the event makes its highly anticipated return to the Philippines in 2026 as part of the Garmin Run Marathon Series. Rescheduled to December 13, 2026.",
-  image: "/images/garmin-1.jpg",
+  image: "/images/events/garmin-1.jpg",
   gallery: [
-    "/images/garmin-1.jpg",
-    "/images/garmin-2.png",
-    "/images/garmin-3.png",
-    "/images/garmin-4.png",
+    "/images/events/garmin-1.jpg",
+    "/images/events/garmin-2.png",
+    "/images/events/garmin-3.png",
+    "/images/events/garmin-4.png",
   ],
   registerUrl:
     "https://registration.hyvesport.com/register/2026-garmin-run-marathon-series-philippines",
@@ -158,15 +158,15 @@ export const events: EventItem[] = [
     category: "RUNNING",
     description:
       "Share The Alaga Run returns for Year 2! Get ready for another exciting running experience at the SM MOA Complex in Pasay City, with race categories for every kind of runner.",
-    image: "/images/Watsons22.jpg",
+    image: "/images/events/Watsons22.jpg",
     gallery: [
-      "/images/Watsons2.jpg",
-      "/images/SizeWatsons.jpg",
-      "/images/Watsons1k.jpg",
-      "/images/Watsons3k.jpg",
-      "/images/Watsons5k.jpg",
-      "/images/Watsons10k.jpg",
-      "/images/Watsons21k.jpg",
+      "/images/events/Watsons2.jpg",
+      "/images/events/SizeWatsons.jpg",
+      "/images/events/Watsons1k.jpg",
+      "/images/events/Watsons3k.jpg",
+      "/images/events/Watsons5k.jpg",
+      "/images/events/Watsons10k.jpg",
+      "/images/events/Watsons21k.jpg",
     ],
     registerUrl:
       "https://registration.hyvesport.com/register/watsons-x-unilab-share-the-alaga-run-year-2",
@@ -230,8 +230,8 @@ export const events: EventItem[] = [
     category: "MULTISPORT",
     description:
       "The TriFactor Philippines is a premier endurance event that brings together athletes from across the region to compete in a multi-discipline race combining swimming, cycling, and running.",
-    image: "/images/Tri1.png",
-    gallery: ["/images/Tri1.png"],
+    image: "/images/events/Tri1.png",
+    gallery: ["/images/events/Tri1.png"],
     registerUrl:
       "https://registration.hyvesport.com/register/trifactor-asia-series-philippines-2027",
     extraTitle: "TRIFACTOR PHILIPPINES 2027",

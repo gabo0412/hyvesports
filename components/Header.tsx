@@ -35,7 +35,7 @@ export default function Header() {
           className="flex shrink-0 items-center"
         >
           <img
-            src="/images/hyvesports-logo.png"
+            src="/images/brand/hyvesports-logo.png"
             alt="HyveSports"
             className="h-[32px] w-auto object-contain"
           />

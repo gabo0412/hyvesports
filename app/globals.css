@@ -1063,3 +1063,24 @@ body > footer a {
   filter: brightness(0) !important;
 }
 
+
+/* Allow gallery images to bleed past the accordion body while clipping vertically */
+.detail-accordion-content {
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
+/* Full-bleed event gallery images */
+.events-gallery-grid {
+  width: calc(100% + 2.5rem);
+  margin-left: -1.25rem;
+  margin-right: -1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .events-gallery-grid {
+    width: calc(100% + 4rem);
+    margin-left: -2rem;
+    margin-right: -2rem;
+  }
+}

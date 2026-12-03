@@ -136,6 +136,8 @@ const supportingPartnerLogos = [
   "DOOH.png",
   "CARMAN'S.png",
   "AVOLUTION.png",
+  "Greencross.png",
+  "Zonrox.png",
 ];
 
 /* =========================================================
@@ -674,8 +676,8 @@ function PartnerTier({
           isPresenting
             ? "h-[170px] sm:h-[185px]"
             : isOfficial
-              ? "h-[140px] sm:h-[155px]"
-              : "h-[125px] sm:h-[140px]"
+              ? "h-[190px] sm:h-[155px]"
+              : "h-[180px] sm:h-[140px]"
         }`}
       >
         <div
@@ -700,7 +702,7 @@ function PartnerTier({
               />
             </div>
           ) : (
-            <div className="grid h-full w-full grid-cols-4 items-center">
+            <div className="grid h-full w-full grid-cols-2 grid-rows-2 items-center sm:grid-cols-4 sm:grid-rows-1">
               {Array.from(
                 { length: LOGOS_PER_GROUP },
                 (_, index) => {
@@ -1259,7 +1261,7 @@ export default function HomePage() {
             <div className="absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/running-banner.png"
+                src="/images/brand/running-banner.png"
                 alt="HyveSports"
                 className="hyve-hero-image h-full w-full object-cover object-center"
               />
@@ -1573,7 +1575,7 @@ export default function HomePage() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/running-banner.png"
+                    src="/images/brand/running-banner.png"
                     alt="About HyveSports"
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -1613,7 +1615,7 @@ export default function HomePage() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/partner-with-us.png"
+                    src="/images/brand/partner-with-us.png"
                     alt="Partner With HyveSports"
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -2004,10 +2006,14 @@ export default function HomePage() {
 
         @media (max-width: 639px) {
           .hyve-partner-logo {
-            max-width: 100%;
-          }
-
-          .hyve-partners-content {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            transform: none !important;
+            object-fit: contain;
+          
+          
             width: 100%;
           }
         }
