@@ -33,6 +33,8 @@ export type EventItem = {
 
   highlights?: string[];
 
+  faqs?: { question: string; answer: string }[];
+
   raceDetails?: {
     distance: string;
     fee: string;
@@ -183,6 +185,22 @@ export const events: EventItem[] = [
       "Watsons Club Membership Required",
       "Qualifying Unilab Purchase Required",
       "Unique Redemption Code Required",
+    ],
+    faqs: [
+      { question: "How can I get a FREE Alaga Run Race Kit?", answer: "Be a Watsons Club member, purchase participating Unilab products through Click & Collect on the Watsons App or website, meet the minimum spend for your chosen race category, and enter its promo code before checkout." },
+      { question: "What is the minimum purchase required for each race kit?", answer: "1KM: ₱1,000; 5KM: ₱1,500; 10KM: ₱1,800; 21KM: ₱2,500 in participating Unilab products." },
+      { question: "Can I combine purchases to meet the minimum spend?", answer: "No. The required minimum spend must be met in one qualified transaction." },
+      { question: "Can I purchase participating products that are on sale?", answer: "Yes. Discounted products qualify if the total for participating products meets the minimum spend." },
+      { question: "What promo code should I use?", answer: "1KM: ALAGA1KM; 5KM: ALAGA5KM; 10KM: ALAGA10KM; 21KM: ALAGA21KM." },
+      { question: "What happens if I forget to enter the promo code?", answer: "The transaction will not qualify for a free race kit." },
+      { question: "When will I receive my URC?", answer: "Your Unique Redemption Code (URC) will be sent to your registered email approximately 3–5 business days after successful pickup and validation." },
+      { question: "How do I use my URC?", answer: "Use your URC to register through the HyveSports registration page." },
+      { question: "Where and when can I claim my race kit?", answer: "Race kits may be claimed at designated Watsons stores during the official claiming schedule. The store list will be announced." },
+      { question: "Can I make multiple qualified purchases?", answer: "Yes. There is no limit, but each transaction must independently meet the requirements and earns one URC." },
+      { question: "Can I transfer or exchange my URC or race kit?", answer: "No. URCs are non-transferable and valid for one-time use. Race kits cannot be exchanged or converted to cash." },
+      { question: "Until when does the promotion run?", answer: "The promotion runs from October 10, 2026 through February 9, 2027, or until race kits are exhausted." },
+      { question: "What if my order is incomplete or unsuccessful?", answer: "URCs are issued only for completed and validated orders. Incomplete, cancelled, or unsuccessful orders do not qualify." },
+      { question: "Who can I contact for help?", answer: "For Watsons concerns, call 7-919-9999, email Watsons.customercare@watsons.com.ph, or message Watsons on Facebook. For registration or URC issues, email info@hyvesport.com." },
     ],
     raceDetails: [
       {

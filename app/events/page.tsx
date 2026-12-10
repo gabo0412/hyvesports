@@ -1020,6 +1020,22 @@ function EventDetails({
                   </DetailAccordion>
                 )}
 
+              {isAlagaRun && event.faqs && (
+                <DetailAccordion title="FREQUENTLY ASKED QUESTIONS">
+                  <div className="divide-y divide-white/15">
+                    {event.faqs.map((faq, index) => (
+                      <details key={faq.question} className="py-4 first:pt-0 last:pb-0">
+                        <summary className="cursor-pointer list-none pr-6 text-[13px] font-black leading-6 marker:hidden">
+                          <span className="mr-2 text-[#FFD400]">{String(index + 1).padStart(2, "0")}</span>
+                          {faq.question}
+                        </summary>
+                        <p className="mt-3 pl-8 text-[13px] leading-6 text-white/70">{faq.answer}</p>
+                      </details>
+                    ))}
+                  </div>
+                </DetailAccordion>
+              )}
+
               {event.extraTitle &&
                 event.extraText && (
                   <DetailAccordion
