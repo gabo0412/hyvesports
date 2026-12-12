@@ -25,9 +25,13 @@ import {
 const SECTION_NAMES = [
   "Home",
   "Upcoming Events",
+  "Race Results & Photos",
   "Our Mission",
   "Our Partners",
 ];
+
+const GARMIN_RESULTS_URL =
+  "https://sporthive.com/events/s/1b8c7d6b-c0e0-4099-97c8-d5dde6c16078";
 
 const TRANSITION_MS = 950;
 const EVENT_REFRESH_MS = 30_000;
@@ -1548,7 +1552,41 @@ export default function HomePage() {
           </section>
 
           {/* =================================================
-              SECTION 3 — MORE FROM HYVESPORTS
+              SECTION 3 — GARMIN RACE RESULTS
+          ================================================= */}
+
+          <section className="hyve-home-section flex flex-col justify-center bg-[#08090b] px-5 py-10 text-white sm:px-8 lg:px-12">
+            <div className="mx-auto w-full max-w-5xl border border-white/15 bg-white/[0.035] px-5 py-8 text-center sm:px-10 sm:py-10">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FFD400]">
+                GARMIN RUN MARATHON SERIES · PHILIPPINES · 2026
+              </p>
+              <h2 className="mx-auto mt-4 max-w-3xl text-[30px] font-black leading-[1.05] tracking-[-0.04em] sm:text-[42px] lg:text-[50px]">
+                Want to check your result for Garmin Run 2026?
+              </h2>
+              <p className="mt-4 text-[13px] text-white/65 sm:text-[15px]">
+                Check your result or browse the race photo album.
+              </p>
+              <div className="mt-7 flex flex-wrap justify-center gap-3">
+                <a
+                  href={GARMIN_RESULTS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center bg-[#FFD400] px-6 text-[10px] font-black uppercase tracking-[0.07em] text-black transition-colors hover:bg-white sm:px-8"
+                >
+                  Check your result <span className="ml-3 text-base">↗</span>
+                </a>
+                <Link
+                  href="/garmin2026-racephotos"
+                  className="inline-flex min-h-12 items-center justify-center border border-white/40 px-6 text-[10px] font-black uppercase tracking-[0.07em] text-white transition-colors hover:border-[#FFD400] hover:text-[#FFD400] sm:px-8"
+                >
+                  View photo album <span className="ml-3 text-base">→</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* =================================================
+              SECTION 4 — MORE FROM HYVESPORTS
           ================================================= */}
 
           <section className="hyve-home-section flex flex-col justify-center bg-white px-6 py-10 sm:px-10 lg:px-14">
@@ -1698,7 +1736,7 @@ export default function HomePage() {
           </section>
 
           {/* =================================================
-              SECTION 4 — OUR PARTNERS
+              SECTION 5 — OUR PARTNERS
           ================================================= */}
 
           <section className="hyve-home-section flex flex-col justify-center bg-[#f1f1ef] px-5 py-8 sm:px-8 lg:px-12">
@@ -1783,11 +1821,11 @@ export default function HomePage() {
             display: flex;
             flex-direction: column;
             width: 100%;
-            height: 400%;
+            height: 500%;
 
             transform: translate3d(
               0,
-              calc(var(--active-section) * -25%),
+              calc(var(--active-section) * -20%),
               0
             );
 
@@ -1802,9 +1840,9 @@ export default function HomePage() {
           .hyve-home-section {
             position: relative;
             width: 100%;
-            height: 25%;
+            height: 20%;
             min-height: 0;
-            flex: 0 0 25%;
+            flex: 0 0 20%;
             overflow: hidden;
           }
 
@@ -2045,3 +2083,4 @@ export default function HomePage() {
     </main>
   );
 }
+

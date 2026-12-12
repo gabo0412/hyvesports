@@ -72,6 +72,48 @@ export default function Header() {
               </Link>
             );
           })}
+
+          <details className="group relative h-full">
+            <summary
+              className={`relative flex h-full cursor-pointer list-none items-center gap-2 px-4 text-[9px] font-black uppercase tracking-[0.04em] transition-colors duration-200 marker:hidden [&::-webkit-details-marker]:hidden ${
+                pathname.startsWith("/garmin2026-")
+                  ? "text-[#FFD400]"
+                  : "text-white hover:text-[#FFD400]"
+              }`}
+            >
+              Garmin Run 2026
+              <span aria-hidden="true" className="text-[10px]">⌄</span>
+              <span
+                className={`absolute bottom-[8px] left-1/2 h-[3px] -translate-x-1/2 bg-[#FFD400] transition-all duration-200 ${
+                  pathname.startsWith("/garmin2026-")
+                    ? "w-[18px]"
+                    : "w-0 group-hover:w-[18px]"
+                }`}
+              />
+            </summary>
+            <div className="absolute right-0 top-full z-[110] min-w-48 border border-white/15 bg-black py-2 shadow-xl">
+              <Link
+                href="/garmin2026-raceresult"
+                className={`block px-5 py-3 text-[10px] font-black uppercase tracking-[0.06em] transition-colors hover:bg-white/5 hover:text-[#FFD400] ${
+                  pathname === "/garmin2026-raceresult"
+                    ? "text-[#FFD400]"
+                    : "text-white"
+                }`}
+              >
+                Race Results
+              </Link>
+              <Link
+                href="/garmin2026-racephotos"
+                className={`block px-5 py-3 text-[10px] font-black uppercase tracking-[0.06em] transition-colors hover:bg-white/5 hover:text-[#FFD400] ${
+                  pathname === "/garmin2026-racephotos"
+                    ? "text-[#FFD400]"
+                    : "text-white"
+                }`}
+              >
+                Race Photos
+              </Link>
+            </div>
+          </details>
         </nav>
 
         {/* =====================================================
@@ -198,6 +240,42 @@ export default function Header() {
             );
           })}
 
+          <div className="border-b border-white/10 py-3">
+            <p
+              className={`px-1 text-[10px] font-black uppercase tracking-[0.12em] ${
+                pathname.startsWith("/garmin2026-")
+                  ? "text-[#FFD400]"
+                  : "text-white/45"
+              }`}
+            >
+              Garmin Run 2026
+            </p>
+            <div className="mt-1 grid grid-cols-2 gap-2">
+              <Link
+                href="/garmin2026-raceresult"
+                onClick={closeMenu}
+                className={`flex min-h-11 items-center px-1 text-[11px] font-black uppercase tracking-[0.04em] transition-colors hover:text-[#FFD400] ${
+                  pathname === "/garmin2026-raceresult"
+                    ? "text-[#FFD400]"
+                    : "text-white"
+                }`}
+              >
+                Race Results
+              </Link>
+              <Link
+                href="/garmin2026-racephotos"
+                onClick={closeMenu}
+                className={`flex min-h-11 items-center px-1 text-[11px] font-black uppercase tracking-[0.04em] transition-colors hover:text-[#FFD400] ${
+                  pathname === "/garmin2026-racephotos"
+                    ? "text-[#FFD400]"
+                    : "text-white"
+                }`}
+              >
+                Race Photos
+              </Link>
+            </div>
+          </div>
+
           {/* MOBILE LET'S CONNECT */}
           <Link
             href="/contact"
@@ -217,3 +295,4 @@ export default function Header() {
     </header>
   );
 }
+

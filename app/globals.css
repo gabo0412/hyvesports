@@ -1,6 +1,46 @@
 
 @import "tailwindcss";
 
+/* Scroll reveals used on the Garmin event pages */
+.scroll-reveal {
+  opacity: 0;
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--scroll-reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal[data-scroll-reveal-direction="up"] {
+  transform: translate3d(0, 36px, 0);
+}
+
+.scroll-reveal[data-scroll-reveal-direction="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.scroll-reveal[data-scroll-reveal-direction="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.scroll-reveal.scroll-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal[data-scroll-reveal-direction="up"],
+  .scroll-reveal[data-scroll-reveal-direction="left"],
+  .scroll-reveal[data-scroll-reveal-direction="right"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
 /* =========================================================
    ROOT VARIABLES
 ========================================================= */
@@ -1084,3 +1124,4 @@ body > footer a {
     margin-right: -2rem;
   }
 }
+
